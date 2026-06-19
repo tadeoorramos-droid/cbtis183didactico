@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primer Parcial - Cultura Digital I</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; }
+        body.scheme-warm { --color-acento: #9333EA; --color-secundario: #F472B6; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            margin: 0;
+            transition: 0.4s;
+            user-select: none; /* Evita seleccionar texto al jugar */
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        h1, h2, h3 { color: var(--color-acento); }
+        h1 { border-bottom: 3px solid var(--color-secundario); text-align: center; padding-bottom: 10px; }
+
+        .seccion-tarjeta {
+            background: var(--color-tarjeta);
+            border: 1px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        strong {
+            background: var(--color-secundario);
+            color: #000;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 900;
+        }
+
+        .navegacion {
+            background: var(--color-acento);
+            padding: 5px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .navegacion ul { list-style: none; padding: 0; display: flex; justify-content: center; margin: 0; flex-wrap: wrap; }
+        .navegacion li { margin: 5px 10px; position: relative; }
+        .navegacion a { color: white; text-decoration: none; padding: 10px 15px; display: block; font-weight: bold; border-radius: 6px; transition: 0.3s; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+
+        .menu-desplegable {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--color-acento);
+            min-width: 200px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .navegacion li:hover .menu-desplegable { display: block; }
+        .menu-desplegable a { border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .controles-interfaz { display: flex; justify-content: flex-end; gap: 10px; padding: 15px 0; }
+        .btn-control {
+            background: var(--color-tarjeta);
+            color: var(--color-acento);
+            border: 2px solid var(--color-acento);
+            padding: 8px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        /* Sopa de Letras */
+        .actividad-container { background: rgba(0,0,0,0.03); padding: 20px; border-radius: 15px; border: 2px dashed var(--color-secundario); }
+        .sopa-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4px;
+            max-width: 450px;
+            margin: 20px auto;
+            touch-action: none; /* Mejora en móviles */
+        }
+        .letra-sopa {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            background: var(--color-tarjeta); border: 1px solid #ccc; font-weight: bold;
+            cursor: pointer; border-radius: 4px; font-size: 1.1rem;
+        }
+        .letra-sopa.seleccionada { background-color: #FFD700; color: #000; }
+        .letra-sopa.encontrada { background-color: #48BB78 !important; color: white !important; }
+
+        .lista-palabras-sopa { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+        .palabra-sopa { padding: 5px 12px; background: #eee; border-radius: 10px; color: #333; font-size: 0.9rem; transition: 0.3s; }
+        .palabra-sopa.tachada { text-decoration: line-through; background: #48BB78; color: white; opacity: 0.7; }
+
+        /* Drag & Drop */
+        .area-draggable { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+        .palabra-badge { background: #FFD700; padding: 8px 15px; border-radius: 20px; cursor: grab; font-weight: bold; border: 2px solid #333; color: #000; }
+        .relacion-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; background: white; padding: 10px; border-radius: 8px; color: #333; }
+        .zona-drop { border: 2px dashed #800020; width: 180px; height: 35px; border-radius: 5px; background: #f9f9f9; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .zona-drop.correcta { background: #C6F6D5; border-style: solid; border-color: #2F855A; color: #2F855A; }
+
+        .opcion-btn { background: var(--color-acento); color: white; border: none; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+  <nav class="navegacion">
+      <ul>
+          <li><a href="CulturaDigital1.html">🏠 INICIO</a></li>
+          <li>
+              <a href="#">PARCIALES ▼</a>
+              <div class="menu-desplegable">
+                  <a href="parcial1.html">✅ 1er PARCIAL</a>
+                  <a href="parcial2.html">📝 2do PARCIAL</a>
+                  <a href="parcial3.html">💡 3er PARCIAL</a>
+              </div>
+          </li>
+          <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+          <li><a href="NUEVO.html" style="background: rgba(255,215,0,0.3); color: white; border-radius: 5px;">🔄 CAMBIAR MATERIA</a></li>
+      </ul>
+  </nav>
+    <div class="container">
+        <header>
+            <div class="controles-interfaz">
+                <button class="btn-control" onclick="cambiarEsquema('cool')">🌿 Frío</button>
+                <button class="btn-control" onclick="cambiarEsquema('neutral')">⚪ Neutro</button>
+                <button class="btn-control" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+            </div>
+            <h1>CONTENIDO: PRIMER PARCIAL</h1>
+        </header>
+
+        <section class="seccion-tarjeta">
+            <h3>1. ¿Qué es Hardware y Software?</h3>
+            <p>Para entender la tecnología, debemos separar lo físico de lo digital:</p>
+            <ul>
+                <li><strong>Hardware:</strong> Son las piezas que puedes tocar. (Ej: Pantalla, ratón, cables).</li>
+                <li><strong>Software:</strong> Son las instrucciones y programas. (Ej: Juegos, Windows, WhatsApp).</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h3>2. Unidades de Medida Digital</h3>
+            <p>La computadora mide la información en grupos de ceros y unos:</p>
+            <p style="font-size: 1.1rem; text-align: center;">
+                <strong>Bit</strong> (Mínimo) → <strong>Byte</strong> (8 bits) → <strong>Kilobyte</strong> (KB) → <strong>Megabyte</strong> (MB) → <strong>Gigabyte</strong> (GB)
+            </p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h3>🔍 Sopa de Letras: Componentes</h3>
+            <div class="actividad-container">
+                <div id="grid-sopa" class="sopa-container"></div>
+                <div class="lista-palabras-sopa" id="lista-palabras"></div>
+                <div style="text-align:center;"><button class="opcion-btn" onclick="inicializarSopa()">Reiniciar Juego</button></div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h3>💾 Relaciona las Unidades</h3>
+            <p>Arrastra la medida correcta al espacio en blanco:</p>
+            <div class="actividad-container">
+                <div class="area-draggable">
+                    <span id="drag-kb" class="palabra-badge" draggable="true">1024 Bytes</span>
+                    <span id="drag-mb" class="palabra-badge" draggable="true">1024 KB</span>
+                    <span id="drag-gb" class="palabra-badge" draggable="true">1024 MB</span>
+                </div>
+                <div class="relacion-item"><span>1 Kilobyte es:</span><div class="zona-drop" data-unidad="kb" ondragover="allowDrop(event)" ondrop="drop(event)"></div></div>
+                <div class="relacion-item"><span>1 Megabyte es:</span><div class="zona-drop" data-unidad="mb" ondragover="allowDrop(event)" ondrop="drop(event)"></div></div>
+                <div class="relacion-item"><span>1 Gigabyte es:</span><div class="zona-drop" data-unidad="gb" ondragover="allowDrop(event)" ondrop="drop(event)"></div></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- INTERFAZ ---
+        function alternarModo() {
+            const esNoche = document.body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esNoche ? '☀️ Día' : '🌙 Noche';
+        }
+        function cambiarEsquema(s) {
+            document.body.classList.remove('scheme-cool', 'scheme-warm');
+            if(s !== 'neutral') document.body.classList.add('scheme-' + s);
+        }
+
+        // --- LÓGICA SOPA DE LETRAS ---
+        const listaPalabras = ["BITS", "BYTE", "HARDWARE", "SOFTWARE", "RAM", "CPU", "DISCO"];
+        const TAMANO = 12;
+        let seleccionando = false;
+        let seleccionados = [];
+        let encontradas = [];
+
+        function inicializarSopa() {
+            const grid = document.getElementById('grid-sopa');
+            const listaDiv = document.getElementById('lista-palabras');
+            grid.innerHTML = '';
+            listaDiv.innerHTML = '';
+            encontradas = [];
+            seleccionados = [];
+
+            // 1. Crear matriz vacía
+            let matriz = Array(TAMANO).fill().map(() => Array(TAMANO).fill(''));
+
+            // 2. Colocar palabras
+            listaPalabras.forEach(palabra => {
+                let colocado = false;
+                while (!colocado) {
+                    const vertical = Math.random() > 0.5;
+                    const fila = Math.floor(Math.random() * (vertical ? (TAMANO - palabra.length) : TAMANO));
+                    const col = Math.floor(Math.random() * (vertical ? TAMANO : (TAMANO - palabra.length)));
+
+                    let puedeColocar = true;
+                    for (let i = 0; i < palabra.length; i++) {
+                        let r = vertical ? fila + i : fila;
+                        let c = vertical ? col : col + i;
+                        if (matriz[r][c] !== '' && matriz[r][c] !== palabra[i]) {
+                            puedeColocar = false;
+                            break;
+                        }
+                    }
+
+                    if (puedeColocar) {
+                        for (let i = 0; i < palabra.length; i++) {
+                            let r = vertical ? fila + i : fila;
+                            let c = vertical ? col : col + i;
+                            matriz[r][c] = palabra[i];
+                        }
+                        colocado = true;
+                    }
+                }
+            });
+
+            // 3. Dibujar y rellenar aleatorios
+            for (let r = 0; r < TAMANO; r++) {
+                for (let c = 0; c < TAMANO; c++) {
+                    let div = document.createElement('div');
+                    div.className = 'letra-sopa';
+                    div.innerText = matriz[r][c] || String.fromCharCode(65 + Math.floor(Math.random() * 26));
+
+                    div.onmousedown = () => {
+                        seleccionando = true;
+                        seleccionados = [div];
+                        div.classList.add('seleccionada');
+                    };
+                    div.onmouseover = () => {
+                        if (seleccionando && !seleccionados.includes(div)) {
+                            seleccionados.push(div);
+                            div.classList.add('seleccionada');
+                        }
+                    };
+                    grid.appendChild(div);
+                }
+            }
+
+            // 4. Lista de palabras visual
+            listaPalabras.forEach(p => {
+                let s = document.createElement('span');
+                s.className = 'palabra-sopa';
+                s.id = 's-' + p;
+                s.innerText = p;
+                listaDiv.appendChild(s);
+            });
+        }
+
+        window.onmouseup = () => {
+            if (!seleccionando) return;
+            seleccionando = false;
+
+            let palabraFormada = seleccionados.map(d => d.innerText).join('');
+            let palabraReversa = palabraFormada.split('').reverse().join('');
+
+            let encontrada = "";
+            if(listaPalabras.includes(palabraFormada)) encontrada = palabraFormada;
+            else if(listaPalabras.includes(palabraReversa)) encontrada = palabraReversa;
+
+            if (encontrada && !encontradas.includes(encontrada)) {
+                encontradas.push(encontrada);
+                seleccionados.forEach(d => d.classList.add('encontrada'));
+                document.getElementById('s-' + encontrada).classList.add('tachada');
+
+                if(encontradas.length === listaPalabras.length) {
+                    setTimeout(() => alert("¡Excelente! Encontraste todos los componentes."), 300);
+                }
+            }
+
+            seleccionados.forEach(d => d.classList.remove('seleccionada'));
+            seleccionados = [];
+        };
+
+        // --- DRAG AND DROP ---
+        function allowDrop(e) { e.preventDefault(); }
+
+        function drop(e) {
+            e.preventDefault();
+            const idData = e.dataTransfer.getData("text");
+            const elementoArrastrado = document.getElementById(idData);
+            const zona = e.target;
+
+            // Validar si es la zona correcta
+            if(zona.getAttribute('data-unidad') === idData.split('-')[1]) {
+                zona.innerText = elementoArrastrado.innerText;
+                zona.classList.add('correcta');
+                elementoArrastrado.style.display = 'none';
+            } else {
+                zona.style.backgroundColor = "#feb2b2";
+                setTimeout(() => zona.style.backgroundColor = "#f9f9f9", 500);
+            }
+        }
+
+        document.querySelectorAll('.palabra-badge').forEach(b => {
+            b.ondragstart = (e) => e.dataTransfer.setData("text", b.id);
+        });
+
+        // Iniciar al cargar
+        document.addEventListener('DOMContentLoaded', inicializarSopa);
+    </script>
+</body>
+</html>

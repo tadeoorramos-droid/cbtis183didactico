@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        /* Inputs y Validaciones Generales */
+        .pregunta { margin-bottom: 15px; background: rgba(0,0,0,0.02); padding: 10px; border-radius: 8px; transition: 0.3s; }
+        .pregunta label { margin-right: 15px; cursor: pointer; }
+        input[type="text"] { border: 2px solid var(--color-borde); border-radius: 5px; padding: 5px; background: var(--color-fondo); color: var(--color-texto); font-weight: bold; width: 60px; text-align: center; transition: 0.3s; outline: none; }
+
+        .correcto { background-color: #d4edda !important; border-left: 5px solid #28a745 !important; }
+        .incorrecto { background-color: #f8d7da !important; border-left: 5px solid #dc3545 !important; }
+        input.correcto { border-color: #28a745 !important; background-color: #d4edda !important; color: #155724 !important;}
+        input.incorrecto { border-color: #dc3545 !important; background-color: #f8d7da !important; color: #721c24 !important;}
+
+        /* AHORCADO */
+        .ahorcado-container { text-align: center; background: rgba(0,0,0,0.03); padding: 20px; border-radius: 10px; }
+        .palabra-secreta { font-size: 2rem; letter-spacing: 10px; font-weight: bold; margin: 20px 0; font-family: monospace; }
+        .teclado-ahorcado button { margin: 3px; padding: 8px 12px; font-size: 1rem; cursor: pointer; background: var(--color-tarjeta); border: 1px solid var(--color-borde); border-radius: 5px; color: var(--color-texto); }
+        .teclado-ahorcado button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .dibujo-ahorcado { font-family: monospace; font-size: 1.2rem; white-space: pre; background: white; color: black; display: inline-block; padding: 10px; border-radius: 5px; border: 2px solid var(--color-borde); }
+
+        /* MEMORAMA */
+        .memorama-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 500px; margin: 20px auto; }
+        .carta { aspect-ratio: 3/4; perspective: 1000px; cursor: pointer; }
+        .carta-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+        .carta.volteada .carta-inner { transform: rotateY(180deg); }
+        .carta-frente, .carta-atras { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid var(--color-borde); font-size: 2rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .carta-frente { background-color: var(--color-acento); color: white; }
+        .carta-atras { background-color: white; color: var(--color-acento); transform: rotateY(180deg); }
+        .carta.encontrada .carta-inner { transform: rotateY(180deg); }
+        .carta.encontrada .carta-atras { background-color: #d4edda; border-color: #28a745; color: #28a745; }
+
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+        .codigo-caja { background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 8px; font-family: monospace; overflow-x: auto; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 2</h1>
+            <p>Sistemas, Navegadores, Conectividad y Software Libre</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html" class="activo">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>⚙️ 1. Sistemas Operativos</h2>
+            <p>Un sistema operativo administra el hardware de las PC's.</p>
+            <ul>
+                <li><strong>Conceptos clave:</strong> Procesamiento, memoria, nivel sistemas/archivos. Planificación (Scheduler), Seguridad/usuarios, Controladores.</li>
+                <li><strong>Características:</strong> Multitarea, multiusuario, portabilidad, interfaz (GUI/CLI), gestión de E/S.</li>
+                <li><strong>Ejemplos:</strong> Windows, Linux, Android.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: El Ahorcado</h3>
+            <p>Adivina los conceptos clave relacionados con los sistemas operativos: <em>Memoria, Hilo, Sistema, Usuario</em>.</p>
+
+            <div class="ahorcado-container">
+                <div class="dibujo-ahorcado" id="dibujo-ahorcado">
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========
+                </div>
+                <div class="palabra-secreta" id="palabra-ahorcado">_ _ _ _ _</div>
+                <div class="teclado-ahorcado" id="teclado-ahorcado">
+                    </div>
+                <p id="mensaje-ahorcado" style="font-weight:bold; margin-top:15px;"></p>
+                <button class="btn-ui" onclick="iniciarAhorcado()" style="margin-top:10px;">🔄 Jugar otra palabra</button>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🌐 2. Navegadores Web</h2>
+            <p>Un navegador web es un programa o aplicación que permite a los usuarios acceder, buscar y visualizar páginas web en internet, mostrando información como texto, imágenes, videos y otros contenidos. Funciona interpretando el código (como HTML).</p>
+
+            <h3>Características:</h3>
+            <ul>
+                <li><strong>Acceso a páginas web:</strong> Mediante dirección URL o enlaces.</li>
+                <li><strong>Uso de pestañas:</strong> Abre varias páginas al mismo tiempo.</li>
+                <li><strong>Historial y favoritos:</strong> Guarda páginas visitadas o favoritas.</li>
+                <li><strong>Barra de direcciones:</strong> Lugar donde se escribe la URL.</li>
+            </ul>
+            <p><strong>Ejemplos:</strong> Google Chrome, Opera, Firefox, Microsoft Edge, Safari.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Encuentra y Encierra</h3>
+            <p>Lee la pista y selecciona la opción correcta.</p>
+
+            <div class="pregunta" id="nav-p1">
+                <p>1. Es un programa que uso para ver páginas de internet.</p>
+                <label><input type="radio" name="nav1" value="correcta"> NAVEGADOR</label>
+                <label><input type="radio" name="nav1" value="incorrecta"> TELEVISIÓN</label>
+            </div>
+            <div class="pregunta" id="nav-p2">
+                <p>2. Aquí escribo la dirección de una página web.</p>
+                <label><input type="radio" name="nav2" value="correcta"> BARRA DE DIRECCIONES</label>
+                <label><input type="radio" name="nav2" value="incorrecta"> BARRA DE TAREAS</label>
+            </div>
+            <div class="pregunta" id="nav-p3">
+                <p>3. Me deja abrir varias páginas al mismo tiempo.</p>
+                <label><input type="radio" name="nav3" value="correcta"> PESTAÑAS</label>
+                <label><input type="radio" name="nav3" value="incorrecta"> CARPETAS</label>
+            </div>
+            <div class="pregunta" id="nav-p4">
+                <p>4. Sirve para guardar mis paginas favoritas.</p>
+                <label><input type="radio" name="nav4" value="correcta"> FAVORITOS</label>
+                <label><input type="radio" name="nav4" value="incorrecta"> ARCHIVOS</label>
+            </div>
+            <div class="pregunta" id="nav-p5">
+                <p>5. Es un ejemplo de navegador con un zorro de fuego.</p>
+                <label><input type="radio" name="nav5" value="correcta"> FIREFOX</label>
+                <label><input type="radio" name="nav5" value="incorrecta"> CHROME</label>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📏 3. Unidades de Medida</h2>
+            <ul>
+                <li><strong>Velocidad de datos:</strong> bits/segundo, kbps, Mbps, Gbps para redes.</li>
+                <li><strong>Procesamiento:</strong> Hz (ciclos/seg), MHz / GHz de cpu.</li>
+                <li><strong>Almacenamiento:</strong> Byte (B), KB, MB, GB, TB.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Verdadero o Falso</h3>
+            <p>Escribe la letra "<strong>v</strong>" si la oración es verdadera y "<strong>f</strong>" si es falsa.</p>
+
+            <ol style="line-height: 2.5;">
+                <li>bps mide almacenamiento. <input type="text" id="vf-1" placeholder="v / f" maxlength="1" data-res="f"></li>
+                <li>Un procesador de 2GHz se refiere a procesamiento. <input type="text" id="vf-2" placeholder="v / f" maxlength="1" data-res="v"></li>
+                <li>1 GB guarda fotos y videos. <input type="text" id="vf-3" placeholder="v / f" maxlength="1" data-res="v"></li>
+                <li>El procesamiento más común trabaja hacia el CPU. <input type="text" id="vf-4" placeholder="v / f" maxlength="1" data-res="v"></li>
+                <li>La RAM en GB representa almacenamiento / memoria. <input type="text" id="vf-5" placeholder="v / f" maxlength="1" data-res="v"></li>
+            </ol>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📶 4. Conectividad</h2>
+            <p>La conectividad es la capacidad de dispositivos, computadoras móviles, servidores o personas para enlazarse y compartir información, ya sea de forma cableada o inalámbrica.</p>
+            <p>Sus elementos esenciales incluyen:</p>
+            <ul>
+                <li>Dispositivos finales (PC, celulares).</li>
+                <li>Dispositivos de red (Routers, Switches).</li>
+                <li>Medios de transmisión (Fibra óptica, cables, WiFi).</li>
+                <li>Proveedores de Internet (ISP).</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Memorama de Conectividad</h3>
+            <p>Encuentra las imágenes iguales. Haz clic en las tarjetas para voltearlas.</p>
+
+            <div class="memorama-grid" id="juego-memorama">
+                </div>
+            <div style="text-align: center;"><button class="btn-ui" onclick="iniciarMemorama()">🔄 Reiniciar Memorama</button></div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📜 5. Licencia GPL y Código Abierto</h2>
+            <p>La licencia GPL (Licencia Pública General) es un tipo de licencia de software libre creada por Richard Stallman. Permite <strong>usar, modificar y distribuir</strong> programas libremente. Obliga a que cualquier versión modificada también se comparta con la misma licencia y con su código abierto (Copyleft).</p>
+
+            <div class="codigo-caja">
+                # Ejemplo de código Python<br>
+                def suma(a, b):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;resultado = a + b<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;return resultado<br><br>
+                def saludo(nombre):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;mensaje = "Hola, " + nombre<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;return mensaje<br><br>
+                print(saludo("Mundo"))
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Caso Práctico</h3>
+            <p>María obtiene un programa con licencia GPL, realiza cambios en su funcionamiento (modifica el código) y desea compartir su versión mejorada con otras personas.</p>
+
+            <div class="pregunta" id="gpl-p1">
+                <p>1. ¿María puede compartir su versión modificada del programa?</p>
+                <label><input type="radio" name="gpl1" value="correcta"> Sí</label>
+                <label><input type="radio" name="gpl1" value="incorrecta"> No</label>
+            </div>
+            <div class="pregunta" id="gpl-p2">
+                <p>2. ¿María debe compartir también el código fuente de los cambios que hizo?</p>
+                <label><input type="radio" name="gpl2" value="correcta"> Sí</label>
+                <label><input type="radio" name="gpl2" value="incorrecta"> No</label>
+            </div>
+            <div class="pregunta" id="gpl-p3">
+                <p>3. ¿María puede elegir mantener los cambios en privado y NO compartirlos (si distribuye el programa)?</p>
+                <label><input type="radio" name="gpl3" value="incorrecta"> Sí</label>
+                <label><input type="radio" name="gpl3" value="correcta"> No</label>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario General</h2>
+            <div class="glosario-termino">GPL (Licencia Pública General):</div>
+            <p>Licencia de software libre que permite usar, copiar y compartir programas.</p>
+
+            <div class="glosario-termino">Software Libre:</div>
+            <p>Programas que puedes usar, estudiar, modificar y distribuir libremente.</p>
+
+            <div class="glosario-termino">Código fuente:</div>
+            <p>Es el idioma en el que está escrito un programa y la GPL exige que esté disponible.</p>
+
+            <div class="glosario-termino">Copyleft:</div>
+            <p>Regla que obliga a que cualquier modificación de un programa siga siendo libre con la misma licencia.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* Validación Instantánea Navegadores y GPL (Radio Buttons) */
+        function configurarRadios() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    let nombreGrupo = this.name;
+                    let cajaPregunta = this.closest('.pregunta');
+                    let valorSeleccionado = this.value;
+
+                    cajaPregunta.classList.remove('correcto', 'incorrecto');
+                    if (valorSeleccionado === "correcta") {
+                        cajaPregunta.classList.add('correcto');
+                    } else {
+                        cajaPregunta.classList.add('incorrecto');
+                    }
+                });
+            });
+        }
+
+        /* Validación Instantánea Unidades V/F (Text Inputs) */
+        function configurarVF() {
+            document.querySelectorAll('input[id^="vf-"]').forEach(input => {
+                input.addEventListener('input', function() {
+                    let respuestaCorrecta = this.getAttribute('data-res');
+                    let valor = this.value.trim().toLowerCase();
+
+                    this.classList.remove('correcto', 'incorrecto');
+                    if (valor === 'v' || valor === 'f') {
+                        if (valor === respuestaCorrecta) {
+                            this.classList.add('correcto');
+                        } else {
+                            this.classList.add('incorrecto');
+                        }
+                    }
+                });
+            });
+        }
+
+        /* Lógica del Juego del Ahorcado */
+        const palabrasAhorcado = ["MEMORIA", "HILO", "SISTEMA", "USUARIO"];
+        let palabraActual = "";
+        let letrasAdivinadas = [];
+        let errores = 0;
+        const maxErrores = 6;
+        const dibujosAhorcado = [
+            `\n  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========`
+        ];
+
+        function iniciarAhorcado() {
+            palabraActual = palabrasAhorcado[Math.floor(Math.random() * palabrasAhorcado.length)];
+            letrasAdivinadas = [];
+            errores = 0;
+            document.getElementById('mensaje-ahorcado').innerText = "";
+            document.getElementById('mensaje-ahorcado').style.color = "var(--color-texto)";
+            actualizarTableroAhorcado();
+            generarTeclado();
+        }
+
+        function actualizarTableroAhorcado() {
+            document.getElementById('dibujo-ahorcado').innerText = dibujosAhorcado[errores];
+            let display = palabraActual.split('').map(letra => letrasAdivinadas.includes(letra) ? letra : "_").join(" ");
+            document.getElementById('palabra-ahorcado').innerText = display;
+
+            if (!display.includes("_")) {
+                document.getElementById('mensaje-ahorcado').innerText = "¡Ganaste!";
+                document.getElementById('mensaje-ahorcado').style.color = "#28a745";
+                desactivarTeclado();
+            } else if (errores >= maxErrores) {
+                document.getElementById('mensaje-ahorcado').innerText = "Perdiste. La palabra era: " + palabraActual;
+                document.getElementById('mensaje-ahorcado').style.color = "#dc3545";
+                desactivarTeclado();
+            }
+        }
+
+        function generarTeclado() {
+            const tecladoContainer = document.getElementById('teclado-ahorcado');
+            tecladoContainer.innerHTML = '';
+            const alfabeto = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split('');
+            alfabeto.forEach(letra => {
+                let btn = document.createElement('button');
+                btn.innerText = letra;
+                btn.id = "btn-ahorcado-" + letra;
+                btn.onclick = () => adivinarLetra(letra);
+                tecladoContainer.appendChild(btn);
+            });
+        }
+
+        function adivinarLetra(letra) {
+            document.getElementById("btn-ahorcado-" + letra).disabled = true;
+            if (palabraActual.includes(letra)) {
+                letrasAdivinadas.push(letra);
+            } else {
+                errores++;
+            }
+            actualizarTableroAhorcado();
+        }
+
+        function desactivarTeclado() {
+            document.querySelectorAll('#teclado-ahorcado button').forEach(b => b.disabled = true);
+        }
+
+
+        /* Lógica del Memorama */
+        const iconosMemorama = [
+            '<i class="fa-solid fa-globe"></i>', '<i class="fa-solid fa-globe"></i>', // Dispositivos finales/Internet
+            '<i class="fa-solid fa-wifi"></i>', '<i class="fa-solid fa-wifi"></i>',   // Inalámbrico
+            '<i class="fa-solid fa-server"></i>', '<i class="fa-solid fa-server"></i>', // Servidores/Routers
+            '<i class="fa-solid fa-satellite-dish"></i>', '<i class="fa-solid fa-satellite-dish"></i>' // Transmisión
+        ];
+        let cartasVolteadas = [];
+        let paresEncontrados = 0;
+        let bloqueado = false;
+
+        function iniciarMemorama() {
+            const grid = document.getElementById('juego-memorama');
+            grid.innerHTML = '';
+            cartasVolteadas = [];
+            paresEncontrados = 0;
+            bloqueado = false;
+
+            // Barajar
+            let iconosMezclados = iconosMemorama.sort(() => 0.5 - Math.random());
+
+            iconosMezclados.forEach((icono, index) => {
+                let carta = document.createElement('div');
+                carta.classList.add('carta');
+                carta.dataset.valor = icono;
+                carta.innerHTML = `
+                    <div class="carta-inner">
+                        <div class="carta-frente"><i class="fa-solid fa-question"></i></div>
+                        <div class="carta-atras">${icono}</div>
+                    </div>
+                `;
+                carta.addEventListener('click', voltearCarta);
+                grid.appendChild(carta);
+            });
+        }
+
+        function voltearCarta() {
+            if (bloqueado || this.classList.contains('volteada') || this.classList.contains('encontrada')) return;
+
+            this.classList.add('volteada');
+            cartasVolteadas.push(this);
+
+            if (cartasVolteadas.length === 2) {
+                bloqueado = true;
+                verificarPar();
+            }
+        }
+
+        function verificarPar() {
+            let [c1, c2] = cartasVolteadas;
+            if (c1.dataset.valor === c2.dataset.valor) {
+                c1.classList.add('encontrada');
+                c2.classList.add('encontrada');
+                paresEncontrados++;
+                resetearTurno();
+            } else {
+                setTimeout(() => {
+                    c1.classList.remove('volteada');
+                    c2.classList.remove('volteada');
+                    resetearTurno();
+                }, 1000);
+            }
+        }
+
+        function resetearTurno() {
+            cartasVolteadas = [];
+            bloqueado = false;
+        }
+
+        /* Inicializar todo al cargar */
+        window.onload = function() {
+            configurarRadios();
+            configurarVF();
+            iniciarAhorcado();
+            iniciarMemorama();
+        }
+    </script>
+</body>
+</html>

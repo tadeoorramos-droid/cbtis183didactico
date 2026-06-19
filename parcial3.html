@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tercer Parcial - Cultura Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root { --color-fondo: #FDFCF0; --color-texto: #800020; --color-acento: #800020; --color-secundario: #800020; --color-tarjeta: #FFFFFF; --color-borde: #800020; }
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; }
+        body.scheme-warm { --color-acento: #9333EA; --color-secundario: #F472B6; }
+        body.dark-mode { --color-fondo: #1A202C; --color-texto: #E2E8F0; --color-tarjeta: #2D3748; --color-borde: #4A5568; }
+        body { font-family: 'Verdana', sans-serif; background: var(--color-fondo); color: var(--color-texto); line-height: 1.7; margin: 0; transition: 0.4s; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        h1, h2, h3 { color: var(--color-acento); } h1 { border-bottom: 3px solid var(--color-secundario); text-align: center; padding-bottom: 10px; }
+        .seccion-tarjeta { background: var(--color-tarjeta); border: 1px solid var(--color-borde); border-left: 5px solid var(--color-secundario); border-radius: 8px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s; }
+        .seccion-tarjeta:hover { box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        strong { background: var(--color-secundario); color: var(--color-tarjeta); padding: 1px 4px; border-radius: 4px; font-weight: 900; }
+        .navegacion { background: var(--color-acento); padding: 10px 0; margin-bottom: 40px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .navegacion ul { list-style: none; padding: 0; display: flex; justify-content: center; margin: 0; }
+        .navegacion li { margin: 0 10px; position: relative; }
+        .navegacion a { color: white; text-decoration: none; padding: 10px 15px; display: block; font-weight: bold; border-radius: 6px; transition: 0.3s; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+        .menu-desplegable { display: none; position: absolute; top: 100%; left: 0; background: var(--color-acento); min-width: 200px; border-radius: 0 0 8px 8px; }
+        .navegacion li:hover .menu-desplegable { display: block; }
+        .controles-interfaz { display: flex; justify-content: flex-end; gap: 10px; padding: 10px 0; }
+        .btn-control { background: var(--color-tarjeta); color: var(--color-acento); border: none; padding: 8px 12px; border-radius: 12px; cursor: pointer; transition: 0.4s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px; }
+        .btn-control:hover { transform: translateY(-5px); background: var(--color-acento); color: var(--color-tarjeta); }
+        .btn-control.active { background: var(--color-acento); color: var(--color-tarjeta); }
+
+        /* Estilos Video */
+        .contenedor-video { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.2); background: #000; margin: 15px 0; }
+        video { width: 100%; display: block; outline: none; }
+
+        /* Actividad interactiva */
+        .area-quiz { text-align: center; margin-top: 20px; }
+        .opcion-btn { background: var(--color-secundario); color: white; border: none; padding: 10px 20px; margin: 5px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.2s; }
+        .opcion-btn:hover { background: var(--color-acento); }
+        .opcion-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        #progreso-3 { height: 10px; background-color: #E2E8F0; border-radius: 5px; margin-top: 15px; }
+        #barra-3 { height: 100%; width: 0; background-color: #48BB78; border-radius: 5px; transition: width 0.5s; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+
+
+    <nav class="navegacion">
+          <ul>
+              <li><a href="CulturaDigital1.html">🏠 INICIO</a></li>
+              <li>
+                  <a href="#">PARCIALES ▼</a>
+                  <div class="menu-desplegable">
+                      <a href="parcial1.html">✅ 1er PARCIAL</a>
+                      <a href="parcial2.html">📝 2do PARCIAL</a>
+                      <a href="parcial3.html">💡 3er PARCIAL</a>
+                  </div>
+              </li>
+              <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+              <li><a href="NUEVO.html" style="background: rgba(255,255,255,0.1);">🔄 CAMBIAR MATERIA</a></li>
+          </ul>
+      </nav>
+      <div class="container">
+          <header>
+              <div class="controles-interfaz">
+                  <button class="btn-control" onclick="cambiarEsquema('cool')">🌿 Frío</button>
+                  <button class="btn-control" onclick="cambiarEsquema('neutral')">⚪ Neutro</button>
+                  <button class="btn-control" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+              </div>
+              <h1>📝 SEGUNDO PARCIAL</h1>
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h3>1. Pensamiento Computacional: Pasos para Solucionar un Problema</h3>
+            <p>Para resolver cualquier problema (en la computadora o en la vida real), debemos seguir 4 pasos lógicos:</p>
+
+            <ol>
+                <li><strong>Identificar:</strong> Saber cuál es el problema.</li>
+                <li><strong>Comprender:</strong> Entender los detalles del problema.</li>
+                <li><strong>Analizar:</strong> Pensar en posibles soluciones.</li>
+                <li><strong>Resolver:</strong> Aplicar la mejor solución.</li>
+            </ol>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h3>2. Diagramas de Flujo</h3>
+            <p>Son dibujos que representan los pasos de un proceso:</p>
+
+            <ul>
+                <li><strong>Óvalo:</strong> Inicio o Fin del proceso.</li>
+                <li><strong>Rectángulo:</strong> Una acción o paso.</li>
+                <li><strong>Rombo:</strong> Una decisión (Sí o No).</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta" style="border-left-color: #4299E1; background-color: #F0F9FF;">
+            <h3>🎬 3. Video de Apoyo</h3>
+            <p>Mira este video explicativo sobre los temas del Tercer Parcial:</p>
+
+            <div class="contenedor-video">
+                <video controls poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
+                    <source src="videoparcial3.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de videos.
+                </video>
+            </div>
+
+        </section>
+
+        <section class="seccion-tarjeta" style="background-color: #EBF8FF; border-left-color: #800020;">
+            <h3>🧩 Quiz: Lógica y Diagramas</h3>
+
+            <div class="area-quiz">
+                <p id="pregunta-quiz-3" style="font-size: 1.3em; font-weight: bold; margin-bottom: 15px;">Cargando pregunta...</p>
+
+                <div id="opciones-quiz-3"></div>
+
+                <div id="progreso-3">
+                    <div id="barra-3"></div>
+                </div>
+
+                <p id="feedback-quiz-3" style="margin-top: 15px; min-height: 20px;"></p>
+                <p id="resultado-final-3" style="margin-top: 20px; font-size: 1.5em; display: none;"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function alternarModo() {
+            const b=document.body, btn=document.getElementById('toggleModo');
+            const m=b.classList.toggle('dark-mode');
+            btn.innerHTML=m?'<i class="fa-solid fa-sun"></i> Día':'<i class="fa-solid fa-moon"></i> Noche';
+            localStorage.setItem('themeMode',m?'dark':'light');
+        }
+
+        function cambiarEsquema(s,btn) {
+            const b=document.body;
+            b.classList.remove('scheme-cool','scheme-warm');
+            if(s!=='neutral') b.classList.add('scheme-'+s);
+            document.querySelectorAll('.btn-control[data-scheme]').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            localStorage.setItem('themeScheme',s);
+        }
+
+        document.addEventListener('DOMContentLoaded',()=>{
+            if(localStorage.getItem('themeMode')==='dark'){
+                document.body.classList.add('dark-mode');
+                document.getElementById('toggleModo').innerHTML='<i class="fa-solid fa-sun"></i> Día';
+            }
+            const s=localStorage.getItem('themeScheme');
+            if(s){
+                const b=document.querySelector(`.btn-control[data-scheme="${s}"]`);
+                if(b) cambiarEsquema(s,b);
+            }
+            cargarPregunta3();
+        });
+
+        const preguntas3 = [
+            { pregunta: "¿Cuál es el primer paso para solucionar un problema?", opciones: ["Resolver", "Analizar", "Identificar"], respuesta: "Identificar" },
+            { pregunta: "En un diagrama de flujo, el óvalo significa:", opciones: ["Proceso", "Inicio / Fin", "Decisión"], respuesta: "Inicio / Fin" },
+            { pregunta: "¿Qué paso lógico va inmediatamente después de 'Comprender'?", opciones: ["Resolver", "Analizar", "Identificar"], respuesta: "Analizar" }
+        ];
+
+        let indiceActual3 = 0;
+        let score3 = 0;
+        const totalPreguntas3 = preguntas3.length;
+
+        function cargarPregunta3() {
+            if (indiceActual3 >= totalPreguntas3) {
+                mostrarResultadoFinal3();
+                return;
+            }
+
+            const p = preguntas3[indiceActual3];
+            document.getElementById('pregunta-quiz-3').innerText = p.pregunta;
+            const opcionesDiv = document.getElementById('opciones-quiz-3');
+            opcionesDiv.innerHTML = '';
+            document.getElementById('feedback-quiz-3').innerText = '';
+
+            p.opciones.forEach(opcion => {
+                const button = document.createElement('button');
+                button.className = 'opcion-btn';
+                button.innerText = opcion;
+                button.onclick = () => verificarRespuesta3(opcion, p.respuesta, button);
+                opcionesDiv.appendChild(button);
+            });
+
+            const porcentaje = (indiceActual3 / totalPreguntas3) * 100;
+            document.getElementById('barra-3').style.width = porcentaje + '%';
+        }
+
+        function verificarRespuesta3(seleccion, respuestaCorrecta, boton) {
+            document.querySelectorAll('#opciones-quiz-3 .opcion-btn').forEach(btn => btn.disabled = true);
+            const feedback = document.getElementById('feedback-quiz-3');
+
+            if (seleccion === respuestaCorrecta) {
+                score3++;
+                feedback.innerHTML = "<span style='color: green;'>¡Correcto! ✔️</span>";
+                boton.style.backgroundColor = '#48BB78';
+            } else {
+                feedback.innerHTML = "<span style='color: red;'>Incorrecto. La respuesta era: " + respuestaCorrecta + " ❌</span>";
+                boton.style.backgroundColor = '#E53E3E';
+                document.querySelectorAll('#opciones-quiz-3 .opcion-btn').forEach(btn => {
+                    if (btn.innerText === respuestaCorrecta) btn.style.backgroundColor = '#48BB78';
+                });
+            }
+
+            setTimeout(() => {
+                indiceActual3++;
+                cargarPregunta3();
+            }, 1500);
+        }
+
+        function mostrarResultadoFinal3() {
+            document.getElementById('pregunta-quiz-3').style.display = 'none';
+            document.getElementById('opciones-quiz-3').style.display = 'none';
+            document.getElementById('feedback-quiz-3').style.display = 'none';
+            document.getElementById('progreso-3').style.display = 'none';
+
+            const resultadoDiv = document.getElementById('resultado-final-3');
+            resultadoDiv.style.display = 'block';
+            resultadoDiv.innerHTML = `¡Quiz Finalizado! Tu puntaje es: <strong>${score3} de ${totalPreguntas3}</strong>.`;
+
+            if (score3 >= totalPreguntas3 * 0.75) {
+                resultadoDiv.style.color = 'green';
+            } else {
+                resultadoDiv.style.color = 'orange';
+            }
+        }
+    </script>
+</body>
+</html>

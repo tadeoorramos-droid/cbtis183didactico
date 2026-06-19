@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital II - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37; /* Color Oro para resaltar */
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        /* Paletas Adaptativas */
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; }
+        body.scheme-warm { --color-acento: #9333EA; --color-secundario: #F472B6; }
+
+        /* Modo Noche (Para TDA/Fatiga Visual) */
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* Encabezado */
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* Navegación con los 5 Propósitos */
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center; flex-wrap: wrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s;
+            font-size: 0.85rem;
+        }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); color: var(--color-secundario); }
+
+        /* Tarjetas de Contenido */
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        strong {
+            background-color: var(--color-secundario);
+            color: #000; /* Texto oscuro sobre oro para mejor lectura */
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .controles {
+            display: flex; justify-content: flex-end; gap: 10px; padding: 10px;
+        }
+        .btn-ui {
+            padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde);
+            cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem;
+            color: var(--color-acento);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="NUEVO.html" class="btn-regresar">← Volver al Portal Principal</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>CULTURA DIGITAL II 🌐</h1>
+            <p>Selecciona un propósito formativo para comenzar a trabajar.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="#">🏠 INICIO</a></li>
+            <li><a href="PF21.html">🎯 PF1</a></li>
+            <li><a href="PF22.html">🤝 PF2</a></li>
+            <li><a href="PF23.html">🔍 PF3</a></li>
+            <li><a href="PF24.html">📊 PF4</a></li>
+            <li><a href="PF25.html">🌐 PF5</a></li>
+            <li><a href="juegos2.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h2>Bienvenido a Cultura Digital II</h2>
+            <p>En este semestre nos enfocaremos en 5 grandes objetivos formativos:</p>
+            <hr style="border: 0; border-top: 1px solid var(--color-secundario); margin: 20px 0;">
+
+            <p><strong>P1:</strong> Innovación y aprendizaje eficiente.</p>
+            <p><strong>P2:</strong> TICCAD y trabajo colaborativo.</p>
+            <p><strong>P3:</strong> Métodos de investigación digital.</p>
+            <p><strong>P4:</strong> Procesamiento de datos y gráficas.</p>
+            <p><strong>P5:</strong> Difusión de información en la Web.</p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📝 Instrucciones</h2>
+            <p>Haz clic en cualquiera de los propósitos (<strong>PF1 al PF5</strong>) en el menú superior para acceder a las actividades y contenidos de cada sección.</p>
+        </section>
+    </div>
+
+    <script>
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+    </script>
+</body>
+</html>

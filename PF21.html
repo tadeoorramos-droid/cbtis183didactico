@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propósito 1 - Cultura Digital II</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37; /* Color Oro para resaltar */
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+            --color-error: #EF4444;
+            --color-exito: #10B981;
+        }
+
+        /* Paletas Adaptativas */
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; }
+        body.scheme-warm { --color-acento: #9333EA; --color-secundario: #F472B6; }
+
+        /* Modo Noche (Para TDA/Fatiga Visual) */
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 20px 0; }
+        h1 { color: var(--color-acento); border-bottom: 4px solid var(--color-secundario); display: inline-block; }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .navegacion ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+        .navegacion a { color: white; text-decoration: none; padding: 15px 15px; display: block; font-weight: bold; font-size: 0.9rem; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        /* Actividad */
+        .pregunta-bloque {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(128, 0, 32, 0.05);
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+        /* Colores de validación */
+        .correcta { border-color: var(--color-exito) !important; background: rgba(16, 185, 129, 0.1); }
+        .incorrecta { border-color: var(--color-error) !important; background: rgba(239, 68, 68, 0.1); }
+
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--color-borde);
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1rem;
+            background: white;
+            color: black;
+        }
+
+        /* Video Local */
+        .reproductor-video {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid var(--color-secundario);
+            background: #000;
+        }
+
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); color: var(--color-acento); font-weight: bold; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+        <header>
+            <h1>Propósito 1: Trabajo Colaborativo</h1>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="CulturaDigital2.html">🏠 INICIO</a></li>
+            <li><a href=" PF21.html">🎯 PF1</a></li>
+            <li><a href="PF22.html">🤝 PF2</a></li>
+            <li><a href="PF23.html">🔍 PF3</a></li>
+            <li><a href="PF24.html">📊 PF4</a></li>
+            <li><a href="PF25.html">🌐 PF5</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h2>📖 Concepto Clave</h2>
+            <p>El <strong>trabajo colaborativo</strong> es una metodología o estrategia educativa y social en la que varias personas trabajan juntas para alcanzar un <strong>objetivo común</strong>.</p>
+            <p>Se adapta la organización, el ritmo y las actividades según las necesidades de cada integrante para lograr éxito mutuo.</p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>✍️ Actividad: Completa la oración</h2>
+            <p>Selecciona una opción y el recuadro se marcará automáticamente:</p>
+
+            <div class="pregunta-bloque" id="bloque1">
+                <p>1.- ¿El trabajo colaborativo es una?</p>
+                <select id="r1" onchange="validarIndividual('r1', 'bloque1', 'Metodología')">
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Metodología">a) Metodología</option>
+                    <option value="Ley">b) Ley</option>
+                    <option value="Religión">c) Religión</option>
+                </select>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque2">
+                <p>2.- Una característica del trabajo colaborativo es la independencia...</p>
+                <select id="r2" onchange="validarIndividual('r2', 'bloque2', 'Positiva')">
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Positiva">a) Positiva</option>
+                    <option value="Rara">b) Rara</option>
+                    <option value="Mala">c) Mala</option>
+                </select>
+            </div>
+
+            <div class="pregunta-bloque" id="bloque3">
+                <p>3.- Una ventaja del trabajo colaborativo es mejorar el...</p>
+                <select id="r3" onchange="validarIndividual('r3', 'bloque3', 'Aprendizaje')">
+                    <option value="">Selecciona una opción...</option>
+                    <option value="Aprendizaje">a) Aprendizaje</option>
+                    <option value="Internet">b) Internet</option>
+                    <option value="Aire">c) Aire</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🎥 Video de Refuerzo</h2>
+            <p>Reproduce el archivo de video local para repasar los conceptos:</p>
+            <video class="reproductor-video" controls>
+                <source src="VPF21.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </section>
+        <section class="seccion-tarjeta">
+            <h2>🎥 Video de Refuerzo</h2>
+            <p>Reproduce el archivo de video local para repasar los conceptos:</p>
+            <video class="reproductor-video" controls>
+                <source src="VPF212.mp4" type="video/mp4">
+                Tu navegador no soporta la reproducción de videos.
+            </video>
+        </section>
+    </div>
+
+    <script>
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool', 'scheme-warm');
+            if (esquema !== 'neutral') body.classList.add('scheme-' + esquema);
+        }
+
+        function validarIndividual(idSelect, idBloque, respuestaCorrecta) {
+            const select = document.getElementById(idSelect);
+            const bloque = document.getElementById(idBloque);
+
+            if (select.value === respuestaCorrecta) {
+                bloque.classList.remove('incorrecta');
+                bloque.classList.add('correcta');
+            } else if (select.value === "") {
+                bloque.classList.remove('correcta', 'incorrecta');
+            } else {
+                bloque.classList.remove('correcta');
+                bloque.classList.add('incorrecta');
+            }
+        }
+    </script>
+</body>
+</html>

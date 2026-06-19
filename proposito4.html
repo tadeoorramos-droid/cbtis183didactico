@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        /* UTILIDADES COMUNES */
+        .correcto { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important;}
+        .incorrecto { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important;}
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: shake 0.4s; border-color: #dc3545 !important; background-color: #f8d7da !important; }
+
+        /* JUEGOS BÁSICOS (Batalla, Memorama, DIY, Juicio) */
+        .grid-casos { display: grid; gap: 15px; }
+        .caso-box { background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; border: 1px solid var(--color-borde); }
+        .botones-juicio { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-opcion { flex: 1; padding: 10px; border-radius: 5px; border: 2px solid var(--color-borde); background: var(--color-tarjeta); font-weight: bold; cursor: pointer; transition: 0.3s; color: var(--color-texto); }
+        .btn-opcion:hover { background: var(--color-secundario); color: black; }
+
+        .memorama-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 500px; margin: 20px auto; }
+        .carta { aspect-ratio: 3/4; perspective: 1000px; cursor: pointer; }
+        .carta-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+        .carta.volteada .carta-inner { transform: rotateY(180deg); }
+        .carta-frente, .carta-atras { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid var(--color-borde); font-size: 2.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .carta-frente { background-color: var(--color-acento); color: white; }
+        .carta-atras { background-color: white; color: var(--color-acento); transform: rotateY(180deg); }
+        .carta.encontrada .carta-inner { transform: rotateY(180deg); }
+        .carta.encontrada .carta-atras { background-color: #d4edda; border-color: #28a745; color: #28a745; }
+
+        .diy-input { width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid var(--color-borde); border-radius: 5px; background: var(--color-fondo); color: var(--color-texto); font-family: inherit; }
+
+        .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 600px) { .col-2 { grid-template-columns: 1fr; } }
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+
+        /* --- WIREFRAMES (DIBUJOS CSS) --- */
+        .wireframe { border: 3px solid var(--color-borde); border-radius: 8px; overflow: hidden; margin-top: 20px; font-family: 'Segoe UI', sans-serif; position: relative;}
+        .wf-top { display: flex; justify-content: space-between; align-items: center; padding: 5px 10px; color: white; font-size: 0.85rem;}
+        .wf-ribbon { background: #f3f2f1; padding: 10px; border-bottom: 1px solid #ccc; display: flex; flex-direction: column; gap: 8px; min-height: 50px;}
+        .wf-middle { display: flex; height: 250px; background: #e6e6e6; position: relative;}
+        .wf-workspace { flex: 1; background: white; margin: 10px; border: 1px solid #ccc; box-shadow: 0 0 5px rgba(0,0,0,0.1); position: relative;}
+        .wf-bottom { display: flex; justify-content: space-between; align-items: center; padding: 5px 10px; color: white; font-size: 0.85rem;}
+        .wf-taskbar { background: #222; height: 40px; display: flex; align-items: center; padding: 0 10px; gap: 15px; color: #ddd;}
+
+        .dropzone { border: 2px dashed #ffcc00; background: rgba(255,255,255,0.8); min-width: 35px; min-height: 25px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; padding: 2px 8px; font-size: 0.85rem; color: #333; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2);}
+        .dropzone:hover { background: rgba(255,255,255,1); transform: scale(1.1);}
+        .dz-filled { border-style: solid; border-color: #28a745; background: #d4edda; color: #155724; cursor: default; box-shadow: none;}
+
+        /* Lista Tachable */
+        .lista-palabras { background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; margin-bottom: 20px;}
+        .lista-palabras ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;}
+        @media(max-width: 600px) { .lista-palabras ul { grid-template-columns: 1fr; } }
+        .lista-palabras li { font-weight: bold; padding: 5px 10px; border-radius: 5px; transition: 0.3s;}
+        .palabra-tachada { text-decoration: line-through; color: #155724; background-color: #d4edda; opacity: 0.8; }
+
+        /* Lista de palabras arrastrables WORD */
+        .lista-drags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: rgba(0,0,0,0.05); padding: 15px; border-radius: 8px;}
+        .drag-item { background: var(--color-tarjeta); border: 2px solid var(--color-acento); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; cursor: pointer; transition: 0.2s; user-select: none; }
+        .drag-item.selected { background: var(--color-acento); color: white; transform: scale(1.1); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .drag-item.hidden { display: none; }
+
+        /* Tema Word */
+        .wf-word .wf-top { background: #2b579a; }
+        .wf-word .wf-bottom { background: #0078d7; }
+
+        /* Tema Excel */
+        .wf-excel .wf-top { background: #217346; }
+        .wf-excel .wf-bottom { background: #1e6d42; }
+        .wf-excel-grid { display: grid; grid-template-columns: 30px repeat(4, 1fr); grid-template-rows: 20px repeat(5, 1fr); width: 100%; height: 100%; border-collapse: collapse; background: white;}
+        .wf-excel-grid div { border: 1px solid #ddd; }
+        .wf-excel-grid .header { background: #f3f2f1; text-align: center; font-size: 0.8rem; color: #666;}
+        .excel-input { width: 100px; padding: 4px; font-size: 0.8rem; border: 2px solid #666; border-radius: 3px; text-align: center; font-weight: bold; outline: none; transition: 0.3s;}
+
+        /* Tema PPT (Rompecabezas) */
+        .ppt-puzzle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px;}
+        .ppt-piece { background: white; border: 2px solid var(--color-borde); padding: 10px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; min-height: 120px;}
+        .ppt-grafico { width: 100%; height: 60px; background: #eee; border: 1px dashed #ccc; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #555; border-radius: 4px; margin-bottom: 10px;}
+        .ppt-piece input { width: 50px; text-align: center; font-size: 1.2rem; border: 2px solid var(--color-borde); border-radius: 5px; outline: none; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 4</h1>
+            <p>Utiliza herramientas de software libre y explora alternativas a los programas de paga o de servicio.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html" class="activo">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🕊️ 1. Las 4 Libertades del Software Libre</h2>
+            <p>El software libre surge como alternativa al software cerrado, permitiendo que los usuarios tengan control sobre la tecnología. Se basa en la colaboración y el acceso abierto al conocimiento.</p>
+
+            <h3>Las Cuatro Libertades Esenciales:</h3>
+            <ol>
+                <li><strong>Ejecutar</strong> el programa para cualquier propósito.</li>
+                <li><strong>Estudiar y modificar</strong> el código.</li>
+                <li><strong>Distribuir</strong> copias.</li>
+                <li><strong>Mejorar</strong> el programa y compartir las mejoras.</li>
+            </ol>
+            <p><strong>Importancia:</strong> Es accesible, flexible, fomenta la colaboración, reduce costos, mejora la seguridad y promueve la innovación.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: El Juicio del Software</h3>
+            <p>Conviértete en un "juez". Decide si las siguientes acciones respetan o no las libertades del software libre.</p>
+
+            <div class="grid-casos">
+                <div class="caso-box">
+                    <p><strong>Caso 1:</strong> Una empresa permite usar su programa, pero no deja ver el código.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="juzgar(this, false)">Correcto</button>
+                        <button class="btn-opcion" onclick="juzgar(this, true)">Incorrecto</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>Caso 2:</strong> Un usuario modifica un programa libre y comparte los cambios con otros.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="juzgar(this, true)">Correcto</button>
+                        <button class="btn-opcion" onclick="juzgar(this, false)">Incorrecto</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>Caso 3:</strong> Una persona usa un software libre para fines personales sin restricciones.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="juzgar(this, true)">Correcto</button>
+                        <button class="btn-opcion" onclick="juzgar(this, false)">Incorrecto</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>Caso 4:</strong> Una empresa copia un programa y prohíbe que otros lo compartan.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="juzgar(this, false)">Correcto</button>
+                        <button class="btn-opcion" onclick="juzgar(this, true)">Incorrecto</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>Caso 5:</strong> Un desarrollador mejora un software y distribuye la nueva versión.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="juzgar(this, true)">Correcto</button>
+                        <button class="btn-opcion" onclick="juzgar(this, false)">Incorrecto</button>
+                    </div>
+                </div>
+            </div>
+            <p id="mensaje-juicio" style="font-weight: bold; margin-top: 15px; text-align: center; font-size: 1.1rem;"></p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🐧 2. GNU/LINUX</h2>
+            <p><strong>GNU/LINUX</strong> es un sistema operativo (un conjunto de programas que le permiten interactuar con su ordenador y ejecutar otros programas). Consiste en programas fundamentales que el ordenador necesita para comunicar y recibir instrucciones (leer datos en el disco duro, impresoras, etc.).</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Explora Linux con Tux (Memorama)</h3>
+            <p>Encuentra todos los pares de cartas para ganar.</p>
+
+            <div class="memorama-grid" id="juego-memorama">
+                </div>
+            <div style="text-align: center;"><button class="btn-ui" onclick="iniciarMemorama()">🔄 Reiniciar Memorama</button></div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🛠️ 3. Cultura Hacker y el "Hazlo tú mismx" (DIY)</h2>
+            <p>La <strong>cultura hacker</strong> es una subcultura de entusiastas de la tecnología enfocada en la exploración creativa, la resolución de problemas y la mejora de sistemas. Basada en la ética del conocimiento libre.</p>
+            <p>El <strong>"Hazlo tú mismx" (DIY)</strong> significa entender cómo funcionan los dispositivos y el software, modificándolos para satisfacer necesidades propias en lugar de depender de productos cerrados.</p>
+
+            <div class="col-2">
+                <div>
+                    <h3>Ventajas:</h3>
+                    <ul>
+                        <li>Empoderamiento y autonomía tecnológica.</li>
+                        <li>Aprendizaje profesional y práctico.</li>
+                        <li>Innovación y creatividad sin restricciones.</li>
+                        <li>Sostenibilidad y reparación.</li>
+                        <li>Colaboración y seguridad.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Desventajas:</h3>
+                    <ul>
+                        <li>Riesgos de ciberseguridad y delitos.</li>
+                        <li>Consecuencias legales.</li>
+                        <li>Inestabilidad de sistemas.</li>
+                        <li>Costo de actualizaciones y aprendizaje.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Hacking de objetos mundanos</h3>
+            <p>Piensa como un hacker. Ve el mundo como piezas conectadas que puedes modificar.</p>
+
+            <p><strong>1. Elige tu "target":</strong> Escoge un objeto simple (Ej: una lámpara, un candado, un juguete).</p>
+            <input type="text" class="diy-input" placeholder="Objeto elegido...">
+
+            <p><strong>2. Escribe 3 partes que conformen al objeto:</strong></p>
+            <input type="text" class="diy-input" placeholder="A) ...">
+            <input type="text" class="diy-input" placeholder="B) ...">
+            <input type="text" class="diy-input" placeholder="C) ...">
+
+            <p><strong>3. Elige una de esas piezas y aplica el "Mod" (Hacking):</strong> Escribe una idea loca para usar esa pieza en algo para lo que NO fue diseñada.</p>
+            <textarea class="diy-input" rows="3" placeholder="Mi idea loca es..."></textarea>
+            <button class="btn-ui" onclick="alert('¡Idea guardada! Eres todo un hacker.')">💾 Guardar Proyecto DIY</button>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>⚖️ 4. Software Libre vs Open Source</h2>
+
+            <p><strong>Software Libre:</strong> Programas que respetan la libertad de los usuarios. Permiten ejecutar, modificar y mejorar según necesidades. (Se enfoca en la libertad ética).</p>
+            <p><strong>Open Source (Código Abierto):</strong> Método de desarrollo donde el código fuente está disponible públicamente para usar, modificar y registrar. (Se enfoca en lo práctico y técnico).</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Batalla de Conceptos</h3>
+            <p>Presiona la opción correcta según a quién pertenezca la característica para ganar la batalla.</p>
+
+            <div class="grid-casos">
+                <div class="caso-box">
+                    <p><strong>1. VENTAJA:</strong> Ahorro económico, libertad de costo y distribución.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="batalla(this, true)">Software Libre</button>
+                        <button class="btn-opcion" onclick="batalla(this, false)">Open Source</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>2. DESVENTAJA:</strong> Complejidad de uso, falta de soporte técnico y vulnerabilidades.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="batalla(this, false)">Software Libre</button>
+                        <button class="btn-opcion" onclick="batalla(this, true)">Open Source</button>
+                    </div>
+                </div>
+                <div class="caso-box">
+                    <p><strong>3. DESVENTAJA:</strong> Riesgo de discontinuidad, compatibilidad limitada.</p>
+                    <div class="botones-juicio">
+                        <button class="btn-opcion" onclick="batalla(this, true)">Software Libre</button>
+                        <button class="btn-opcion" onclick="batalla(this, false)">Open Source</button>
+                    </div>
+                </div>
+            </div>
+            <p id="mensaje-batalla" style="font-weight: bold; margin-top: 15px; text-align: center; color: #28a745; font-size: 1.2rem;"></p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📄 5. Herramientas de Ofimática</h2>
+            <p>Surgieron en 1970 para organizar tareas administrativas. Reemplazaron métodos manuales como máquinas de escribir.</p>
+            <ul>
+                <li><strong>Procesadores de textos (Word):</strong> Crean, editan y formatean documentos escritos.</li>
+                <li><strong>Hojas de cálculo (Excel):</strong> Se estructuran en filas y columnas (celdas). Almacenan datos y usan fórmulas para cálculos automáticos.</li>
+                <li><strong>Presentaciones (PowerPoint):</strong> Se basan en diapositivas para mostrar información visual y dinámica (texto, imágenes, videos).</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 1: Partes de Word (Tocar y Colocar)</h3>
+            <p><strong>Instrucciones:</strong> Toca primero la palabra resaltada en la lista y luego toca el recuadro gris (con un ?) en el dibujo de Word que le corresponda. ¡Como si arrastraras el número!</p>
+
+            <div class="lista-drags" id="word-drags">
+                <div class="drag-item" data-id="1">1.- Barra de opciones</div>
+                <div class="drag-item" data-id="2">2.- Barra de estado</div>
+                <div class="drag-item" data-id="3">3.- Barra de tareas</div>
+                <div class="drag-item" data-id="4">4.- Regla</div>
+                <div class="drag-item" data-id="5">5.- Barras de desplazamiento</div>
+                <div class="drag-item" data-id="6">6.- Area de trabajo</div>
+                <div class="drag-item" data-id="7">7.- Tipos de vista del doc.</div>
+                <div class="drag-item" data-id="8">8.- Barra de acceso rápido</div>
+                <div class="drag-item" data-id="9">9.- Zoom</div>
+                <div class="drag-item" data-id="10">10.- Barra de titulo</div>
+                <div class="drag-item" data-id="11">11.- Botón office</div>
+                <div class="drag-item" data-id="12">12.- Min, max, cerrar</div>
+            </div>
+
+            <div class="wireframe wf-word">
+                <div class="wf-top">
+                    <div style="display:flex; gap:15px; align-items:center;">
+                        <div class="dropzone" data-target="11" onclick="dropHere(this)" title="Botón office">?</div>
+                        <div style="background:#18325c; padding:3px 10px; border-radius:4px; font-weight:bold;">Archivo</div>
+
+                        <div class="dropzone" data-target="8" onclick="dropHere(this)" title="Acceso rápido">?</div>
+                        <div style="font-size: 1rem;">💾 ↩️ ↪️</div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="dropzone" data-target="10" onclick="dropHere(this)" title="Barra de título">?</div>
+                        <span>Documento1 - Word</span>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="dropzone" data-target="12" onclick="dropHere(this)" title="Min/Max/Cerrar">?</div>
+                        <div style="letter-spacing: 3px; font-weight:bold;">_ 🗖 X</div>
+                    </div>
+                </div>
+
+                <div class="wf-ribbon">
+                    <div style="display:flex; gap:10px; align-items:center; width:100%;">
+                        <div class="dropzone" data-target="1" onclick="dropHere(this)" title="Barra de opciones">?</div>
+                        <div style="font-size:0.8rem; color:#333; font-weight:bold;"><u>Inicio</u> &nbsp; Insertar &nbsp; Diseño &nbsp; Referencias &nbsp; Revisar</div>
+                    </div>
+                    <div style="background:#ddd; height:28px; width:100%; border-radius:3px; display:flex; align-items:center; padding:0 10px; gap:15px; color:#555;">
+                        <b>N</b> <i>K</i> <u>S</u> &nbsp;|&nbsp; 📋 ✂️ &nbsp;|&nbsp; A a
+                    </div>
+                </div>
+
+                <div class="wf-middle">
+                    <div style="width:25px; background:#f3f2f1; border-right:1px solid #aaa; text-align:center; font-size:6px; writing-mode:vertical-rl; letter-spacing:2px;">| ' ' | ' ' |</div>
+
+                    <div style="display:flex; flex-direction:column; flex:1;">
+                        <div style="height:25px; background:#f3f2f1; border-bottom:1px solid #aaa; display:flex; align-items:center; padding-left:10px; font-size:8px; gap:10px;">
+                            <div class="dropzone" data-target="4" onclick="dropHere(this)" title="Regla">?</div>
+                            | ' ' ' ' | ' ' ' ' | ' ' ' ' | ' ' ' ' | ' ' ' ' |
+                        </div>
+
+                        <div class="wf-workspace" style="display:flex; align-items:flex-start; padding:15px;">
+                            <div class="dropzone" data-target="6" onclick="dropHere(this)" title="Área de trabajo" style="margin-right:15px;">?</div>
+                            <div style="color:#888; font-family:'Times New Roman', serif; font-size:1.1rem;">
+                                El texto del documento se escribe aquí...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="width:25px; background:#f3f2f1; border-left:1px solid #aaa; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:5px 0;">
+                        <div style="color:#666;">▲</div>
+                        <div class="dropzone" data-target="5" onclick="dropHere(this)" title="Barra de desplazamiento">?</div>
+                        <div style="width:14px; height:50px; background:#ccc; border-radius:6px;"></div>
+                        <div style="color:#666;">▼</div>
+                    </div>
+                </div>
+
+                <div class="wf-bottom">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="dropzone" data-target="2" onclick="dropHere(this)" title="Barra de estado">?</div>
+                        <span>Página 1 de 1 &nbsp;|&nbsp; 0 palabras &nbsp;|&nbsp; Español (México)</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <div class="dropzone" data-target="7" onclick="dropHere(this)" title="Tipos de vista">?</div>
+                            <span style="font-size:1.1rem;">📖 📄 🌐</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <div class="dropzone" data-target="9" onclick="dropHere(this)" title="Zoom">?</div>
+                            <span>- O==== + 100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wf-taskbar">
+                    <i class="fa-brands fa-windows" style="color:white; font-size:1.4rem;"></i>
+                    <div class="dropzone" data-target="3" onclick="dropHere(this)" title="Barra de tareas">?</div>
+                    <span style="font-size:1.4rem; letter-spacing:10px;">🔍🗂️📝🌐</span>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 40px 0;">
+
+            <h3>Actividad 2: Partes de Excel (Escribir y Tachar)</h3>
+            <p><strong>Instrucciones:</strong> Observa la lista de palabras y los números en el dibujo de Excel. Escribe el nombre correcto de cada parte en los recuadros en blanco. Si es correcto, la palabra se tachará automáticamente de la lista verde.</p>
+
+            <div class="lista-palabras">
+                <h3 style="margin-top:0; color:var(--color-acento);">Palabras a escribir:</h3>
+                <ul>
+                    <li id="word-regla">Regla</li>
+                    <li id="word-barradesplazamiento">Barra de desplazamiento</li>
+                    <li id="word-areadetrabajo">Área de trabajo</li>
+                    <li id="word-tiposdevista">Tipos de vista del documento</li>
+                    <li id="word-barraacceso">Barra de acceso rápido</li>
+                    <li id="word-botonoffice">Botón office</li>
+                    <li id="word-zoom">Zoom</li>
+                    <li id="word-minimizar">Minimizar, maximizar y cerrar</li>
+                </ul>
+            </div>
+
+            <div class="wireframe wf-excel">
+                <div class="wf-top">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span style="font-weight:bold; color:#ffcc00;">(10)</span> <input type="text" class="excel-input" data-res="boton office" data-list-id="word-botonoffice" placeholder="Escribe aquí...">
+                        <span style="font-weight:bold; color:#ffcc00;">(8)</span> <input type="text" class="excel-input" data-res="barra de acceso rapido" data-list-id="word-barraacceso" placeholder="Escribe aquí...">
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span style="font-weight:bold; color:#ffcc00;">(11)</span> <input type="text" class="excel-input" data-res="minimizar maximizar y cerrar" data-list-id="word-minimizar" placeholder="Escribe aquí...">
+                    </div>
+                </div>
+                <div class="wf-ribbon" style="flex-direction:row; justify-content:space-between; align-items:center;">
+                    <div style="background:#ddd; height:25px; width:40%; border-radius:3px;"></div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <span style="font-weight:bold; color:#d4af37;">(4)</span> <input type="text" class="excel-input" data-res="regla" data-list-id="word-regla" placeholder="Escribe aquí...">
+                    </div>
+                </div>
+                <div class="wf-middle">
+                    <div class="wf-excel-grid">
+                        <div class="header"></div><div class="header">A</div><div class="header">B</div><div class="header">C</div><div class="header">D</div>
+                        <div class="header">1</div><div></div><div></div><div></div><div></div>
+                        <div class="header">2</div><div></div><div style="display:flex; align-items:center; justify-content:center; grid-column: 3/5; grid-row: 3/5; background:rgba(40,167,69,0.1);">
+                            <span style="font-weight:bold; color:#1e6d42; margin-right:5px;">(6)</span>
+                            <input type="text" class="excel-input" data-res="area de trabajo" data-list-id="word-areadetrabajo" placeholder="Escribe aquí...">
+                        </div><div></div>
+                        <div class="header">3</div><div></div><div></div>
+                        <div class="header">4</div><div></div><div></div><div></div><div></div>
+                    </div>
+                    <div style="width:140px; background:#eee; border-left:1px solid #aaa; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:5px;">
+                        <span style="font-weight:bold; color:#d4af37;">(5)</span>
+                        <input type="text" class="excel-input" data-res="barra de desplazamiento" data-list-id="word-barradesplazamiento" placeholder="Escribe aquí...">
+                    </div>
+                </div>
+                <div class="wf-bottom">
+                    <div style="display:flex; gap:10px; align-items:center; width:100%; justify-content:flex-end;">
+                        <span style="font-weight:bold; color:#ffcc00;">(7)</span> <input type="text" class="excel-input" data-res="tipos de vista del documento" data-list-id="word-tiposdevista" placeholder="Escribe aquí...">
+                        <span style="font-weight:bold; color:#ffcc00;">(9)</span> <input type="text" class="excel-input" data-res="zoom" data-list-id="word-zoom" placeholder="Escribe aquí...">
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 40px 0;">
+
+            <h3>Actividad 3: Rompecabezas de PowerPoint</h3>
+            <p><strong>Instrucciones:</strong> Observa las 6 piezas desordenadas. Escribe en la caja el número (del 1 al 6) que le corresponde para formar la pantalla completa de PowerPoint.</p>
+
+            <div class="ppt-puzzle-grid">
+                <div class="ppt-piece">
+                    <div class="ppt-grafico" style="background:#e6e6e6;">[Miniaturas de Diapositivas]</div>
+                    <span>Pieza de la izquierda</span>
+                    <input type="number" min="1" max="6" data-res="4">
+                </div>
+                <div class="ppt-piece">
+                    <div class="ppt-grafico" style="background:#f3f2f1; color:#c43e1c; font-weight:bold;">Archivo | Inicio | Insertar</div>
+                    <span>Barra superior izquierda</span>
+                    <input type="number" min="1" max="6" data-res="1">
+                </div>
+                <div class="ppt-piece">
+                    <div class="ppt-grafico" style="justify-content:flex-end; padding-right:10px;">_ ⬜ X</div>
+                    <span>Esquina superior derecha</span>
+                    <input type="number" min="1" max="6" data-res="3">
+                </div>
+                <div class="ppt-piece">
+                    <div class="ppt-grafico">📋 Pegar | ✂️ Cortar</div>
+                    <span>Debajo del menú Inicio</span>
+                    <input type="number" min="1" max="6" data-res="2">
+                </div>
+                <div class="ppt-piece">
+                    <div class="ppt-grafico" style="background:white; border:2px dashed #999;">Haz clic para agregar subtitulo</div>
+                    <span>Centro inferior de la hoja</span>
+                    <input type="number" min="1" max="6" data-res="5">
+                </div>
+                <div class="ppt-piece">
+                    <div class="ppt-grafico" style="font-size:1.5rem; background:white; border:2px dashed #999;">título</div>
+                    <span>Centro superior de la hoja</span>
+                    <input type="number" min="1" max="6" data-res="6">
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario General</h2>
+            <div class="glosario-termino">Programas:</div>
+            <p>Conjunto de instrucciones lógicas estructuradas para realizar tareas.</p>
+            <div class="glosario-termino">Disco duro:</div>
+            <p>Dispositivo de almacenamiento no volátil que guarda archivos.</p>
+            <div class="glosario-termino">Hacker:</div>
+            <p>Persona con conocimiento avanzado en informática.</p>
+            <div class="glosario-termino">Hardware y Software:</div>
+            <p>Parte física/tangible (Hardware) y parte lógica/intangible (Software).</p>
+            <div class="glosario-termino">Autonomía:</div>
+            <p>Capacidad de un dispositivo para funcionar por sí mismo.</p>
+            <div class="glosario-termino">Código fuente:</div>
+            <p>Instrucciones escritas en un lenguaje de programación.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* 1. Lógica El Juicio del Software */
+        let juiciosCorrectos = 0;
+        function juzgar(btn, esCorrecto) {
+            let caja = btn.closest('.botones-juicio');
+            let botones = caja.querySelectorAll('button');
+
+            botones.forEach(b => {
+                b.disabled = true;
+                b.style.opacity = "0.5";
+            });
+
+            btn.style.opacity = "1";
+            if (esCorrecto) {
+                btn.classList.add('correcto');
+                juiciosCorrectos++;
+            } else {
+                btn.classList.add('incorrecto');
+            }
+
+            let todosRespondidos = document.querySelectorAll('.grid-casos .botones-juicio button:disabled').length === 10;
+            if (todosRespondidos) {
+                let msj = document.getElementById('mensaje-juicio');
+                if (juiciosCorrectos >= 3) {
+                    msj.innerText = "¡Felicidades! Eres un juez experto en software libre.";
+                    msj.style.color = "#28a745";
+                } else {
+                    msj.innerText = "Sigue practicando, vas bien.";
+                    msj.style.color = "#D4AF37";
+                }
+            }
+        }
+
+        /* 2. Lógica Batalla Software Libre vs Open Source */
+        let batallaPuntos = 0;
+        function batalla(btn, esCorrecto) {
+            let caja = btn.closest('.botones-juicio');
+            let botones = caja.querySelectorAll('button');
+            botones.forEach(b => b.disabled = true);
+
+            if (esCorrecto) {
+                btn.classList.add('correcto');
+                batallaPuntos++;
+            } else {
+                btn.classList.add('incorrecto');
+            }
+
+            if (document.querySelectorAll('#mensaje-batalla').length > 0) {
+                let disableCount = btn.closest('.grid-casos').querySelectorAll('button:disabled').length;
+                if (disableCount === 6) {
+                    document.getElementById('mensaje-batalla').innerText = "¡Batalla terminada! Ganador: EL CONOCIMIENTO.";
+                }
+            }
+        }
+
+        /* 3. Lógica Memorama GNU/Linux */
+        const iconosMemorama = [
+            '<i class="fa-brands fa-linux"></i>', '<i class="fa-brands fa-linux"></i>',
+            '<i class="fa-solid fa-terminal"></i>', '<i class="fa-solid fa-terminal"></i>',
+            '<i class="fa-solid fa-hard-drive"></i>', '<i class="fa-solid fa-hard-drive"></i>',
+            '<i class="fa-solid fa-code"></i>', '<i class="fa-solid fa-code"></i>'
+        ];
+        let cartasVolteadas = [];
+        let bloqueado = false;
+
+        function iniciarMemorama() {
+            const grid = document.getElementById('juego-memorama');
+            grid.innerHTML = '';
+            cartasVolteadas = [];
+            bloqueado = false;
+
+            let iconosMezclados = iconosMemorama.sort(() => 0.5 - Math.random());
+
+            iconosMezclados.forEach((icono) => {
+                let carta = document.createElement('div');
+                carta.classList.add('carta');
+                carta.dataset.valor = icono;
+                carta.innerHTML = `
+                    <div class="carta-inner">
+                        <div class="carta-frente"><i class="fa-solid fa-question"></i></div>
+                        <div class="carta-atras">${icono}</div>
+                    </div>
+                `;
+                carta.addEventListener('click', voltearCarta);
+                grid.appendChild(carta);
+            });
+        }
+
+        function voltearCarta() {
+            if (bloqueado || this.classList.contains('volteada') || this.classList.contains('encontrada')) return;
+
+            this.classList.add('volteada');
+            cartasVolteadas.push(this);
+
+            if (cartasVolteadas.length === 2) {
+                bloqueado = true;
+                setTimeout(verificarPar, 800);
+            }
+        }
+
+        function verificarPar() {
+            let [c1, c2] = cartasVolteadas;
+            if (c1.dataset.valor === c2.dataset.valor) {
+                c1.classList.add('encontrada');
+                c2.classList.add('encontrada');
+            } else {
+                c1.classList.remove('volteada');
+                c2.classList.remove('volteada');
+            }
+            cartasVolteadas = [];
+            bloqueado = false;
+        }
+
+        /* 4. Tocar y Colocar (WORD) */
+        let itemSeleccionado = null;
+
+        document.querySelectorAll('.drag-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if(this.classList.contains('hidden')) return;
+                document.querySelectorAll('.drag-item').forEach(d => d.classList.remove('selected'));
+                this.classList.add('selected');
+                itemSeleccionado = this;
+            });
+        });
+
+        function dropHere(zona) {
+            if (!itemSeleccionado) return;
+            if (zona.classList.contains('dz-filled')) return;
+
+            let idEsperado = zona.getAttribute('data-target');
+            let idSeleccionado = itemSeleccionado.getAttribute('data-id');
+
+            if (idEsperado === idSeleccionado) {
+                zona.innerText = itemSeleccionado.innerText.split('.- ')[1] || itemSeleccionado.innerText;
+                zona.classList.add('dz-filled');
+                itemSeleccionado.classList.add('hidden');
+                itemSeleccionado.classList.remove('selected');
+                itemSeleccionado = null;
+            } else {
+                zona.classList.add('error-anim');
+                setTimeout(() => zona.classList.remove('error-anim'), 400);
+            }
+        }
+
+        /* 5. Validación Inteligente Excel (Ignora mayúsculas y acentos y TACHA en la lista) */
+        function limpiarTexto(texto) {
+            return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/,/g, "").trim();
+        }
+
+        document.querySelectorAll('.excel-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('correcto', 'incorrecto');
+                let valor = limpiarTexto(this.value);
+                let respuestaCorrecta = limpiarTexto(this.getAttribute('data-res'));
+                let listId = this.getAttribute('data-list-id');
+                let listItem = document.getElementById(listId);
+
+                if (valor !== "") {
+                    // Si acierta, o escribe casi todo bien, o la palabra "minimizar" en el largo
+                    if (valor === respuestaCorrecta ||
+                       (respuestaCorrecta.includes(valor) && valor.length > 5) ||
+                       (valor.includes("minimizar") && respuestaCorrecta.includes("minimizar"))) {
+                        this.classList.add('correcto');
+                        if (listItem) listItem.classList.add('palabra-tachada');
+                    } else {
+                        this.classList.add('incorrecto');
+                        if (listItem) listItem.classList.remove('palabra-tachada');
+                    }
+                } else {
+                     if (listItem) listItem.classList.remove('palabra-tachada');
+                }
+            });
+        });
+
+        /* 6. Validación Rompecabezas PPT */
+        document.querySelectorAll('.ppt-piece input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('correcto', 'incorrecto');
+                if (this.value !== "") {
+                    if (this.value === this.getAttribute('data-res')) {
+                        this.classList.add('correcto');
+                    } else {
+                        this.classList.add('incorrecto');
+                    }
+                }
+            });
+        });
+
+        /* Inicialización al cargar la página */
+        window.onload = function() {
+            iniciarMemorama();
+        }
+    </script>
+</body>
+</html>

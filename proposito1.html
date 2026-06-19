@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+        .fecha { font-size: 0.9rem; color: gray; font-weight: bold; }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block;}
+
+        strong {
+            background-color: var(--color-secundario);
+            color: black;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui {
+            padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde);
+            cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto);
+        }
+
+        /* Actividades y validaciones */
+        .pregunta { margin-bottom: 15px; background: rgba(0,0,0,0.02); padding: 10px; border-radius: 8px; transition: 0.3s; }
+        .pregunta label { margin-right: 15px; cursor: pointer; }
+        input[type="text"] {
+            border: 2px solid var(--color-borde); border-radius: 5px; padding: 5px;
+            background: var(--color-fondo); color: var(--color-texto); font-weight: bold; width: 120px; text-align: center;
+            transition: 0.3s; outline: none;
+        }
+
+        .correcto { background-color: #d4edda !important; border-left: 5px solid #28a745 !important; }
+        .incorrecto { background-color: #f8d7da !important; border-left: 5px solid #dc3545 !important; }
+        input.correcto { border-color: #28a745 !important; background-color: #d4edda !important; color: #155724 !important;}
+        input.incorrecto { border-color: #dc3545 !important; background-color: #f8d7da !important; color: #721c24 !important;}
+
+        /* Sopa de Letras - Mejorada para arrastrar */
+        .sopa-container { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; user-select: none; }
+        .sopa-letras {
+            display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px;
+            background-color: var(--color-borde); padding: 2px; border-radius: 8px;
+            font-family: monospace; font-size: 1.2rem; font-weight: bold; text-align: center;
+            flex-shrink: 0; touch-action: none; /* Evita que la pantalla haga scroll al arrastrar en móvil */
+        }
+        .letra {
+            background-color: var(--color-tarjeta); padding: 10px 5px; cursor: pointer;
+            user-select: none; transition: 0.1s;
+        }
+        .letra:hover { background-color: #f0e6d2; }
+
+        /* Clase cuando pasas el cursor arrastrando */
+        .seleccion-temporal { background-color: var(--color-secundario) !important; color: black; transform: scale(1.1); border-radius: 4px; }
+
+        /* Clases cuando se encuentra la palabra */
+        .encontrada-hw { background-color: #007bff !important; color: white !important; font-weight: 900;}
+        .encontrada-sw { background-color: #dc3545 !important; color: white !important; font-weight: 900;}
+
+        .lista-palabras {
+            background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; flex: 1; min-width: 250px;
+        }
+        .lista-palabras h3 { margin-top: 0; }
+        .lista-palabras ul { list-style: none; padding: 0; margin: 0; }
+        .lista-palabras li { margin-bottom: 12px; font-weight: bold; transition: 0.3s; padding: 5px; border-radius: 5px;}
+        .palabra-tachada { text-decoration: line-through; color: #155724; background-color: #d4edda; opacity: 0.8; }
+
+        .timeline-item { margin-bottom: 15px; padding-left: 15px; border-left: 4px solid var(--color-secundario); }
+        .timeline-year { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; }
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 1</h1>
+            <div class="fecha">📅 20/03/26</div>
+            <p>Introducción al hardware, software y sus fundamentos.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html" class="activo">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🖥️ 1. Introducción al Hardware y Software</h2>
+            <h3>HARDWARE</h3>
+            <p>El hardware son las partes de la computadora que <strong>puedes tocar</strong>: Ejemplo; pantalla, teclado, mouse.</p>
+            <h3>SOFTWARE</h3>
+            <p>El software son los programas que <strong>no se ven</strong> pero hacen que la computadora funcione por ejemplo: juegos, aplicaciones y videos.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 1:</h3>
+            <p>Identifica si lo que se indica pertenece a hardware o software y señálalo:</p>
+
+            <div class="pregunta" id="caja-p1">
+                <p>1. Una pantalla pertenece a?...</p>
+                <label><input type="radio" name="p1" value="hw"> a) hardware</label>
+                <label><input type="radio" name="p1" value="sw"> b) software</label>
+            </div>
+            <div class="pregunta" id="caja-p2">
+                <p>2. Las aplicaciones pertenecen a?...</p>
+                <label><input type="radio" name="p2" value="hw"> a) hardware</label>
+                <label><input type="radio" name="p2" value="sw"> b) software</label>
+            </div>
+            <div class="pregunta" id="caja-p3">
+                <p>3. Un mouse pertenece a?...</p>
+                <label><input type="radio" name="p3" value="hw"> a) hardware</label>
+                <label><input type="radio" name="p3" value="sw"> b) software</label>
+            </div>
+            <div class="pregunta" id="caja-p4">
+                <p>4. Videos pertenece a?...</p>
+                <label><input type="radio" name="p4" value="hw"> a) hardware</label>
+                <label><input type="radio" name="p4" value="sw"> b) software</label>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🔍 Actividad 2: Sopa de Letras</h2>
+            <p>Haz clic y <strong>arrastra el cursor</strong> sobre las letras para formar las palabras. Se marcarán de Azul (Hardware) o Rojo (Software).</p>
+
+            <div class="sopa-container">
+                <div class="sopa-letras" id="tablero-sopa">
+                    <div class="letra">T</div><div class="letra">A</div><div class="letra">R</div><div class="letra">J</div><div class="letra">E</div><div class="letra">T</div><div class="letra">A</div><div class="letra">G</div><div class="letra">R</div><div class="letra">A</div><div class="letra">F</div><div class="letra">I</div><div class="letra">C</div><div class="letra">A</div><div class="letra">O</div>
+                    <div class="letra">E</div><div class="letra">B</div><div class="letra">A</div><div class="letra">R</div><div class="letra">A</div><div class="letra">Z</div><div class="letra">N</div><div class="letra">O</div><div class="letra">W</div><div class="letra">P</div><div class="letra">Q</div><div class="letra">Z</div><div class="letra">A</div><div class="letra">N</div><div class="letra">P</div>
+                    <div class="letra">C</div><div class="letra">D</div><div class="letra">T</div><div class="letra">C</div><div class="letra">E</div><div class="letra">D</div><div class="letra">O</div><div class="letra">E</div><div class="letra">G</div><div class="letra">O</div><div class="letra">D</div><div class="letra">P</div><div class="letra">T</div><div class="letra">Q</div><div class="letra">M</div>
+                    <div class="letra">M</div><div class="letra">I</div><div class="letra">C</div><div class="letra">R</div><div class="letra">O</div><div class="letra">P</div><div class="letra">R</div><div class="letra">O</div><div class="letra">C</div><div class="letra">E</div><div class="letra">S</div><div class="letra">A</div><div class="letra">D</div><div class="letra">O</div><div class="letra">R</div>
+                    <div class="letra">E</div><div class="letra">T</div><div class="letra">A</div><div class="letra">E</div><div class="letra">A</div><div class="letra">Y</div><div class="letra">D</div><div class="letra">X</div><div class="letra">Z</div><div class="letra">Z</div><div class="letra">X</div><div class="letra">P</div><div class="letra">A</div><div class="letra">L</div><div class="letra">X</div>
+                    <div class="letra">R</div><div class="letra">H</div><div class="letra">X</div><div class="letra">C</div><div class="letra">O</div><div class="letra">D</div><div class="letra">X</div><div class="letra">Z</div><div class="letra">C</div><div class="letra">Y</div><div class="letra">T</div><div class="letra">Z</div><div class="letra">O</div><div class="letra">W</div><div class="letra">T</div>
+                    <div class="letra">E</div><div class="letra">M</div><div class="letra">V</div><div class="letra">Y</div><div class="letra">A</div><div class="letra">W</div><div class="letra">Y</div><div class="letra">X</div><div class="letra">R</div><div class="letra">A</div><div class="letra">D</div><div class="letra">D</div><div class="letra">A</div><div class="letra">U</div><div class="letra">K</div>
+                    <div class="letra">R</div><div class="letra">A</div><div class="letra">M</div><div class="letra">K</div><div class="letra">K</div><div class="letra">S</div><div class="letra">Y</div><div class="letra">A</div><div class="letra">M</div><div class="letra">O</div><div class="letra">M</div><div class="letra">E</div><div class="letra">R</div><div class="letra">T</div><div class="letra">H</div>
+                    <div class="letra">M</div><div class="letra">I</div><div class="letra">C</div><div class="letra">R</div><div class="letra">O</div><div class="letra">S</div><div class="letra">O</div><div class="letra">F</div><div class="letra">T</div><div class="letra">1</div><div class="letra">W</div><div class="letra">O</div><div class="letra">R</div><div class="letra">D</div><div class="letra">Y</div>
+                </div>
+
+                <div class="lista-palabras">
+                    <h3>Lista a buscar:</h3>
+                    <ul>
+                        <li id="lista-tarjetagrafica">🟦 TARJETA GRAFICA</li>
+                        <li id="lista-microprocesador">🟦 MICROPROCESADOR</li>
+                        <li id="lista-ram">🟦 RAM</li>
+                        <li id="lista-microsoft">🟥 MICROSOFT</li>
+                        <li id="lista-word">🟥 WORD</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🔓 2. Concepto - Software libre (Del Tema 2)</h2>
+            <p>El software libre son programas que puedes usar, copiar, modificar y compartir libremente. Su código es abierto, lo que permite que las personas lo mejoren.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 3:</h3>
+            <p>Completa las frases usando las siguientes palabras:</p>
+            <p style="text-align: center;"><strong>Abierto</strong>, <strong>compartir</strong>, <strong>hacer</strong>, <strong>libre</strong>, <strong>usar</strong> y <strong>modificar</strong></p>
+
+            <ol style="line-height: 2.5;">
+                <li>El software libre se puede <input type="text" id="a3-1a" placeholder="..."> y <input type="text" id="a3-1b" placeholder="...">.</li>
+                <li>El código del software libre es <input type="text" id="a3-2" placeholder="...">.</li>
+                <li>Puedes <input type="text" id="a3-3" placeholder="..."> el software libre con otras personas.</li>
+                <li>El software libre permite <input type="text" id="a3-4" placeholder="..."> cambios.</li>
+                <li>El software libre se puede usar de forma <input type="text" id="a3-5" placeholder="...">.</li>
+            </ol>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>⏳ Línea del tiempo del software</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">1940-1950</div>
+                <ul><li>Primeros programas escritos directamente en código máquina. Nacen las primeras computadoras como ENIAC.</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1950-1960</div>
+                <ul><li>Se crean los primeros lenguajes de programación: FORTRAN (1957), COBOL (1959).</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1960-1970</div>
+                <ul><li>Surgen los primeros sistemas operativos. Se empieza a usar el término "software".</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1970-1980</div>
+                <ul><li>Creación del sistema operativo UNIX. Nacen las bases de la programación moderna.</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1980-1990</div>
+                <ul><li>Aparición de computadoras personales. Lanzamiento de MS-DOS. Primeras versiones de Windows.</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1990-2000</div>
+                <ul><li>Nace la web con World Wide Web. Creación de Linux. Expansión de Internet.</li></ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2000-2010</div>
+                <ul><li>Surgen redes sociales y plataformas: Facebook, YouTube. Auge del software en línea.</li></ul>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario</h2>
+            <div class="glosario-termino">ADWARE:</div>
+            <p>Tipo de software que muestra publicidad no deseada en el dispositivo del usuario, generalmente en forma de ventanas emergentes o anuncios. Su objetivo es generar ingresos para sus desarrolladores a través de la publicidad.</p>
+            <div class="glosario-termino">SOFTWARE:</div>
+            <p>Conjunto de programas, instrucciones y datos que permiten a una computadora realizar tareas específicas. Es la parte intangible de un sistema informático.</p>
+            <div class="glosario-termino">PROGRAMAS:</div>
+            <p>Conjunto de instrucciones escritas para que una computadora realice una tarea o función específica. Los programas forman parte del software.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* Lógica Actividad 1 (Verificación Instantánea) */
+        function validarActividad1() {
+            const respuestas = { p1: 'hw', p2: 'sw', p3: 'hw', p4: 'sw' };
+            for(let i=1; i<=4; i++) {
+                let caja = document.getElementById('caja-p' + i);
+                let opciones = document.getElementsByName('p' + i);
+                let seleccion = null;
+                for(let opt of opciones) { if(opt.checked) seleccion = opt.value; }
+
+                if (seleccion !== null) {
+                    caja.classList.remove('correcto', 'incorrecto');
+                    if(seleccion === respuestas['p'+i]) {
+                        caja.classList.add('correcto');
+                    } else {
+                        caja.classList.add('incorrecto');
+                    }
+                }
+            }
+        }
+
+        /* Lógica Actividad 3 (Verificación Instantánea) */
+        function validarActividad3() {
+            const r1a = document.getElementById('a3-1a');
+            const r1b = document.getElementById('a3-1b');
+            const v1a = r1a.value.trim().toLowerCase();
+            const v1b = r1b.value.trim().toLowerCase();
+
+            if (v1a !== '' || v1b !== '') {
+                r1a.classList.remove('correcto', 'incorrecto');
+                r1b.classList.remove('correcto', 'incorrecto');
+
+                if((v1a === 'usar' && v1b === 'modificar') || (v1a === 'modificar' && v1b === 'usar')){
+                    r1a.classList.add('correcto'); r1b.classList.add('correcto');
+                } else {
+                    if(v1a !== '') r1a.classList.add((v1a === 'usar' || v1a === 'modificar') ? 'correcto' : 'incorrecto');
+                    if(v1b !== '') r1b.classList.add((v1b === 'usar' || v1b === 'modificar') ? 'correcto' : 'incorrecto');
+                }
+            } else {
+                r1a.classList.remove('correcto', 'incorrecto');
+                r1b.classList.remove('correcto', 'incorrecto');
+            }
+
+            const checarInput = (id, correcta) => {
+                let input = document.getElementById(id);
+                if(input.value.trim() !== '') {
+                    input.classList.remove('correcto', 'incorrecto');
+                    if(input.value.trim().toLowerCase() === correcta) {
+                        input.classList.add('correcto');
+                    } else {
+                        input.classList.add('incorrecto');
+                    }
+                } else {
+                    input.classList.remove('correcto', 'incorrecto');
+                }
+            };
+
+            checarInput('a3-2', 'abierto');
+            checarInput('a3-3', 'compartir');
+            checarInput('a3-4', 'hacer');
+            checarInput('a3-5', 'libre');
+        }
+
+        /* Lógica Sopa de Letras (ARRASTRAR PARA SELECCIONAR) */
+        const letras = document.querySelectorAll('.letra');
+        const tablero = document.getElementById('tablero-sopa');
+        let isDragging = false;
+        let startCell = null;
+        let celdasSeleccionadas = [];
+
+        // El catálogo de palabras correctas
+        const palabrasObjetivo = [
+            { id: 'tarjetagrafica', texto: 'TARJETAGRAFICA', tipo: 'hw' },
+            { id: 'microprocesador', texto: 'MICROPROCESADOR', tipo: 'hw' },
+            { id: 'ram', texto: 'RAM', tipo: 'hw' },
+            { id: 'microsoft', texto: 'MICROSOFT', tipo: 'sw' },
+            { id: 'word', texto: 'WORD', tipo: 'sw' }
+        ];
+
+        // Asignar filas y columnas para calcular líneas
+        letras.forEach((letra, index) => {
+            letra.dataset.fila = Math.floor(index / 15);
+            letra.dataset.col = index % 15;
+
+            // Eventos de ratón
+            letra.addEventListener('mousedown', iniciarArrastre);
+            letra.addEventListener('mouseenter', continuarArrastre);
+        });
+
+        // Detener arrastre al soltar el clic en cualquier lado
+        document.addEventListener('mouseup', finalizarArrastre);
+
+        // Eventos táctiles para celular/tablet
+        tablero.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita scroll
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) iniciarArrastre.call(celda, e);
+        }, {passive: false});
+
+        tablero.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(!isDragging) return;
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) continuarArrastre.call(celda, e);
+        }, {passive: false});
+
+        document.addEventListener('touchend', finalizarArrastre);
+
+        // Funciones del juego
+        function iniciarArrastre(e) {
+            if(e.type === 'mousedown') e.preventDefault();
+            isDragging = true;
+            startCell = this;
+            limpiarSeleccion();
+            agregarCelda(this);
+        }
+
+        function continuarArrastre(e) {
+            if (!isDragging) return;
+            limpiarSeleccion();
+
+            let f1 = parseInt(startCell.dataset.fila);
+            let c1 = parseInt(startCell.dataset.col);
+            let f2 = parseInt(this.dataset.fila);
+            let c2 = parseInt(this.dataset.col);
+
+            let pasoF = Math.sign(f2 - f1);
+            let pasoC = Math.sign(c2 - c1);
+
+            // Validar que el arrastre sea en línea recta (horizontal, vertical o diagonal)
+            if (f1 === f2 || c1 === c2 || Math.abs(f2 - f1) === Math.abs(c2 - c1)) {
+                let pasos = Math.max(Math.abs(f2 - f1), Math.abs(c2 - c1));
+                for (let i = 0; i <= pasos; i++) {
+                    let f = f1 + i * pasoF;
+                    let c = c1 + i * pasoC;
+                    let celda = document.querySelector(`.letra[data-fila="${f}"][data-col="${c}"]`);
+                    if (celda) agregarCelda(celda);
+                }
+            }
+        }
+
+        function agregarCelda(celda) {
+            if (!celda.classList.contains('encontrada-hw') && !celda.classList.contains('encontrada-sw')) {
+                celda.classList.add('seleccion-temporal');
+            }
+            celdasSeleccionadas.push(celda);
+        }
+
+        function limpiarSeleccion() {
+            document.querySelectorAll('.seleccion-temporal').forEach(c => c.classList.remove('seleccion-temporal'));
+            celdasSeleccionadas = [];
+        }
+
+        function finalizarArrastre() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            // Extraer el texto de las celdas seleccionadas
+            let palabraFormada = celdasSeleccionadas.map(c => c.textContent).join('');
+            let palabraInvertida = palabraFormada.split('').reverse().join('');
+
+            let palabraEncontrada = null;
+
+            palabrasObjetivo.forEach(p => {
+                if (palabraFormada === p.texto || palabraInvertida === p.texto) {
+                    palabraEncontrada = p;
+                }
+            });
+
+            if (palabraEncontrada) {
+                // Pintar celdas permanentemente
+                celdasSeleccionadas.forEach(c => {
+                    c.classList.remove('seleccion-temporal');
+                    if (palabraEncontrada.tipo === 'hw') {
+                        c.classList.add('encontrada-hw');
+                    } else {
+                        c.classList.add('encontrada-sw');
+                    }
+                });
+                // Tachar en la lista
+                document.getElementById(`lista-${palabraEncontrada.id}`).classList.add('palabra-tachada');
+            }
+
+            limpiarSeleccion();
+        }
+
+        /* Inicializar Eventos Rápidos */
+        window.onload = function() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.addEventListener('change', validarActividad1));
+            document.querySelectorAll('input[type="text"]').forEach(i => i.addEventListener('input', validarActividad3));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        /* --- 1. Sopa de Letras --- */
+        .sopa-container { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; user-select: none; }
+        .sopa-letras {
+            display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px;
+            background-color: var(--color-borde); padding: 2px; border-radius: 8px;
+            font-family: monospace; font-size: 1.1rem; font-weight: bold; text-align: center;
+            flex-shrink: 0; touch-action: none;
+        }
+        .letra { background-color: var(--color-tarjeta); padding: 8px 4px; cursor: pointer; user-select: none; transition: 0.1s; }
+        .letra:hover { background-color: #f0e6d2; }
+        .seleccion-temporal { background-color: var(--color-secundario) !important; color: black; transform: scale(1.1); border-radius: 4px; }
+        .encontrada-ok { background-color: #007bff !important; color: white !important; font-weight: 900;}
+        .lista-palabras { background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; flex: 1; min-width: 200px; }
+        .lista-palabras ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;}
+        .lista-palabras li { font-weight: bold; transition: 0.3s; padding: 5px; border-radius: 5px; font-size: 0.9rem;}
+        .palabra-tachada { text-decoration: line-through; color: #155724; background-color: #d4edda; opacity: 0.8; }
+
+        /* --- 2. LABERINTO COMPLEJO --- */
+        .laberinto-grid {
+            display: grid; grid-template-columns: repeat(15, 1fr); gap: 1px; max-width: 450px; margin: 20px auto;
+            background-color: var(--color-borde); border: 4px solid var(--color-borde);
+        }
+        .celda-lab {
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .celda-pared { background-color: #2D3748; }
+        .celda-camino { background-color: #e2e8f0; }
+        .celda-meta { background-color: #28a745; }
+
+        .controles-moviles { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 15px;}
+        .controles-moviles button { padding: 15px; font-size: 1.2rem; border-radius: 8px; border: 2px solid var(--color-borde); background: var(--color-tarjeta); cursor: pointer;}
+        .controles-moviles div { display: flex; gap: 5px; }
+
+        /* --- 3. Relacionar Columnas --- */
+        .relacionar-container { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; }
+        .columna-rel { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .btn-relacion {
+            padding: 15px; border: 2px solid var(--color-borde); border-radius: 8px; background: var(--color-tarjeta);
+            color: var(--color-texto); font-weight: bold; cursor: pointer; transition: 0.3s; text-align: center;
+        }
+        .btn-relacion:hover { background-color: var(--color-secundario); color: black; }
+        .btn-relacion.seleccionado { background-color: var(--color-secundario); color: black; border-color: black; transform: scale(1.05); }
+        .btn-relacion.correcto { background-color: #d4edda; border-color: #28a745; color: #155724; cursor: default; }
+        .btn-relacion.error { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        /* --- 4. Ahorcado con Pregunta --- */
+        .ahorcado-container { text-align: center; background: rgba(0,0,0,0.03); padding: 20px; border-radius: 10px; }
+        .pregunta-ahorcado { background: var(--color-secundario); color: black; padding: 15px; border-radius: 8px; font-size: 1.2rem; margin-bottom: 20px; border: 2px solid var(--color-borde);}
+        .palabra-secreta { font-size: 2rem; letter-spacing: 10px; font-weight: bold; margin: 20px 0; font-family: monospace; }
+        .teclado-ahorcado button { margin: 3px; padding: 8px 12px; font-size: 1rem; cursor: pointer; background: var(--color-tarjeta); border: 1px solid var(--color-borde); border-radius: 5px; color: var(--color-texto); }
+        .teclado-ahorcado button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .dibujo-ahorcado { font-family: monospace; font-size: 1.2rem; white-space: pre; background: white; color: black; display: inline-block; padding: 10px; border-radius: 5px; border: 2px solid var(--color-borde); text-align: left;}
+
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 6</h1>
+            <p>Utiliza los recursos digitales a su alcance con fines personales, académicos y sociales para interactuar con seguridad y con consideración al medio ambiente.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html" class="activo">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🌍 1. Ciudadanía e Identidad Digital</h2>
+            <p>Es el conjunto de normas, valores y comportamientos que una persona debe seguir al usar internet y la tecnología de forma responsable, segura y respetuosa.</p>
+            <ul>
+                <li><strong>Características:</strong> Responsabilidad (pensar antes de publicar) y Respeto (evitar el ciberacoso).</li>
+                <li><strong>Ventajas:</strong> Acceso a servicios seguros, simplificación de trámites y participación más fácil.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Sopa de Letras</h3>
+            <p>Lee cuidadosamente la lista de palabras y encuéntralas arrastrando el cursor.</p>
+
+            <div class="sopa-container">
+                <div class="sopa-letras" id="tablero-sopa">
+                    <div class="letra">C</div><div class="letra">I</div><div class="letra">U</div><div class="letra">D</div><div class="letra">A</div><div class="letra">D</div><div class="letra">A</div><div class="letra">N</div><div class="letra">I</div><div class="letra">A</div><div class="letra">P</div><div class="letra">Q</div><div class="letra">R</div><div class="letra">S</div>
+                    <div class="letra">A</div><div class="letra">B</div><div class="letra">C</div><div class="letra">D</div><div class="letra">E</div><div class="letra">F</div><div class="letra">G</div><div class="letra">H</div><div class="letra">I</div><div class="letra">J</div><div class="letra">K</div><div class="letra">L</div><div class="letra">M</div><div class="letra">N</div>
+                    <div class="letra">T</div><div class="letra">E</div><div class="letra">C</div><div class="letra">N</div><div class="letra">O</div><div class="letra">L</div><div class="letra">O</div><div class="letra">G</div><div class="letra">I</div><div class="letra">A</div><div class="letra">O</div><div class="letra">P</div><div class="letra">Q</div><div class="letra">R</div>
+                    <div class="letra">I</div><div class="letra">S</div><div class="letra">E</div><div class="letra">G</div><div class="letra">U</div><div class="letra">R</div><div class="letra">I</div><div class="letra">D</div><div class="letra">A</div><div class="letra">D</div><div class="letra">T</div><div class="letra">U</div><div class="letra">V</div><div class="letra">W</div>
+                    <div class="letra">D</div><div class="letra">X</div><div class="letra">Y</div><div class="letra">Z</div><div class="letra">P</div><div class="letra">R</div><div class="letra">I</div><div class="letra">V</div><div class="letra">A</div><div class="letra">C</div><div class="letra">I</div><div class="letra">D</div><div class="letra">A</div><div class="letra">D</div>
+                    <div class="letra">A</div><div class="letra">B</div><div class="letra">C</div><div class="letra">O</div><div class="letra">M</div><div class="letra">U</div><div class="letra">N</div><div class="letra">I</div><div class="letra">C</div><div class="letra">A</div><div class="letra">C</div><div class="letra">I</div><div class="letra">O</div><div class="letra">N</div>
+                    <div class="letra">D</div><div class="letra">I</div><div class="letra">G</div><div class="letra">I</div><div class="letra">T</div><div class="letra">A</div><div class="letra">L</div><div class="letra">E</div><div class="letra">S</div><div class="letra">T</div><div class="letra">U</div><div class="letra">V</div><div class="letra">W</div><div class="letra">X</div>
+                    <div class="letra">R</div><div class="letra">E</div><div class="letra">S</div><div class="letra">P</div><div class="letra">E</div><div class="letra">T</div><div class="letra">O</div><div class="letra">A</div><div class="letra">B</div><div class="letra">C</div><div class="letra">D</div><div class="letra">E</div><div class="letra">F</div><div class="letra">G</div>
+                    <div class="letra">E</div><div class="letra">T</div><div class="letra">I</div><div class="letra">C</div><div class="letra">A</div><div class="letra">H</div><div class="letra">I</div><div class="letra">J</div><div class="letra">K</div><div class="letra">L</div><div class="letra">M</div><div class="letra">N</div><div class="letra">O</div><div class="letra">P</div>
+                    <div class="letra">S</div><div class="letra">O</div><div class="letra">C</div><div class="letra">I</div><div class="letra">A</div><div class="letra">L</div><div class="letra">Q</div><div class="letra">R</div><div class="letra">S</div><div class="letra">T</div><div class="letra">U</div><div class="letra">V</div><div class="letra">W</div><div class="letra">X</div>
+                    <div class="letra">P</div><div class="letra">E</div><div class="letra">R</div><div class="letra">F</div><div class="letra">I</div><div class="letra">L</div><div class="letra">Y</div><div class="letra">Z</div><div class="letra">A</div><div class="letra">B</div><div class="letra">C</div><div class="letra">D</div><div class="letra">E</div><div class="letra">F</div>
+                    <div class="letra">O</div><div class="letra">N</div><div class="letra">L</div><div class="letra">I</div><div class="letra">N</div><div class="letra">E</div><div class="letra">G</div><div class="letra">H</div><div class="letra">I</div><div class="letra">J</div><div class="letra">K</div><div class="letra">L</div><div class="letra">M</div><div class="letra">N</div>
+                    <div class="letra">N</div><div class="letra">A</div><div class="letra">V</div><div class="letra">E</div><div class="letra">G</div><div class="letra">A</div><div class="letra">D</div><div class="letra">O</div><div class="letra">R</div><div class="letra">R</div><div class="letra">S</div><div class="letra">T</div><div class="letra">U</div><div class="letra">V</div>
+                    <div class="letra">S</div><div class="letra">E</div><div class="letra">G</div><div class="letra">U</div><div class="letra">R</div><div class="letra">O</div><div class="letra">V</div><div class="letra">W</div><div class="letra">X</div><div class="letra">Y</div><div class="letra">Z</div><div class="letra">A</div><div class="letra">B</div><div class="letra">C</div>
+                    <div class="letra">A</div><div class="letra">U</div><div class="letra">T</div><div class="letra">O</div><div class="letra">R</div><div class="letra">I</div><div class="letra">D</div><div class="letra">A</div><div class="letra">D</div><div class="letra">D</div><div class="letra">E</div><div class="letra">F</div><div class="letra">G</div><div class="letra">H</div>
+                </div>
+                <div class="lista-palabras">
+                    <h3 style="margin-top:0;">Palabras a buscar:</h3>
+                    <ul>
+                        <li id="p-ciudadania">CIUDADANIA</li><li id="p-tecnologia">TECNOLOGIA</li>
+                        <li id="p-comunicacion">COMUNICACION</li><li id="p-digital">DIGITAL</li>
+                        <li id="p-social">SOCIAL</li><li id="p-privacidad">PRIVACIDAD</li>
+                        <li id="p-perfil">PERFIL</li><li id="p-seguridad">SEGURIDAD</li>
+                        <li id="p-online">ONLINE</li><li id="p-respeto">RESPETO</li>
+                        <li id="p-seguro">SEGURO</li><li id="p-etica">ETICA</li>
+                        <li id="p-autoridad">AUTORIDAD</li><li id="p-navegador">NAVEGADOR</li>
+                        <li id="p-identidad">IDENTIDAD</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🔑 2. Credenciales de Acceso</h2>
+            <p>Son métodos de verificación (nombres de usuario, contraseñas, tarjetas magnéticas) utilizadas para autenticar la identidad de una persona, otorgándole permisos a sistemas o áreas seguras.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: El Laberinto Interactivo</h3>
+            <p><strong>Instrucciones:</strong> Usa las <strong>flechas de tu teclado</strong> o las teclas <strong>W, A, S, D</strong> para mover al licenciado Juan hasta su credencial verde. Si estás en celular, usa los botones de abajo.</p>
+
+            <div class="laberinto-grid" id="juego-laberinto">
+                </div>
+
+            <div class="controles-moviles">
+                <button onclick="moverJugador({key:'ArrowUp'})">⬆️</button>
+                <div>
+                    <button onclick="moverJugador({key:'ArrowLeft'})">⬅️</button>
+                    <button onclick="moverJugador({key:'ArrowDown'})">⬇️</button>
+                    <button onclick="moverJugador({key:'ArrowRight'})">➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📱 3. Plataformas de uso cotidiano</h2>
+            <p>Herramientas digitales que usamos diariamente para comunicarnos, entretenernos y trabajar. Son accesibles, gratuitas o de suscripción, interactivas y están en constante actualización.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Relacionar Columnas</h3>
+            <p>Une la aplicación con su uso haciendo clic primero en el nombre y luego en su característica.</p>
+
+            <div class="relacionar-container">
+                <div class="columna-rel" id="col-plataformas">
+                    <button class="btn-relacion" data-match="1">Instagram</button>
+                    <button class="btn-relacion" data-match="2">Facebook</button>
+                    <button class="btn-relacion" data-match="3">Tik Tok</button>
+                    <button class="btn-relacion" data-match="4">WhatsApp</button>
+                    <button class="btn-relacion" data-match="5">Snapchat</button>
+                </div>
+                <div class="columna-rel" id="col-descripciones">
+                    <button class="btn-relacion" data-target="4">App de mensajería instantánea líder</button>
+                    <button class="btn-relacion" data-target="1">Red social enfocada en fotos y reels visuales</button>
+                    <button class="btn-relacion" data-target="5">Mensajes efímeros y filtros creativos</button>
+                    <button class="btn-relacion" data-target="3">Videos cortos y virales en formato vertical</button>
+                    <button class="btn-relacion" data-target="2">Red social integral con perfiles, páginas y grupos</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>♻️ 4. Contaminación digital y tecnológica</h2>
+            <p>Se refiere al impacto ambiental derivado del ciclo de vida de los productos tecnológicos y de nuestra actividad en internet (Correos no borrados, archivos en la nube innecesarios y dispositivos desechados frecuentemente).</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Adivina la Respuesta</h3>
+            <p>Pon a prueba tu mente adivinando la respuesta a la siguiente pregunta.</p>
+
+            <div class="ahorcado-container">
+                <div class="pregunta-ahorcado">
+                    <strong>Pregunta:</strong> ¿Cómo se le llama al impacto negativo derivado del ciclo de vida de los productos tecnológicos y la acumulación de residuos electrónicos?
+                </div>
+
+                <div class="dibujo-ahorcado" id="dibujo-ahorcado2">
+  +---+
+  |   |
+      |
+      |
+      |
+      |
+=========
+                </div>
+                <div class="palabra-secreta" id="palabra-ahorcado2">_ _ _ _ _ _ _ _ _ _ _ _ _</div>
+                <div class="teclado-ahorcado" id="teclado-ahorcado2">
+                    </div>
+                <p id="mensaje-ahorcado2" style="font-weight:bold; margin-top:15px; font-size: 1.3rem;"></p>
+                <button class="btn-ui" onclick="iniciarAhorcado2()" style="margin-top:10px;">🔄 Reiniciar</button>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario</h2>
+            <div class="glosario-termino">Identidad digital:</div>
+            <p>Es el conjunto de información, datos y comportamientos que una persona, organización o dispositivo deja en Internet.</p>
+            <div class="glosario-termino">Contaminación digital:</div>
+            <p>Es el impacto negativo derivado del uso de tecnologías, incluyendo la fabricación, uso y desecho de dispositivos.</p>
+            <div class="glosario-termino">Ciberacoso:</div>
+            <p>Es el uso de tecnologías digitales para amenazar, intimidar o humillar a una persona.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* --- 1. SOPA DE LETRAS (ARRASTRAR) --- */
+        const palabrasObjetivo = [
+            { id: 'p-ciudadania', texto: 'CIUDADANIA' }, { id: 'p-tecnologia', texto: 'TECNOLOGIA' },
+            { id: 'p-comunicacion', texto: 'COMUNICACION' }, { id: 'p-digital', texto: 'DIGITAL' },
+            { id: 'p-social', texto: 'SOCIAL' }, { id: 'p-privacidad', texto: 'PRIVACIDAD' },
+            { id: 'p-perfil', texto: 'PERFIL' }, { id: 'p-seguridad', texto: 'SEGURIDAD' },
+            { id: 'p-online', texto: 'ONLINE' }, { id: 'p-respeto', texto: 'RESPETO' },
+            { id: 'p-seguro', texto: 'SEGURO' }, { id: 'p-etica', texto: 'ETICA' },
+            { id: 'p-autoridad', texto: 'AUTORIDAD' }, { id: 'p-navegador', texto: 'NAVEGADOR' },
+            { id: 'p-identidad', texto: 'IDENTIDAD' }
+        ];
+
+        const letras = document.querySelectorAll('.letra');
+        const tablero = document.getElementById('tablero-sopa');
+        let isDragging = false;
+        let startCell = null;
+        let celdasSeleccionadas = [];
+
+        letras.forEach((letra, index) => {
+            letra.dataset.fila = Math.floor(index / 14);
+            letra.dataset.col = index % 14;
+            letra.addEventListener('mousedown', iniciarArrastre);
+            letra.addEventListener('mouseenter', continuarArrastre);
+        });
+
+        document.addEventListener('mouseup', finalizarArrastre);
+        tablero.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) iniciarArrastre.call(celda, e);
+        }, {passive: false});
+        tablero.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(!isDragging) return;
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) continuarArrastre.call(celda, e);
+        }, {passive: false});
+        document.addEventListener('touchend', finalizarArrastre);
+
+        function iniciarArrastre(e) {
+            if(e.type === 'mousedown') e.preventDefault();
+            isDragging = true; startCell = this; limpiarSeleccion(); agregarCelda(this);
+        }
+
+        function continuarArrastre(e) {
+            if (!isDragging) return;
+            limpiarSeleccion();
+            let f1 = parseInt(startCell.dataset.fila), c1 = parseInt(startCell.dataset.col);
+            let f2 = parseInt(this.dataset.fila), c2 = parseInt(this.dataset.col);
+            let pasoF = Math.sign(f2 - f1), pasoC = Math.sign(c2 - c1);
+
+            if (f1 === f2 || c1 === c2 || Math.abs(f2 - f1) === Math.abs(c2 - c1)) {
+                let pasos = Math.max(Math.abs(f2 - f1), Math.abs(c2 - c1));
+                for (let i = 0; i <= pasos; i++) {
+                    let f = f1 + i * pasoF, c = c1 + i * pasoC;
+                    let celda = document.querySelector(`.letra[data-fila="${f}"][data-col="${c}"]`);
+                    if (celda) agregarCelda(celda);
+                }
+            }
+        }
+
+        function agregarCelda(celda) {
+            if (!celda.classList.contains('encontrada-ok')) celda.classList.add('seleccion-temporal');
+            celdasSeleccionadas.push(celda);
+        }
+
+        function limpiarSeleccion() {
+            document.querySelectorAll('.seleccion-temporal').forEach(c => c.classList.remove('seleccion-temporal'));
+            celdasSeleccionadas = [];
+        }
+
+        function finalizarArrastre() {
+            if (!isDragging) return;
+            isDragging = false;
+            let palabraFormada = celdasSeleccionadas.map(c => c.textContent).join('');
+            let palabraInvertida = palabraFormada.split('').reverse().join('');
+            let palabraEncontrada = null;
+
+            palabrasObjetivo.forEach(p => {
+                if (palabraFormada === p.texto || palabraInvertida === p.texto) palabraEncontrada = p;
+            });
+
+            if (palabraEncontrada) {
+                celdasSeleccionadas.forEach(c => {
+                    c.classList.remove('seleccion-temporal'); c.classList.add('encontrada-ok');
+                });
+                document.getElementById(palabraEncontrada.id).classList.add('palabra-tachada');
+            }
+            limpiarSeleccion();
+        }
+
+        /* --- 2. LABERINTO COMPLEJO CON TECLADO --- */
+        const mapaLaberinto = [
+            [1,1,1,0,1,1,1,1,1,1,1,0,1,1,1],
+            [0,0,1,0,1,0,0,0,0,0,1,0,1,0,0],
+            [1,1,1,1,1,0,1,1,1,1,1,1,1,1,1],
+            [1,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,0,1],
+            [1,0,1,0,0,0,0,0,0,0,1,0,1,0,1],
+            [1,0,1,1,1,1,1,0,1,1,1,0,1,1,1],
+            [1,0,0,0,0,0,1,0,1,0,0,0,0,0,0],
+            [1,1,1,1,1,0,1,1,1,1,1,1,1,1,1],
+            [0,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+            [1,1,1,1,1,1,1,1,1,0,1,1,1,0,1],
+            [1,0,0,0,0,0,0,0,1,0,0,0,1,0,1],
+            [1,1,1,1,1,1,1,0,1,1,1,1,1,0,1],
+            [0,0,0,0,0,0,1,0,0,0,0,0,0,0,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,2] // 2 = Meta
+        ];
+
+        let jugador = {f: 0, c: 0};
+        let juegoTerminado = false;
+
+        function iniciarLaberinto() {
+            jugador = {f: 0, c: 0};
+            juegoTerminado = false;
+            dibujarLaberinto();
+            document.addEventListener('keydown', moverJugadorTeclado);
+        }
+
+        function dibujarLaberinto() {
+            const grid = document.getElementById('juego-laberinto');
+            grid.innerHTML = '';
+            for(let f=0; f<15; f++){
+                for(let c=0; c<15; c++){
+                    let celda = document.createElement('div');
+                    celda.classList.add('celda-lab');
+
+                    if (mapaLaberinto[f][c] === 0) {
+                        celda.classList.add('celda-pared');
+                    } else if (mapaLaberinto[f][c] === 1) {
+                        celda.classList.add('celda-camino');
+                    } else if (mapaLaberinto[f][c] === 2) {
+                        celda.classList.add('celda-meta');
+                        celda.innerHTML = "🪪";
+                    }
+
+                    if (jugador.f === f && jugador.c === c) {
+                        celda.innerHTML = "👨🏻‍💼";
+                    }
+                    grid.appendChild(celda);
+                }
+            }
+        }
+
+        function moverJugadorTeclado(e) {
+            const teclasValidas = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'W', 's', 'S', 'a', 'A', 'd', 'D'];
+            if(teclasValidas.includes(e.key)) {
+                if(e.key.startsWith('Arrow')) e.preventDefault(); // Evita scroll solo con flechas
+                moverJugador(e);
+            }
+        }
+
+        function moverJugador(e) {
+            if (juegoTerminado) return;
+
+            let nuevaF = jugador.f;
+            let nuevaC = jugador.c;
+
+            if(['ArrowUp', 'w', 'W'].includes(e.key)) nuevaF--;
+            if(['ArrowDown', 's', 'S'].includes(e.key)) nuevaF++;
+            if(['ArrowLeft', 'a', 'A'].includes(e.key)) nuevaC--;
+            if(['ArrowRight', 'd', 'D'].includes(e.key)) nuevaC++;
+
+            if(nuevaF >= 0 && nuevaF < 15 && nuevaC >= 0 && nuevaC < 15) {
+                if(mapaLaberinto[nuevaF][nuevaC] !== 0) {
+                    jugador.f = nuevaF;
+                    jugador.c = nuevaC;
+                    dibujarLaberinto();
+
+                    if(mapaLaberinto[nuevaF][nuevaC] === 2) {
+                        juegoTerminado = true;
+                        setTimeout(() => alert("¡Misión Cumplida! Juan recuperó su credencial."), 100);
+                    }
+                }
+            }
+        }
+
+        /* --- 3. RELACIONAR COLUMNAS --- */
+        let seleccionIzq = null;
+        let seleccionDer = null;
+
+        document.querySelectorAll('#col-plataformas .btn-relacion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('correcto')) return;
+                document.querySelectorAll('#col-plataformas .btn-relacion').forEach(b => b.classList.remove('seleccionado'));
+                this.classList.add('seleccionado');
+                seleccionIzq = this;
+                verificarRelacion();
+            });
+        });
+
+        document.querySelectorAll('#col-descripciones .btn-relacion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('correcto')) return;
+                document.querySelectorAll('#col-descripciones .btn-relacion').forEach(b => b.classList.remove('seleccionado'));
+                this.classList.add('seleccionado');
+                seleccionDer = this;
+                verificarRelacion();
+            });
+        });
+
+        function verificarRelacion() {
+            if(seleccionIzq && seleccionDer) {
+                if(seleccionIzq.dataset.match === seleccionDer.dataset.target) {
+                    seleccionIzq.classList.replace('seleccionado', 'correcto');
+                    seleccionDer.classList.replace('seleccionado', 'correcto');
+                } else {
+                    seleccionIzq.classList.add('error');
+                    seleccionDer.classList.add('error');
+                    setTimeout(() => {
+                        seleccionIzq.classList.remove('error', 'seleccionado');
+                        seleccionDer.classList.remove('error', 'seleccionado');
+                        seleccionIzq = null; seleccionDer = null;
+                    }, 500);
+                    return;
+                }
+                seleccionIzq = null; seleccionDer = null;
+            }
+        }
+
+        /* --- 4. AHORCADO PREGUNTA --- */
+        const palabraAhorcado2 = "CONTAMINACION";
+        let adivinadas2 = [];
+        let fallos2 = 0;
+        const maxFallos2 = 6;
+        const dibujosAhorcado2 = [
+            `\n  +---+\n  |   |\n      |\n      |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n      |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n  |   |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|   |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n      |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n /    |\n      |\n=========`,
+            `\n  +---+\n  |   |\n  O   |\n /|\\  |\n / \\  |\n      |\n=========`
+        ];
+
+        function iniciarAhorcado2() {
+            adivinadas2 = []; fallos2 = 0;
+            document.getElementById('mensaje-ahorcado2').innerText = "";
+            document.getElementById('mensaje-ahorcado2').style.color = "var(--color-texto)";
+            actualizarTablero2();
+
+            const tecladoContainer = document.getElementById('teclado-ahorcado2');
+            tecladoContainer.innerHTML = '';
+            "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split('').forEach(letra => {
+                let btn = document.createElement('button');
+                btn.innerText = letra;
+                btn.id = "btn-ah2-" + letra;
+                btn.onclick = () => adivinarLetra2(letra);
+                tecladoContainer.appendChild(btn);
+            });
+        }
+
+        function actualizarTablero2() {
+            document.getElementById('dibujo-ahorcado2').innerText = dibujosAhorcado2[fallos2];
+            let display = palabraAhorcado2.split('').map(l => adivinadas2.includes(l) ? l : "_").join(" ");
+            document.getElementById('palabra-ahorcado2').innerText = display;
+
+            if (!display.includes("_")) {
+                document.getElementById('mensaje-ahorcado2').innerText = "¡Correcto! La respuesta es " + palabraAhorcado2;
+                document.getElementById('mensaje-ahorcado2').style.color = "#28a745";
+                document.querySelectorAll('#teclado-ahorcado2 button').forEach(b => b.disabled = true);
+            } else if (fallos2 >= maxFallos2) {
+                document.getElementById('mensaje-ahorcado2').innerText = "Fin del juego. La respuesta era: " + palabraAhorcado2;
+                document.getElementById('mensaje-ahorcado2').style.color = "#dc3545";
+                document.querySelectorAll('#teclado-ahorcado2 button').forEach(b => b.disabled = true);
+            }
+        }
+
+        function adivinarLetra2(letra) {
+            document.getElementById("btn-ah2-" + letra).disabled = true;
+            if (palabraAhorcado2.includes(letra)) adivinadas2.push(letra);
+            else fallos2++;
+            actualizarTablero2();
+        }
+
+        window.onload = function() {
+            iniciarLaberinto();
+            iniciarAhorcado2();
+        }
+    </script>
+</body>
+</html>

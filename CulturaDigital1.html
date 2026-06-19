@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        /* Paleta "Cool" (Azules/Verdes para calma) */
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        /* Modo Noche */
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        /* Encabezado */
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* Navegación */
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto; /* Permite desplazamiento si los elementos no caben en la pantalla */
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap; /* Evita que los elementos salten a la siguiente línea en pantallas pequeñas */
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); }
+
+        /* Tarjetas de Contenido */
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Resaltados para Dislexia/TDA */
+        strong {
+            background-color: var(--color-secundario);
+            color: black;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--color-acento);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Controles de Interfaz */
+        .controles {
+            display: flex; justify-content: flex-end; gap: 10px; padding: 10px;
+        }
+        .btn-ui {
+            padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde);
+            cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="NUEVO.html" class="btn-regresar">← Volver al Portal Principal</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>CULTURA DIGITAL I 💻</h1>
+            <p>Bienvenido al primer semestre. Aquí aprenderás a usar la tecnología a tu favor.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="#">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h2>🎯 ¿Qué vamos a lograr?</h2>
+            <p>En este curso de <strong>Cultura Digital I</strong>, el objetivo es que te conviertas en un ciudadano digital responsable.</p>
+            <ul>
+                <li>Aprenderás a proteger tus <strong>datos personales</strong>.</li>
+                <li>Conocerás herramientas para hacer <strong>tareas increíbles</strong>.</li>
+                <li>Aprenderás a navegar en internet sin riesgos.</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📝 Instrucciones para hoy</h2>
+            <p>1. Selecciona el <strong>Primer Propósito</strong> en el menú de arriba.</p>
+            <p>2. Revisa el video de introducción que aparece ahí.</p>
+            <p>3. Si te sientes cansado, usa el <strong>Modo Noche</strong> para relajar la vista.</p>
+        </section>
+    </div>
+
+    <script>
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+    </script>
+</body>
+</html>

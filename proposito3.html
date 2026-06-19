@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block; margin-top: 20px;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 600px) { .col-2 { grid-template-columns: 1fr; } }
+
+        /* 1. Relacionar Columnas */
+        .relacionar-container { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; }
+        .columna-rel { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .btn-relacion { padding: 15px; border: 2px solid var(--color-borde); border-radius: 8px; background: var(--color-tarjeta); color: var(--color-texto); font-weight: bold; cursor: pointer; transition: 0.3s; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem;}
+        .btn-relacion i { font-size: 1.5rem; }
+        .btn-relacion:hover { background-color: var(--color-secundario); color: black; }
+        .btn-relacion.seleccionado { background-color: var(--color-secundario); color: black; border-color: black; transform: scale(1.05); }
+        .btn-relacion.correcto { background-color: #d4edda; border-color: #28a745; color: #155724; cursor: default; }
+        .btn-relacion.error { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        /* 2. Verdadero y Falso */
+        .vf-container { display: flex; flex-direction: column; gap: 10px; margin-top: 15px;}
+        .vf-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.03); padding: 10px 15px; border-radius: 8px; border: 1px solid var(--color-borde); transition: 0.3s;}
+        .vf-botones { display: flex; gap: 10px; }
+        .btn-vf { padding: 8px 15px; border: 2px solid var(--color-borde); border-radius: 5px; background: var(--color-tarjeta); font-weight: bold; cursor: pointer; color: var(--color-texto); transition: 0.2s;}
+        .btn-vf:hover { background: #e0e0e0; }
+        .btn-vf.correcto { background-color: #28a745; color: white; border-color: #155724;}
+        .btn-vf.incorrecto { background-color: #dc3545; color: white; border-color: #721c24;}
+        @media(max-width: 600px) { .vf-item { flex-direction: column; gap: 10px; align-items: flex-start; } }
+
+        /* 3. Sopa de Letras Compleja */
+        .sopa-container { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; user-select: none; margin-top: 20px;}
+        .sopa-letras {
+            display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px;
+            background-color: var(--color-borde); padding: 4px; border-radius: 8px;
+            font-family: monospace; font-size: 1.1rem; font-weight: bold; text-align: center;
+            flex-shrink: 0; touch-action: none; box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+        .letra { background-color: var(--color-tarjeta); padding: 8px 6px; cursor: pointer; user-select: none; transition: 0.1s; border-radius: 3px;}
+        .letra:hover { background-color: #f0e6d2; }
+        .seleccion-temporal { background-color: var(--color-secundario) !important; color: black; transform: scale(1.1); border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.3);}
+        .encontrada-ok { background-color: #007bff !important; color: white !important; font-weight: 900;}
+
+        .lista-palabras { background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; flex: 1; min-width: 200px; border: 1px solid var(--color-borde);}
+        .lista-palabras ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;}
+        .lista-palabras li { font-weight: bold; transition: 0.3s; padding: 5px; border-radius: 5px; font-size: 0.9rem;}
+        .palabra-tachada { text-decoration: line-through; color: #155724 !important; background-color: #d4edda !important; opacity: 0.8; }
+
+        /* 4. Crucigrama Profesional */
+        .cruci-wrapper { overflow-x: auto; padding: 20px 0; display: flex; justify-content: center; }
+        .crucigrama-grid {
+            display: grid;
+            grid-template-columns: repeat(21, 38px); /* 21 columnas */
+            grid-template-rows: repeat(16, 38px); /* 16 filas */
+            gap: 0px;
+            background-color: #111; /* Fondo negro para los espacios vacíos */
+            padding: 4px;
+            border-radius: 5px;
+            width: fit-content;
+            border: 3px solid #111;
+        }
+        .cw-cell {
+            background-color: white;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #999;
+        }
+        .cw-cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            outline: none;
+            background: transparent;
+            color: var(--color-texto);
+            padding: 0;
+            margin: 0;
+        }
+        .cw-cell input:focus { background-color: #fff3cd; box-shadow: inset 0 0 5px rgba(0,0,0,0.3);}
+        .cw-cell input.cw-ok { background-color: #d4edda; color: #155724; font-weight: 900;}
+        .cw-num {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            color: #333;
+            pointer-events: none;
+        }
+        .pistas-crucigrama { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .pistas-col { flex: 1; min-width: 250px; background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; border: 1px solid var(--color-borde); }
+        .pistas-col h4 { margin-top: 0; color: var(--color-acento); border-bottom: 2px solid var(--color-secundario); padding-bottom: 5px;}
+        .pista-item { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.4;}
+
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 3</h1>
+            <p>Analiza el impacto que tienen el uso de las tecnologías digitales y las políticas de la información en las personas y en las comunidades.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣</a></li>
+            <li><a href="proposito2.html">2️⃣</a></li>
+            <li><a href="proposito3.html" class="activo">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣</a></li>
+            <li><a href="proposito5.html">5️⃣</a></li>
+            <li><a href="proposito6.html">6️⃣</a></li>
+            <li><a href="proposito7.html">7️⃣</a></li>
+            <li><a href="proposito8.html">8️⃣</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🏢 1. Corporaciones de Innovación Tecnológica</h2>
+            <p>Son empresas que se centran en el desarrollo y aplicación de tecnologías avanzadas. Juegan un papel crucial en la transformación digital y en la creación de soluciones innovadoras que impactan en diversos sectores.</p>
+
+            <p><strong>Ejemplos líderes:</strong> Nvidia, Microsoft, Apple, Alphabet (Google), Amazon, Tesla y Meta dominan el panorama global.</p>
+
+            <div class="col-2">
+                <div>
+                    <h3>Ventajas:</h3>
+                    <ul>
+                        <li>Aumento de eficiencia y productividad.</li>
+                        <li>Competitividad global e innovación continua.</li>
+                        <li>Mejor toma de decisiones.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Desventajas:</h3>
+                    <ul>
+                        <li>Altos costos de implementación.</li>
+                        <li>Dependencia y vulnerabilidad.</li>
+                        <li>Deshumanización y brecha digital.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 1: Relaciona los Logos</h3>
+            <p>Toca la marca y luego únelo con el invento que creas que le corresponde.</p>
+
+            <div class="relacionar-container">
+                <div class="columna-rel" id="col-marcas">
+                    <button class="btn-relacion" data-match="apple"><i class="fa-brands fa-apple"></i> Apple</button>
+                    <button class="btn-relacion" data-match="meta"><i class="fa-brands fa-meta"></i> Meta</button>
+                    <button class="btn-relacion" data-match="amazon"><i class="fa-brands fa-amazon"></i> Amazon</button>
+                    <button class="btn-relacion" data-match="microsoft"><i class="fa-brands fa-windows"></i> Microsoft</button>
+                    <button class="btn-relacion" data-match="tesla"><i class="fa-solid fa-car-battery" style="color:red;"></i> Tesla</button>
+                    <button class="btn-relacion" data-match="nintendo"><i class="fa-solid fa-gamepad"></i> Nintendo</button>
+                </div>
+                <div class="columna-rel" id="col-inventos">
+                    <button class="btn-relacion" data-target="microsoft">Sistema Operativo Windows</button>
+                    <button class="btn-relacion" data-target="amazon">Comercio electrónico global</button>
+                    <button class="btn-relacion" data-target="apple">iPhone y ecosistema cerrado</button>
+                    <button class="btn-relacion" data-target="nintendo">Consolas y videojuegos icónicos</button>
+                    <button class="btn-relacion" data-target="tesla">Autos eléctricos autónomos</button>
+                    <button class="btn-relacion" data-target="meta">Redes sociales e interacciones (Facebook/IG)</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>⏱️ 2. Mercantilización de la Atención</h2>
+            <p>Es el proceso de convertir el tiempo, la atención y las experiencias de los usuarios en un <strong>producto comercializable y rentable</strong>, enmarcando el lucro sobre el valor real del servicio.</p>
+
+            <p><strong>Ejemplos:</strong> Economía de la atención, monetización de experiencias, servicios automatizados.</p>
+
+            <div class="col-2">
+                <div>
+                    <h3>Ventajas:</h3>
+                    <ul>
+                        <li>Innovación y eficiencia.</li>
+                        <li>Mayor disponibilidad, acceso y personalización.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Desventajas:</h3>
+                    <ul>
+                        <li>Deshumanización de la atención y desigualdad.</li>
+                        <li>Enfoque en la rentabilidad, reduciendo calidad.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 2: Verdadero o Falso</h3>
+            <p>Lee cada afirmación y elige V o F según lo aprendido.</p>
+
+            <div class="vf-container">
+                <div class="vf-item">
+                    <span>1. Las apps buscan captar tu atención constantemente.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>2. Tu tiempo en línea tiene valor económico para las empresas.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>3. Las redes sociales no utilizan anuncios para financiarse.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'F')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'F')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>4. Tus datos personales ayudan a segmentar las publicidades.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>5. Las notificaciones están diseñadas para atraerte de vuelta.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>6. Las apps quieren que regreses.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>7. Más tiempo en pantalla es igual a más ganancias para la app.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+                <div class="vf-item">
+                    <span>8. Los algoritmos eligen el contenido para mantenerte conectado.</span>
+                    <div class="vf-botones">
+                        <button class="btn-vf" onclick="calificarVF(this, 'V', 'V')">V</button>
+                        <button class="btn-vf" onclick="calificarVF(this, 'F', 'V')">F</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📱 3. Dependencia Tecnológica</h2>
+            <p>Es el uso excesivo, compulsivo y descontrolado de dispositivos electrónicos (móviles, internet, redes sociales), provocando ansiedad, aislamiento social y desatención de actividades diarias. Afecta el rendimiento académico y bienestar emocional.</p>
+
+            <ul>
+                <li><strong>Síntomas:</strong> Necesidad de revisar redes, irritabilidad al no tener acceso, reducción de sueño.</li>
+                <li><strong>Tipos:</strong> Nomofobia (miedo irracional a no tener el celular), adicción a redes, compras online.</li>
+                <li><strong>Consecuencias:</strong> Ruptura de relaciones, falta de concentración, estrés, fatiga mental.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 3: Sopa de Letras Compleja</h3>
+            <p>Encuentra las palabras relacionadas con la dependencia. <strong>¡Arrastra el ratón o tu dedo para seleccionarlas! Las palabras pueden estar en cualquier dirección.</strong></p>
+
+            <div class="sopa-container">
+                <div class="sopa-letras" id="tablero-sopa">
+                    <div class="letra">D</div><div class="letra">I</div><div class="letra">S</div><div class="letra">T</div><div class="letra">R</div><div class="letra">A</div><div class="letra">C</div><div class="letra">C</div><div class="letra">I</div><div class="letra">O</div><div class="letra">N</div><div class="letra">Z</div><div class="letra">W</div><div class="letra">C</div>
+                    <div class="letra">E</div><div class="letra">X</div><div class="letra">E</div><div class="letra">Q</div><div class="letra">U</div><div class="letra">I</div><div class="letra">L</div><div class="letra">I</div><div class="letra">B</div><div class="letra">R</div><div class="letra">I</div><div class="letra">O</div><div class="letra">D</div><div class="letra">E</div>
+                    <div class="letra">P</div><div class="letra">N</div><div class="letra">O</div><div class="letra">M</div><div class="letra">O</div><div class="letra">F</div><div class="letra">O</div><div class="letra">B</div><div class="letra">I</div><div class="letra">A</div><div class="letra">X</div><div class="letra">M</div><div class="letra">I</div><div class="letra">L</div>
+                    <div class="letra">A</div><div class="letra">O</div><div class="letra">R</div><div class="letra">T</div><div class="letra">I</div><div class="letra">E</div><div class="letra">M</div><div class="letra">P</div><div class="letra">O</div><div class="letra">Y</div><div class="letra">X</div><div class="letra">Z</div><div class="letra">G</div><div class="letra">U</div>
+                    <div class="letra">D</div><div class="letra">Y</div><div class="letra">E</div><div class="letra">B</div><div class="letra">V</div><div class="letra">C</div><div class="letra">X</div><div class="letra">Z</div><div class="letra">Q</div><div class="letra">W</div><div class="letra">E</div><div class="letra">R</div><div class="letra">I</div><div class="letra">L</div>
+                    <div class="letra">I</div><div class="letra">U</div><div class="letra">D</div><div class="letra">F</div><div class="letra">G</div><div class="letra">H</div><div class="letra">J</div><div class="letra">K</div><div class="letra">L</div><div class="letra">M</div><div class="letra">N</div><div class="letra">P</div><div class="letra">T</div><div class="letra">A</div>
+                    <div class="letra">C</div><div class="letra">P</div><div class="letra">E</div><div class="letra">I</div><div class="letra">N</div><div class="letra">T</div><div class="letra">E</div><div class="letra">R</div><div class="letra">N</div><div class="letra">E</div><div class="letra">T</div><div class="letra">Y</div><div class="letra">A</div><div class="letra">R</div>
+                    <div class="letra">C</div><div class="letra">L</div><div class="letra">S</div><div class="letra">W</div><div class="letra">Q</div><div class="letra">A</div><div class="letra">S</div><div class="letra">O</div><div class="letra">C</div><div class="letra">I</div><div class="letra">A</div><div class="letra">L</div><div class="letra">L</div><div class="letra">B</div>
+                    <div class="letra">I</div><div class="letra">K</div><div class="letra">M</div><div class="letra">Z</div><div class="letra">X</div><div class="letra">C</div><div class="letra">V</div><div class="letra">B</div><div class="letra">N</div><div class="letra">M</div><div class="letra">Q</div><div class="letra">W</div><div class="letra">N</div><div class="letra">O</div>
+                    <div class="letra">O</div><div class="letra">J</div><div class="letra">V</div><div class="letra">S</div><div class="letra">A</div><div class="letra">L</div><div class="letra">U</div><div class="letra">D</div><div class="letra">E</div><div class="letra">R</div><div class="letra">T</div><div class="letra">Y</div><div class="letra">V</div><div class="letra">P</div>
+                    <div class="letra">N</div><div class="letra">H</div><div class="letra">D</div><div class="letra">E</div><div class="letra">P</div><div class="letra">E</div><div class="letra">N</div><div class="letra">D</div><div class="letra">E</div><div class="letra">N</div><div class="letra">C</div><div class="letra">I</div><div class="letra">A</div><div class="letra">Q</div>
+                    <div class="letra">X</div><div class="letra">G</div><div class="letra">F</div><div class="letra">F</div><div class="letra">D</div><div class="letra">S</div><div class="letra">A</div><div class="letra">Q</div><div class="letra">W</div><div class="letra">E</div><div class="letra">R</div><div class="letra">T</div><div class="letra">Y</div><div class="letra">U</div>
+                </div>
+
+                <div class="lista-palabras">
+                    <h3 style="margin-top:0;">Palabras:</h3>
+                    <ul>
+                        <li id="p-dependencia">DEPENDENCIA</li>
+                        <li id="p-equilibrio">EQUILIBRIO</li>
+                        <li id="p-redes">REDES</li>
+                        <li id="p-distraccion">DISTRACCION</li>
+                        <li id="p-nomofobia">NOMOFOBIA</li>
+                        <li id="p-adiccion">ADICCION</li>
+                        <li id="p-salud">SALUD</li>
+                        <li id="p-digital">DIGITAL</li>
+                        <li id="p-internet">INTERNET</li>
+                        <li id="p-tiempo">TIEMPO</li>
+                        <li id="p-celular">CELULAR</li>
+                        <li id="p-asocial">ASOCIAL</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>⚖️ 4. Desigualdad en el acceso a las tecnologías</h2>
+            <p>Es una disparidad estructural que limita el acceso a Internet y dispositivos, afectando desproporcionadamente a mujeres, zonas rurales y personas de bajos ingresos. Profundiza brechas socioeconómicas históricas.</p>
+
+            <ul>
+                <li><strong>Brecha de Género:</strong> 17% más de mujeres están desconectadas en comparación con hombres. En México, 6 de cada 10 mujeres no utilizaron computadoras o dispositivos en 2019.</li>
+                <li><strong>Factor Socioeconómico:</strong> Hogares de menores ingresos destinan mayor proporción de su dinero (5.6%) a las TIC, limitando su compra de equipos.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 4: El Gran Crucigrama</h3>
+            <p>Lee las pistas y completa el crucigrama profesional escribiendo en las casillas. ¡Al escribir una letra, <strong>avanzarás automáticamente</strong> a la siguiente casilla! Se marcará de verde al completar una palabra correcta.</p>
+
+            <div class="cruci-wrapper">
+                <div class="crucigrama-grid" id="crucigrama">
+                    </div>
+            </div>
+
+            <div class="pistas-crucigrama">
+                <div class="pistas-col">
+                    <h4>⬇️ Verticales</h4>
+                    <div class="pista-item"><strong>1.</strong> Nombre dado a la forma de pago mediante la tecnología (dinero...).</div>
+                    <div class="pista-item"><strong>2.</strong> Refiere al maltrato hacia una persona mediante el uso de la tecnología.</div>
+                    <div class="pista-item"><strong>3.</strong> ¿Qué género es la menos vinculada con la actividad tecnológica?</div>
+                </div>
+                <div class="pistas-col">
+                    <h4>➡️ Horizontales</h4>
+                    <div class="pista-item"><strong>4.</strong> Aparatos tecnológicos que facilitan labores de los oficinistas.</div>
+                    <div class="pista-item"><strong>5.</strong> Esta desigualdad está vinculada con la carencia monetaria.</div>
+                    <div class="pista-item"><strong>6.</strong> Clase social que cuenta con más beneficios socioeconómicos, tecnológicos.</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* 1. Lógica Relacionar Marcas */
+        let seleccionIzq = null;
+        let seleccionDer = null;
+
+        document.querySelectorAll('#col-marcas .btn-relacion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('correcto')) return;
+                document.querySelectorAll('#col-marcas .btn-relacion').forEach(b => b.classList.remove('seleccionado'));
+                this.classList.add('seleccionado');
+                seleccionIzq = this;
+                verificarRelacion();
+            });
+        });
+
+        document.querySelectorAll('#col-inventos .btn-relacion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('correcto')) return;
+                document.querySelectorAll('#col-inventos .btn-relacion').forEach(b => b.classList.remove('seleccionado'));
+                this.classList.add('seleccionado');
+                seleccionDer = this;
+                verificarRelacion();
+            });
+        });
+
+        function verificarRelacion() {
+            if(seleccionIzq && seleccionDer) {
+                if(seleccionIzq.dataset.match === seleccionDer.dataset.target) {
+                    seleccionIzq.classList.replace('seleccionado', 'correcto');
+                    seleccionDer.classList.replace('seleccionado', 'correcto');
+                } else {
+                    seleccionIzq.classList.add('error');
+                    seleccionDer.classList.add('error');
+                    setTimeout(() => {
+                        seleccionIzq.classList.remove('error', 'seleccionado');
+                        seleccionDer.classList.remove('error', 'seleccionado');
+                        seleccionIzq = null; seleccionDer = null;
+                    }, 500);
+                    return;
+                }
+                seleccionIzq = null; seleccionDer = null;
+            }
+        }
+
+        /* 2. Lógica Verdadero o Falso */
+        function calificarVF(btn, seleccion, correcta) {
+            let caja = btn.closest('.vf-botones');
+            let botones = caja.querySelectorAll('button');
+
+            botones.forEach(b => { b.disabled = true; b.style.opacity = "0.5"; });
+            btn.style.opacity = "1";
+
+            if(seleccion === correcta) {
+                btn.classList.add('correcto');
+            } else {
+                btn.classList.add('incorrecto');
+            }
+        }
+
+        /* 3. Sopa de Letras (Arrastrar) - Ahora en grid 14x12 */
+        const palabrasSopa = [
+            { id: 'p-dependencia', texto: 'DEPENDENCIA' },
+            { id: 'p-equilibrio', texto: 'EQUILIBRIO' },
+            { id: 'p-redes', texto: 'REDES' },
+            { id: 'p-distraccion', texto: 'DISTRACCION' },
+            { id: 'p-nomofobia', texto: 'NOMOFOBIA' },
+            { id: 'p-adiccion', texto: 'ADICCION' },
+            { id: 'p-salud', texto: 'SALUD' },
+            { id: 'p-digital', texto: 'DIGITAL' },
+            { id: 'p-internet', texto: 'INTERNET' },
+            { id: 'p-tiempo', texto: 'TIEMPO' },
+            { id: 'p-celular', texto: 'CELULAR' },
+            { id: 'p-asocial', texto: 'ASOCIAL' }
+        ];
+
+        const letras = document.querySelectorAll('.letra');
+        const tablero = document.getElementById('tablero-sopa');
+        let isDragging = false;
+        let startCell = null;
+        let celdasSeleccionadas = [];
+
+        letras.forEach((letra, index) => {
+            letra.dataset.fila = Math.floor(index / 14); // Cambiado a 14 columnas
+            letra.dataset.col = index % 14;
+            letra.addEventListener('mousedown', iniciarArrastre);
+            letra.addEventListener('mouseenter', continuarArrastre);
+        });
+
+        document.addEventListener('mouseup', finalizarArrastre);
+
+        tablero.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) iniciarArrastre.call(celda, e);
+        }, {passive: false});
+
+        tablero.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(!isDragging) return;
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) continuarArrastre.call(celda, e);
+        }, {passive: false});
+
+        document.addEventListener('touchend', finalizarArrastre);
+
+        function iniciarArrastre(e) {
+            if(e.type === 'mousedown') e.preventDefault();
+            isDragging = true; startCell = this; limpiarSeleccion(); agregarCelda(this);
+        }
+
+        function continuarArrastre(e) {
+            if (!isDragging) return;
+            limpiarSeleccion();
+            let f1 = parseInt(startCell.dataset.fila), c1 = parseInt(startCell.dataset.col);
+            let f2 = parseInt(this.dataset.fila), c2 = parseInt(this.dataset.col);
+            let pasoF = Math.sign(f2 - f1), pasoC = Math.sign(c2 - c1);
+
+            if (f1 === f2 || c1 === c2 || Math.abs(f2 - f1) === Math.abs(c2 - c1)) {
+                let pasos = Math.max(Math.abs(f2 - f1), Math.abs(c2 - c1));
+                for (let i = 0; i <= pasos; i++) {
+                    let f = f1 + i * pasoF, c = c1 + i * pasoC;
+                    let celda = document.querySelector(`.letra[data-fila="${f}"][data-col="${c}"]`);
+                    if (celda) agregarCelda(celda);
+                }
+            }
+        }
+
+        function agregarCelda(celda) {
+            if (!celda.classList.contains('encontrada-ok')) celda.classList.add('seleccion-temporal');
+            celdasSeleccionadas.push(celda);
+        }
+
+        function limpiarSeleccion() {
+            document.querySelectorAll('.seleccion-temporal').forEach(c => c.classList.remove('seleccion-temporal'));
+            celdasSeleccionadas = [];
+        }
+
+        function finalizarArrastre() {
+            if (!isDragging) return;
+            isDragging = false;
+            let palabraFormada = celdasSeleccionadas.map(c => c.textContent).join('');
+            let palabraInvertida = palabraFormada.split('').reverse().join('');
+            let palabraEncontrada = null;
+
+            palabrasSopa.forEach(p => {
+                if (palabraFormada === p.texto || palabraInvertida === p.texto) palabraEncontrada = p;
+            });
+
+            if (palabraEncontrada) {
+                celdasSeleccionadas.forEach(c => {
+                    c.classList.remove('seleccion-temporal');
+                    c.classList.add('encontrada-ok');
+                });
+                document.getElementById(palabraEncontrada.id).classList.add('palabra-tachada');
+            }
+            limpiarSeleccion();
+        }
+
+        /* 4. Crucigrama Profesional con Auto-Avance */
+        const configCrucigrama = [
+            // V1: dinerodigital (C11, R1-13)
+            { col: 11, row: 1, char: 'd', words: 'v1', num: 1 },
+            { col: 11, row: 2, char: 'i', words: 'v1' },
+            { col: 11, row: 3, char: 'n', words: 'v1' },
+            { col: 11, row: 4, char: 'e', words: 'v1 h6' },
+            { col: 11, row: 5, char: 'r', words: 'v1' },
+            { col: 11, row: 6, char: 'o', words: 'v1 h4' },
+            { col: 11, row: 7, char: 'd', words: 'v1' },
+            { col: 11, row: 8, char: 'i', words: 'v1' },
+            { col: 11, row: 9, char: 'g', words: 'v1' },
+            { col: 11, row: 10, char: 'i', words: 'v1' },
+            { col: 11, row: 11, char: 't', words: 'v1' },
+            { col: 11, row: 12, char: 'a', words: 'v1' },
+            { col: 11, row: 13, char: 'l', words: 'v1' },
+
+            // V2: ciberbullying (C7, R4-16)
+            { col: 7, row: 4, char: 'c', words: 'v2 h6', num: '2, 6' },
+            { col: 7, row: 5, char: 'i', words: 'v2' },
+            { col: 7, row: 6, char: 'b', words: 'v2' },
+            { col: 7, row: 7, char: 'e', words: 'v2' },
+            { col: 7, row: 8, char: 'r', words: 'v2' },
+            { col: 7, row: 9, char: 'b', words: 'v2' },
+            { col: 7, row: 10, char: 'u', words: 'v2' },
+            { col: 7, row: 11, char: 'l', words: 'v2' },
+            { col: 7, row: 12, char: 'l', words: 'v2' },
+            { col: 7, row: 13, char: 'y', words: 'v2' },
+            { col: 7, row: 14, char: 'i', words: 'v2 h5' },
+            { col: 7, row: 15, char: 'n', words: 'v2' },
+            { col: 7, row: 16, char: 'g', words: 'v2' },
+
+            // V3: mujeres (C19, R2-8)
+            { col: 19, row: 2, char: 'm', words: 'v3', num: 3 },
+            { col: 19, row: 3, char: 'u', words: 'v3' },
+            { col: 19, row: 4, char: 'j', words: 'v3' },
+            { col: 19, row: 5, char: 'e', words: 'v3' },
+            { col: 19, row: 6, char: 'r', words: 'v3 h4' },
+            { col: 19, row: 7, char: 'e', words: 'v3' },
+            { col: 19, row: 8, char: 's', words: 'v3' },
+
+            // H4: computadoras (R6, C10-21)
+            { col: 10, row: 6, char: 'c', words: 'h4', num: 4 },
+            { col: 12, row: 6, char: 'm', words: 'h4' },
+            { col: 13, row: 6, char: 'p', words: 'h4' },
+            { col: 14, row: 6, char: 'u', words: 'h4' },
+            { col: 15, row: 6, char: 't', words: 'h4' },
+            { col: 16, row: 6, char: 'a', words: 'h4' },
+            { col: 17, row: 6, char: 'd', words: 'h4' },
+            { col: 18, row: 6, char: 'o', words: 'h4' },
+            { col: 20, row: 6, char: 'a', words: 'h4' },
+            { col: 21, row: 6, char: 's', words: 'h4' },
+
+            // H5: economia (R14, C1-8)
+            { col: 1, row: 14, char: 'e', words: 'h5', num: 5 },
+            { col: 2, row: 14, char: 'c', words: 'h5' },
+            { col: 3, row: 14, char: 'o', words: 'h5' },
+            { col: 4, row: 14, char: 'n', words: 'h5' },
+            { col: 5, row: 14, char: 'o', words: 'h5' },
+            { col: 6, row: 14, char: 'm', words: 'h5' },
+            { col: 8, row: 14, char: 'a', words: 'h5' },
+
+            // H6: clasealta (R4, C7-15)
+            { col: 8, row: 4, char: 'l', words: 'h6' },
+            { col: 9, row: 4, char: 'a', words: 'h6' },
+            { col: 10, row: 4, char: 's', words: 'h6' },
+            { col: 12, row: 4, char: 'a', words: 'h6' },
+            { col: 13, row: 4, char: 'l', words: 'h6' },
+            { col: 14, row: 4, char: 't', words: 'h6' },
+            { col: 15, row: 4, char: 'a', words: 'h6' }
+        ];
+
+        function generarCrucigrama() {
+            const grid = document.getElementById('crucigrama');
+
+            configCrucigrama.forEach(celda => {
+                let div = document.createElement('div');
+                div.className = 'cw-cell';
+                div.style.gridColumn = celda.col;
+                div.style.gridRow = celda.row;
+
+                if (celda.num) {
+                    let span = document.createElement('span');
+                    span.className = 'cw-num';
+                    span.innerText = celda.num;
+                    div.appendChild(span);
+                }
+
+                let input = document.createElement('input');
+                input.maxLength = 1;
+                input.dataset.ans = celda.char;
+                input.dataset.words = celda.words;
+
+                // Evento para avanzar auto y validar
+                input.addEventListener('input', function(e) {
+                    this.value = this.value.toUpperCase();
+
+                    if (this.value !== '') {
+                        // Encontrar la siguiente casilla de la palabra actual
+                        let wordClass = this.dataset.words.split(' ')[0]; // Toma la primera dir por defecto
+                        let allInputs = Array.from(document.querySelectorAll(`input[data-words~="${wordClass}"]`));
+                        let currentIndex = allInputs.indexOf(this);
+
+                        if (currentIndex < allInputs.length - 1) {
+                            let nextInput = allInputs[currentIndex + 1];
+                            if(nextInput.value === '') nextInput.focus();
+                            else nextInput.select();
+                        }
+                    }
+
+                    // Validar todas las palabras a las que pertenece
+                    this.dataset.words.split(' ').forEach(w => checkWordComplete(w));
+                });
+
+                // Si borra, regresa
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '') {
+                        let wordClass = this.dataset.words.split(' ')[0];
+                        let allInputs = Array.from(document.querySelectorAll(`input[data-words~="${wordClass}"]`));
+                        let currentIndex = allInputs.indexOf(this);
+                        if (currentIndex > 0) {
+                            let prevInput = allInputs[currentIndex - 1];
+                            prevInput.focus();
+                        }
+                    }
+                });
+
+                div.appendChild(input);
+                grid.appendChild(div);
+            });
+        }
+
+        function checkWordComplete(wordClass) {
+            let inputs = document.querySelectorAll(`input[data-words~="${wordClass}"]`);
+            let isComplete = true;
+
+            inputs.forEach(input => {
+                if (input.value.toLowerCase() !== input.dataset.ans) {
+                    isComplete = false;
+                }
+            });
+
+            if (isComplete) {
+                inputs.forEach(input => {
+                    input.classList.add('cw-ok');
+                });
+            } else {
+                inputs.forEach(input => {
+                    input.classList.remove('cw-ok');
+                });
+            }
+        }
+
+        window.onload = function() {
+            generarCrucigrama();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PF4 - Software Estadístico - Cultura Digital II</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+            --color-exito: #10B981;
+            --color-error: #EF4444;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            margin: 0; padding: 0;
+            transition: 0.4s;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 20px 0; }
+        h1 { color: var(--color-acento); border-bottom: 4px solid var(--color-secundario); display: inline-block; padding-bottom: 10px; }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .navegacion ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+        .navegacion a { color: white; text-decoration: none; padding: 15px 20px; display: block; font-weight: bold; font-size: 0.9rem; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 10px solid var(--color-secundario);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos para las nuevas actividades de gráficas */
+        .img-grafica {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            border: 2px solid var(--color-secundario);
+            border-radius: 10px;
+        }
+
+        .pregunta-bloque {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fdfaf0;
+        }
+
+        .opciones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-opcion {
+            padding: 12px;
+            border: 2px solid var(--color-borde);
+            background: white;
+            color: var(--color-acento);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* Colores de validación para botones */
+        .btn-opcion.correcta {
+            background-color: var(--color-exito) !important;
+            color: white !important;
+            border-color: #059669 !important;
+        }
+
+        .btn-opcion.incorrecta {
+            background-color: var(--color-error) !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+        }
+
+        /* Estilos originales de completar oraciones */
+        .banco-palabras {
+            background-color: #f9f9f9;
+            border: 2px dashed var(--color-secundario);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .palabra {
+            display: inline-block;
+            background-color: white;
+            color: var(--color-acento);
+            border: 1px solid var(--color-borde);
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .oraciones-list { list-style: none; padding: 0; }
+        .oraciones-list li { margin-bottom: 20px; font-size: 1.1rem; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .oraciones-list input { width: 200px; padding: 8px; border-radius: 5px; border: 2px solid var(--color-borde); font-weight: bold; text-align: center; text-transform: lowercase; }
+        .oraciones-list input.correcta { border-color: var(--color-exito); background-color: #e6fffa; }
+        .oraciones-list input.incorrecta { border-color: var(--color-error); background-color: #fff5f5; }
+
+        .num-circulo {
+            background-color: var(--color-acento);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .reproductor-video { width: 100%; border-radius: 12px; border: 3px solid var(--color-secundario); background: #000; }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <header>
+            <h1>Propósito 4: Software Estadístico Libre</h1>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+          <li><a href="CulturaDigital2.html">🏠 INICIO</a></li>
+          <li><a href="PF21.html">🎯 PF1</a></li>
+          <li><a href="PF22.html">🤝 PF2</a></li>
+          <li><a href="PF23.html">🔍 PF3</a></li>
+          <li><a href="PF24.html">📊 PF4</a></li>
+          <li><a href="PF25.html">🌐 PF5</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h2>📊 ¿Qué es el Software Estadístico Libre?</h2>
+            <p>Es un programa <strong>gratuito</strong> que sirve para organizar y analizar datos en la computadora. Con él se pueden crear gráficas y entender mejor la información.</p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>💻 ¿Qué es el procesador de datos?</h2>
+            <p>Es una organización o herramienta de software que controla, organiza y transforma datos. Se basa en convertir números o textos en información útil, estructurada y valiosa.</p>
+
+            <h3>📍 Medidas de tendencia central</h3>
+            <ul>
+                <li><strong>Media:</strong> Suma de todos los datos dividida entre el total de ellos.</li>
+                <li><strong>Mediana:</strong> Es el número que queda en medio cuando los datos están en orden de menor a mayor.</li>
+                <li><strong>Moda:</strong> Es el número que más se repite.</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📈 Actividad: Análisis de Gráficas</h2>
+            <p>Observa las gráficas y selecciona la respuesta correcta. El botón se pondrá verde si aciertas.</p>
+
+            <h3>🎨 Gráfica de Barras: Color Favorito</h3>
+            <img src="graficabarras.png" alt="Gráfica de barras de colores" class="img-grafica">
+
+            <div class="pregunta-bloque">
+                <p><strong>1. ¿Cuál es el valor de la media?</strong></p>
+                <div class="opciones-grid">
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">10</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">17</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, true)">13</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">6</button>
+                </div>
+            </div>
+
+            <div class="pregunta-bloque">
+                <p><strong>2. ¿Cuál es el valor de la mediana?</strong></p>
+                <div class="opciones-grid">
+                    <button class="btn-opcion" onclick="verificarBoton(this, true)">15</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">5</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">10</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">20</button>
+                </div>
+            </div>
+
+            <hr style="margin: 30px 0; opacity: 0.1;">
+
+            <h3>🐱 Gráfica de Pastel: Animal Favorito</h3>
+            <img src="graficapastel.png" alt="Gráfica de pastel de animales" class="img-grafica">
+
+            <div class="pregunta-bloque">
+                <p><strong>1. ¿Cuál es el valor de la moda?</strong></p>
+                <div class="opciones-grid">
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">28%</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">60%</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, true)">25%</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">9%</button>
+                </div>
+            </div>
+
+            <div class="pregunta-bloque">
+                <p><strong>2. ¿Cuál es el valor de la media?</strong></p>
+                <div class="opciones-grid">
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">7.2</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">17</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, true)">20</button>
+                    <button class="btn-opcion" onclick="verificarBoton(this, false)">6.5</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📝 Actividad: Completa las oraciones</h2>
+            <div class="banco-palabras">
+                <h3>✨ Banco de palabras:</h3>
+                <span class="palabra">gratis</span> <span class="palabra">datos</span>
+                <span class="palabra">gráfica</span> <span class="palabra">computadora</span>
+                <span class="palabra">barras</span> <span class="palabra">pspp</span>
+                <span class="palabra">números</span> <span class="palabra">información</span>
+            </div>
+
+            <ul class="oraciones-list">
+                <li><span class="num-circulo">1</span> El software estadístico libre es <input type="text" id="r1" oninput="validar('r1', 'gratis')">.</li>
+                <li><span class="num-circulo">2</span> Un ejemplo de software estadístico libre es <input type="text" id="r2" oninput="validar('r2', 'pspp')">.</li>
+                <li><span class="num-circulo">3</span> En el programa podemos escribir <input type="text" id="r3" oninput="validar('r3', 'datos')">.</li>
+                <li><span class="num-circulo">4</span> Los datos pueden ser letras o <input type="text" id="r4" oninput="validar('r4', 'numeros')">.</li>
+                <li><span class="num-circulo">5</span> Con los datos podemos hacer una <input type="text" id="r5" oninput="validar('r5', 'grafica')">.</li>
+                <li><span class="num-circulo">6</span> Una gráfica de <input type="text" id="r6" oninput="validar('r6', 'barras')"> sirve para comparar cantidades.</li>
+                <li><span class="num-circulo">7</span> Usamos la <input type="text" id="r7" oninput="validar('r7', 'computadora')"> para trabajar en el programa.</li>
+                <li><span class="num-circulo">8</span> Los datos nos dan <input type="text" id="r8" oninput="validar('r8', 'información')"> importante.</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🎥 Video de Refuerzo</h2>
+            <video class="reproductor-video" controls>
+                <source src="VPF24.mp4" type="video/mp4">
+            </video>
+        </section>
+        <section class="seccion-tarjeta">
+            <h2>🎥 Video de Refuerzo</h2>
+            <video class="reproductor-video" controls>
+                <source src="VPF242.mp4" type="video/mp4">
+            </video>
+        </section>
+    </div>
+
+    <script>
+        // Nueva función para validar los botones de las gráficas
+        function verificarBoton(btn, esCorrecto) {
+            const grupo = btn.parentElement.querySelectorAll('.btn-opcion');
+            grupo.forEach(b => b.classList.remove('correcta', 'incorrecta'));
+
+            if (esCorrecto) {
+                btn.classList.add('correcta');
+            } else {
+                btn.classList.add('incorrecta');
+            }
+        }
+
+        // Función original para validar los inputs de texto
+        function validar(idInput, respuestaCorrecta) {
+            const input = document.getElementById(idInput);
+            const valor = input.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            if (valor === respuestaCorrecta) {
+                input.classList.remove('incorrecta');
+                input.classList.add('correcta');
+            } else if (valor === "") {
+                input.classList.remove('correcta', 'incorrecta');
+            } else {
+                input.classList.remove('correcta');
+                input.classList.add('incorrecta');
+            }
+        }
+    </script>
+</body>
+</html>

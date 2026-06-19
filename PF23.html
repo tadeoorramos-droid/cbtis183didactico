@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PF3 - Cultura Digital y Ciberetnografía</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            margin: 0; padding: 0;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 { color: var(--color-acento); border-bottom: 4px solid var(--color-secundario); display: inline-block; padding-bottom: 10px; }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .navegacion ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+        .navegacion a { color: white; text-decoration: none; padding: 15px 20px; display: block; font-weight: bold; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 10px solid var(--color-secundario);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-destacada {
+            background: #800020;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        /* Estilos Actividad Arrastrar */
+        .drop-zone-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .drop-zone {
+            width: 150px;
+            height: 70px;
+            border: 3px dashed var(--color-secundario);
+            border-radius: 15px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        /* Colores de validación */
+        .drop-zone.correct { background-color: #d4edda; border-color: #28a745; border-style: solid; }
+        .drop-zone.incorrect { background-color: #f8d7da; border-color: #dc3545; border-style: solid; }
+
+        .palabras-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .palabra-draggable {
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .reproductor-video {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid var(--color-secundario);
+            background: #000;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%; height: 80px; margin: 10px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc;
+        }
+
+        .btn-accion {
+            background: var(--color-acento);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Propósito 3: Cultura Digital y Ciberetnografía</h1>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+          <li><a href="CulturaDigital2.html">🏠 INICIO</a></li>
+          <li><a href="PF21.html">🎯 PF1</a></li>
+          <li><a href="PF22.html">🤝 PF2</a></li>
+          <li><a href="PF23.html">🔍 PF3</a></li>
+          <li><a href="PF24.html">📊 PF4</a></li>
+          <li><a href="PF25.html">🌐 PF5</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🕵️ ¿Qué es la Ciberetnografía?</h2>
+            <div class="info-destacada">
+                <p style="font-size: 1.2rem; margin: 0;">Es un método de investigación que estudia el <strong>comportamiento</strong> y la <strong>interacción</strong> de las personas en comunidades digitales.</p>
+            </div>
+            <p>El investigador se sumerge en espacios virtuales para entender las culturas digitales.</p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📱 Redes Sociales y Veracidad</h2>
+            <p>Las redes sociales son como un gran parque donde compartimos cosas con amigos y desconocidos. Sin embargo, hay que estar alerta ante los peligros de las <strong>noticias falsas (fake news)</strong>:</p>
+            <ul>
+                <li>Mentiras en línea</li>
+                <li>Imágenes trucadas</li>
+                <li>Opiniones sin sentido</li>
+            </ul>
+
+            <h3>Redes Sociales Famosas:</h3>
+            <p>Facebook, Instagram, TikTok y X (antes Twitter).</p>
+
+            <div style="background: #eefbff; padding: 15px; border-radius: 10px; border-left: 5px solid #2980b9;">
+                <h3>🔍 Sé un Detective Digital</h3>
+                <ul>
+                    <li>Revisa quién dice la noticia.</li>
+                    <li>Busca la misma noticia en otros lados.</li>
+                    <li>Mira la fecha de publicación.</li>
+                    <li>¿Es opinión o es un hecho?</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <span class="badge" style="background: var(--color-secundario); padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">JUEGO</span>
+            <h2>¡ARRASTRA LAS PALABRAS!</h2>
+            <p>Arrastra solo las palabras relacionadas con <strong>redes sociales</strong> a los recuadros:</p>
+
+            <div class="drop-zone-container">
+                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                <div class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+            </div>
+
+            <div class="palabras-box">
+                <span id="p1" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="incorrecto" style="background: #555;">flor</span>
+                <span id="p2" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="correcto" style="background: #ee1d52;">TikTok</span>
+                <span id="p3" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="incorrecto" style="background: #2980b9;">vinagre</span>
+                <span id="p4" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="incorrecto" style="background: #9b59b6;">trigo</span>
+                <span id="p5" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="correcto" style="background: #1877f2;">Facebook</span>
+                <span id="p6" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="correcto" style="background: #ff0000;">YouTube</span>
+                <span id="p7" class="palabra-draggable" draggable="true" ondragstart="drag(event)" data-status="correcto" style="background: #e4405f;">Instagram</span>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button onclick="location.reload()" class="btn-accion" style="background: #555;">Reiniciar actividad</button>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📓 Bitácora de Investigación</h2>
+            <p>Analiza el comportamiento observado en las comunidades digitales:</p>
+            <label>¿Cómo se comunican y qué lenguaje usan?</label>
+            <textarea placeholder="Ej: Emojis, abreviaturas, lenguaje formal..."></textarea>
+            <label>¿Qué temas y reglas parecen existir?</label>
+            <textarea placeholder="Ej: Reglas de convivencia, temas de interés..."></textarea>
+            <button class="btn-accion"><i class="fa-solid fa-floppy-disk"></i> Guardar Observación</button>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🎥 Recursos Multimedia</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>Video 1: Ciberetnografía</h3>
+                <video class="reproductor-video" controls>
+                    <source src="VPF23.mp4" type="video/mp4">
+                    Tu navegador no soporta videos.
+                </video>
+            </div>
+
+            <hr>
+
+            <div style="margin-top: 20px;">
+                <h3>Video 2: Redes sociales</h3>
+                <video class="reproductor-video" controls>
+                    <source src="VPF232.mp4" type="video/mp4">
+                    Tu navegador no soporta videos.
+                </video>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var elementoArrastrado = document.getElementById(data);
+            var zonaDestino = ev.target;
+
+            // Validar que caiga en una zona de soltar vacía
+            if (zonaDestino.classList.contains('drop-zone') && zonaDestino.childNodes.length === 0) {
+                zonaDestino.appendChild(elementoArrastrado);
+
+                // Lógica de color: Verde si es correcto, Rojo si es incorrecto
+                if (elementoArrastrado.getAttribute('data-status') === 'correcto') {
+                    zonaDestino.classList.add('correct');
+                    zonaDestino.classList.remove('incorrect');
+                } else {
+                    zonaDestino.classList.add('incorrect');
+                    zonaDestino.classList.remove('correct');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

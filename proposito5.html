@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block; margin-top: 25px;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        .correcto { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; border-left: 5px solid #28a745;}
+        .incorrecto { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; border-left: 5px solid #dc3545;}
+
+        /* Semáforo Digital */
+        .semaforo-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .semaforo-row { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.03); padding: 12px; border-radius: 8px; border: 1px solid var(--color-borde); transition: 0.3s;}
+        .semaforo-opciones { display: flex; gap: 10px; }
+        .semaforo-opciones label { cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: bold;}
+        .semaforo-opciones input[type="radio"] { cursor: pointer; }
+        .texto-situacion { flex: 1; padding-right: 15px; }
+        @media(max-width: 600px) { .semaforo-row { flex-direction: column; align-items: flex-start; gap: 10px;} }
+
+        /* Ordena el Caos */
+        .caos-container { background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--color-borde);}
+        .caos-item { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; background: var(--color-tarjeta); padding: 10px; border-radius: 5px; transition: 0.3s;}
+        .caos-input { width: 40px; text-align: center; font-size: 1.2rem; font-weight: bold; padding: 5px; border: 2px solid var(--color-borde); border-radius: 5px; outline: none; }
+
+        /* Memorama */
+        .memorama-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 700px; margin: 20px auto; }
+        @media(max-width: 600px) { .memorama-grid { grid-template-columns: repeat(3, 1fr); } }
+        .carta { aspect-ratio: 3/4; perspective: 1000px; cursor: pointer; }
+        .carta-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+        .carta.volteada .carta-inner { transform: rotateY(180deg); }
+        .carta-frente, .carta-atras { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; border: 2px solid var(--color-borde); box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 5px;}
+        .carta-frente { background-color: var(--color-acento); color: white; font-size: 2.5rem; }
+        .carta-atras { background-color: white; color: var(--color-acento); transform: rotateY(180deg); font-size: 0.9rem; font-weight: bold;}
+        .carta-atras i { font-size: 2rem; margin-bottom: 10px; }
+        .carta.encontrada .carta-inner { transform: rotateY(180deg); }
+        .carta.encontrada .carta-atras { background-color: #d4edda; border-color: #28a745; color: #155724; }
+
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+        .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 700px) { .col-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 5</h1>
+            <p>Normatividad en el ciberespacio, Privacidad y Protección de Datos Personales.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito2.html">2️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito3.html">3️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito4.html">4️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito5.html" class="activo">5️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito6.html">6️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito7.html">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>📜 1. Normativa en el uso del ciberespacio</h2>
+            <p>En Internet existen normas y reglas, ya sea de comportamientos, publicación o divulgación de información, que regulan la actividad del usuario y de los prestadores de servicios para garantizar los derechos de los usuarios.</p>
+
+            <div class="col-2">
+                <div>
+                    <h3>Características:</h3>
+                    <ul>
+                        <li>Establece límites sobre qué se puede publicar, compartir o descargar en internet.</li>
+                        <li>Protege derechos de autor, privacidad y seguridad.</li>
+                        <li>Aplica tanto a personas como a empresas y plataformas tecnológicas.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ventajas:</h3>
+                    <ul>
+                        <li>Protege a los usuarios de fraudes, acoso y robo de información.</li>
+                        <li>Fomenta un entorno digital más seguro y confiable para todos.</li>
+                        <li>Permite que las empresas funcionen con reglas claras.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 1: Semáforo Digital</h3>
+            <p>Lee cada situación y selecciona el color del semáforo según tu criterio. <br>
+            <span style="color:#28a745; font-weight:bold;">🟢 VERDE</span> = Permitido/Seguro |
+            <span style="color:#d4af37; font-weight:bold;">🟡 AMARILLO</span> = Precaución |
+            <span style="color:#dc3545; font-weight:bold;">🔴 ROJO</span> = Prohibido/Peligroso</p>
+
+            <div class="semaforo-grid">
+                <div class="semaforo-row" id="sem-1">
+                    <div class="texto-situacion">1. Publicar fotos de otra persona en redes sociales sin pedirle permiso.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s1" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s1" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s1" value="R"> R</label>
+                    </div>
+                </div>
+                <div class="semaforo-row" id="sem-2">
+                    <div class="texto-situacion">2. Revisar si un sitio web tiene candado HTTPS antes de ingresar tus datos.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s2" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s2" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s2" value="R"> R</label>
+                    </div>
+                </div>
+                <div class="semaforo-row" id="sem-3">
+                    <div class="texto-situacion">3. Descargar películas o música de sitios que no tienen licencia de uso.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s3" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s3" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s3" value="R"> R</label>
+                    </div>
+                </div>
+                <div class="semaforo-row" id="sem-4">
+                    <div class="texto-situacion">4. Compartir tu contraseña con un amigo de confianza para que te ayude.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s4" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s4" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s4" value="R"> R</label>
+                    </div>
+                </div>
+                <div class="semaforo-row" id="sem-5">
+                    <div class="texto-situacion">5. Reportar contenido ofensivo o ilegal que encuentres en internet.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s5" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s5" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s5" value="R"> R</label>
+                    </div>
+                </div>
+                <div class="semaforo-row" id="sem-6">
+                    <div class="texto-situacion">6. Aceptar términos y condiciones sin leerlos en una nueva aplicación.</div>
+                    <div class="semaforo-opciones">
+                        <label style="color:#28a745;"><input type="radio" name="s6" value="V"> V</label>
+                        <label style="color:#d4af37;"><input type="radio" name="s6" value="A"> A</label>
+                        <label style="color:#dc3545;"><input type="radio" name="s6" value="R"> R</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>👤 2. Privacidad y Datos Personales</h2>
+            <p>Los <strong>datos personales</strong> son cualquier información relativa a una persona física identificada o identificable (Ej: nombre, CURP, teléfono, correo, historial académico). Tú eres el único que autoriza su uso.</p>
+            <p>La <strong>protección de datos</strong> se refiere a las estrategias de seguridad que ayudan a proteger tu información. Exigen el consentimiento del usuario, garantizan la confidencialidad, y su uso legal previene fraudes, robos de identidad y delitos cibernéticos.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 2: Ordena el Caos</h3>
+            <p>Los pasos de cada situación están DESORDENADOS. Escribe el número correcto en el cuadro (del 1 al 4) para ordenarlos según lo que deberías hacer lógicamente en la vida real.</p>
+
+            <div class="caos-container">
+                <h4 style="margin-top:0; color:var(--color-acento);">Situación A: Alguien te dice que hackearon tu cuenta de correo. ¿Qué haces primero?</h4>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="3"> <span>Activa la verificación en dos pasos para mayor seguridad.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="2"> <span>Entra a la configuración de tu cuenta y cambia la contraseña.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="4"> <span>Revisa si hay actividad sospechosa en tu historial de sesiones.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="1"> <span>Cierra todas las sesiones activas desde otros dispositivos.</span></div>
+            </div>
+
+            <div class="caos-container">
+                <h4 style="margin-top:0; color:var(--color-acento);">Situación B: Una app te pide acceso a tus contactos, ubicación y cámara. ¿Cómo lo manejas?</h4>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="4"> <span>Si algún permiso te parece innecesario, niega ese acceso específico.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="2"> <span>Lee brevemente para qué usará cada permiso antes de aceptar.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="3"> <span>Decide si los permisos que pide tienen sentido con lo que hace la app.</span></div>
+                <div class="caos-item"><input type="number" min="1" max="4" class="caos-input" data-res="1"> <span>Descarga la app de una tienda oficial (App Store o Google Play).</span></div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🛡️ 3. Derechos ARCO y Aviso de Privacidad</h2>
+            <p>El <strong>Aviso de Privacidad</strong> es el documento legal que informa al titular de los datos sobre el tratamiento que recibirá su información personal: quién la recopila, para qué se usa y cómo ejercer sus derechos.</p>
+
+            <h3>Los Derechos ARCO:</h3>
+            <p>Son los derechos que tiene todo titular sobre sus datos personales:</p>
+            <ul>
+                <li><strong>A</strong>cceder: Conocer qué datos personales se tienen sobre ti.</li>
+                <li><strong>R</strong>ectificar: Corregir datos inexactos o incompletos.</li>
+                <li><strong>C</strong>ancelar: Solicitar la eliminación de tus datos.</li>
+                <li><strong>O</strong>ponerse: Negarte al tratamiento de tus datos para fines concretos.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad 3: Memorama de Seguridad Digital</h3>
+            <p>Encuentra el par de cada tarjeta relacionada con la protección de datos.</p>
+
+            <div class="memorama-grid" id="juego-memorama">
+                </div>
+            <div style="text-align: center;"><button class="btn-ui" onclick="iniciarMemorama()">🔄 Reiniciar Memorama</button></div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario General</h2>
+            <div class="glosario-termino">Datos Personales:</div>
+            <p>Cualquier información relativa a una persona física identificada o identificable.</p>
+            <div class="glosario-termino">Licitud:</div>
+            <p>Característica que exige que los datos se obtengan con el consentimiento expreso del titular.</p>
+            <div class="glosario-termino">Confidencialidad:</div>
+            <p>Asegura que solo el personal autorizado acceda a la información.</p>
+            <div class="glosario-termino">Derechos ARCO:</div>
+            <p>Acceso, Rectificación, Cancelación y Oposición sobre el manejo de tus datos.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* 1. Lógica Semáforo Digital */
+        const respuestasSemaforo = {
+            's1': 'R', 's2': 'V', 's3': 'R', 's4': 'A', 's5': 'V', 's6': 'A'
+        };
+
+        document.querySelectorAll('.semaforo-opciones input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                let nombreGrupo = this.name;
+                let fila = document.getElementById('sem-' + nombreGrupo.charAt(1));
+                let valorSeleccionado = this.value;
+
+                fila.classList.remove('correcto', 'incorrecto');
+
+                if (valorSeleccionado === respuestasSemaforo[nombreGrupo]) {
+                    fila.classList.add('correcto');
+                } else {
+                    fila.classList.add('incorrecto');
+                }
+            });
+        });
+
+        /* 2. Lógica Ordena el Caos */
+        document.querySelectorAll('.caos-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.closest('.caos-item').classList.remove('correcto', 'incorrecto');
+                let valor = this.value.trim();
+                let respuestaCorrecta = this.getAttribute('data-res');
+
+                if (valor !== "") {
+                    if (valor === respuestaCorrecta) {
+                        this.closest('.caos-item').classList.add('correcto');
+                    } else {
+                        this.closest('.caos-item').classList.add('incorrecto');
+                    }
+                }
+            });
+        });
+
+        /* 3. Lógica Memorama Seguridad */
+        const conceptosMemorama = [
+            { id: 'datos', icono: '<i class="fa-solid fa-address-card"></i>', texto: 'Datos<br>Personales' },
+            { id: 'arco', icono: '<i class="fa-solid fa-scale-balanced"></i>', texto: 'Derechos<br>ARCO' },
+            { id: 'aviso', icono: '<i class="fa-solid fa-file-signature"></i>', texto: 'Aviso de<br>Privacidad' },
+            { id: 'robo', icono: '<i class="fa-solid fa-user-ninja"></i>', texto: 'Robo de<br>Datos' },
+            { id: 'seguridad', icono: '<i class="fa-solid fa-shield-halved"></i>', texto: 'Seguridad<br>Digital' }
+        ];
+
+        let cartasArray = [...conceptosMemorama, ...conceptosMemorama]; // Duplicar para hacer pares
+        let cartasVolteadas = [];
+        let bloqueado = false;
+
+        function iniciarMemorama() {
+            const grid = document.getElementById('juego-memorama');
+            grid.innerHTML = '';
+            cartasVolteadas = [];
+            bloqueado = false;
+
+            let cartasMezcladas = cartasArray.sort(() => 0.5 - Math.random());
+
+            cartasMezcladas.forEach((cartaInfo) => {
+                let carta = document.createElement('div');
+                carta.classList.add('carta');
+                carta.dataset.valor = cartaInfo.id;
+                carta.innerHTML = `
+                    <div class="carta-inner">
+                        <div class="carta-frente"><i class="fa-solid fa-lock"></i></div>
+                        <div class="carta-atras">${cartaInfo.icono} ${cartaInfo.texto}</div>
+                    </div>
+                `;
+                carta.addEventListener('click', voltearCarta);
+                grid.appendChild(carta);
+            });
+        }
+
+        function voltearCarta() {
+            if (bloqueado || this.classList.contains('volteada') || this.classList.contains('encontrada')) return;
+
+            this.classList.add('volteada');
+            cartasVolteadas.push(this);
+
+            if (cartasVolteadas.length === 2) {
+                bloqueado = true;
+                setTimeout(verificarPar, 800);
+            }
+        }
+
+        function verificarPar() {
+            let [c1, c2] = cartasVolteadas;
+            if (c1.dataset.valor === c2.dataset.valor) {
+                c1.classList.add('encontrada');
+                c2.classList.add('encontrada');
+            } else {
+                c1.classList.remove('volteada');
+                c2.classList.remove('volteada');
+            }
+            cartasVolteadas = [];
+            bloqueado = false;
+        }
+
+        /* Inicialización al cargar la página */
+        window.onload = function() {
+            iniciarMemorama();
+        }
+    </script>
+</body>
+</html>

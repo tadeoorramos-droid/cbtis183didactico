@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Cultura Digital - CBTis 183</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37; /* Dorado para resaltar */
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        /* Modo Noche */
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+            --color-acento: #FBD38D;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: all 0.4s;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .subtitulo { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; }
+
+        /* Contenedor de Opciones */
+        .selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* Tarjetas de Selección */
+        .card-materia {
+            background-color: var(--color-tarjeta);
+            border: 3px solid var(--color-borde);
+            border-radius: 20px;
+            padding: 40px;
+            text-decoration: none;
+            color: var(--color-texto);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-materia:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+            background-color: var(--color-acento);
+            color: white;
+        }
+
+        .card-materia i {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .card-materia h2 {
+            margin: 10px 0;
+            font-size: 1.8rem;
+        }
+
+        /* Botón de Modo Noche flotante */
+        .toggle-float {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        /* Refuerzo para TDA: Pasos claros */
+        .instruccion {
+            background: var(--color-secundario);
+            color: #000;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <button class="toggle-float" onclick="alternarModo()" id="btnModo">
+        <i class="fa-solid fa-moon"></i> Modo Noche
+    </button>
+
+    <div class="container">
+        <header>
+            <h1>CENTRO DE RECURSOS DIGITALES</h1>
+            <p class="subtitulo">Centro de Bachillerato Tecnologico Industrial y de Servicios No. 183 "Justo sierra" - Material Adaptado</p>
+            <div class="instruccion">Paso 1: Selecciona tu curso haciendo clic en el cuadro.</div>
+        </header>
+
+
+
+        <div class="selector-grid">
+            <a href="CulturaDigital1.html" class="card-materia">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h2>Cultura Digital I</h2>
+                <p>Fundamentos, ciudadanía digital y software de productividad.</p>
+                <small><strong>Presiona para entrar</strong></small>
+            </a>
+
+            <a href="CulturaDigital2.html" class="card-materia">
+                <i class="fa-solid fa-microchip"></i>
+                <h2>Cultura Digital II</h2>
+                <p>Algoritmos, programación y resolución de problemas complejos.</p>
+                <small><strong>Presiona para entrar</strong></small>
+            </a>
+        </div>
+
+        <footer style="margin-top: 50px; font-size: 0.9rem; opacity: 0.7;">
+            <p>Diseñado para facilitar el aprendizaje visual y la concentración.</p>
+        </footer>
+    </div>
+
+    <script>
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const boton = document.getElementById('btnModo');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+
+            boton.innerHTML = esModoOscuro ?
+                '<i class="fa-solid fa-sun"></i> Modo Día' :
+                '<i class="fa-solid fa-moon"></i> Modo Noche';
+
+            localStorage.setItem('portalTheme', esModoOscuro ? 'dark' : 'light');
+        }
+
+        // Mantener preferencia del usuario
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('portalTheme') === 'dark') {
+                alternarModo();
+            }
+        });
+    </script>
+</body>
+</html>

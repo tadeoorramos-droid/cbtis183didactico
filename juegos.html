@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos - Cultura Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #800020;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+            --color-exito: #48BB78;
+            --color-error: #F56565;
+        }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.7;
+            margin: 0;
+            transition: 0.4s;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        h1, h2, h3 { color: var(--color-acento); }
+        h1 { border-bottom: 3px solid var(--color-secundario); text-align: center; padding-bottom: 10px; }
+
+        /* NAVEGACIÓN */
+        .navegacion { background: var(--color-acento); padding: 10px 0; margin-bottom: 40px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .navegacion ul { list-style: none; padding: 0; display: flex; justify-content: center; margin: 0; }
+        .navegacion li { margin: 0 10px; position: relative; }
+        .navegacion a { color: white; text-decoration: none; padding: 10px 15px; display: block; font-weight: bold; border-radius: 6px; transition: 0.3s; }
+        .navegacion a:hover { background: rgba(255,255,255,0.2); }
+
+        .game-section { background: var(--color-tarjeta); border: 1px solid var(--color-borde); border-radius: 8px; padding: 30px; margin-bottom: 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+
+        /* SOPA DE LETRAS */
+        .game-grid { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; align-items: flex-start; margin-top: 20px; }
+        #sopa-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; background: var(--color-borde); border: 3px solid var(--color-borde); border-radius: 8px; touch-action: none; user-select: none; width: 350px; }
+        .sopa-cell { background: white; aspect-ratio: 1; display: flex; justify-content: center; align-items: center; font-size: 1.2em; font-weight: bold; cursor: pointer; color: #333; }
+        .sopa-cell.selecting { background-color: #CBD5E0; }
+        .sopa-cell.highlight { background-color: var(--color-exito) !important; color: white !important; }
+        .sopa-cell.error { background-color: var(--color-error) !important; color: white !important; }
+        .sopa-list { list-style: none; padding: 0; text-align: left; min-width: 150px; }
+        .sopa-list li { padding: 8px; border-bottom: 1px dotted var(--color-borde); font-size: 1.1em; }
+        .sopa-list li.found { text-decoration: line-through; color: var(--color-exito); font-weight: bold; background: #F0FFF4; }
+
+        /* JUEGO DE ORDENAR LETRAS (SCRAMBLE) */
+        .scramble-container { max-width: 500px; margin: 0 auto; padding: 20px; border: 2px dashed var(--color-borde); border-radius: 15px; }
+        .scrambled-word { font-size: 2em; letter-spacing: 10px; color: var(--color-acento); font-weight: bold; margin: 20px 0; text-transform: uppercase; }
+        .scramble-input { padding: 10px; font-size: 1.2em; border: 2px solid var(--color-borde); border-radius: 5px; width: 80%; margin-bottom: 15px; text-align: center; }
+        .scramble-btn { padding: 10px 20px; background: var(--color-acento); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* HARDWARE / SOFTWARE QUIZ */
+        .hs-container { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .hs-question-card { width: 100%; max-width: 400px; padding: 25px; border: 2px solid var(--color-borde); border-radius: 12px; background: #fff; color: #333; }
+        .hs-icon { font-size: 5em; color: var(--color-acento); margin-bottom: 15px; }
+        .hs-buttons button { padding: 12px 25px; margin: 10px; font-size: 1.1em; font-weight: bold; cursor: pointer; border: none; border-radius: 8px; color: white; }
+        .hs-buttons .hardware { background-color: #F6AD55; }
+        .hs-buttons .software { background-color: #4299E1; }
+        .hs-question-card.correct { border-color: var(--color-exito); background-color: #F0FFF4; }
+        .hs-question-card.incorrect { border-color: var(--color-error); background-color: #FFF5F5; }
+
+        @media (max-width: 600px) { #sopa-grid { width: 300px; } .sopa-cell { font-size: 1em; } }
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <header>
+            <h1>🕹️ CENTRO DE JUEGOS DIGITALES</h1>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+      <ul>
+          <li><a href="Cbtis183DIDACTICO.html">🏠 INICIO</a></li>
+          <li>
+              <a href="#">PARCIALES ▼</a>
+              <div class="menu-desplegable">
+                <a href="parcial1.html">✅ PRIMER PARCIAL</a>
+                <a href="parcial2.html">📝 SEGUNDO PARCIAL</a>
+                <a href="parcial3.html">💡 TERCER PARCIAL</a>
+            </div>
+        </li>
+        <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="game-section">
+            <h2>🔎 Sopa de Letras: Términos Digitales</h2>
+            <p>Arrastra para marcar: HARDWARE, SOFTWARE, LINUX, BYTE, ROMBO, ANALIZAR.</p>
+            <div class="game-grid">
+                <div id="sopa-grid"></div>
+                <div>
+                    <h3>Palabras:</h3>
+                    <ul id="lista-palabras" class="sopa-list"></ul>
+                    <p id="sopa-mensaje"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="game-section">
+            <h2>🔢 Desafío: Unidades de Almacenamiento</h2>
+            <p>Ordena las letras para descubrir la unidad de medida correcta.</p>
+            <div class="scramble-container">
+                <div id="scr-word" class="scrambled-word">----</div>
+                <input type="text" id="scr-input" class="scramble-input" placeholder="Escribe la palabra aquí" autocomplete="off">
+                <br>
+                <button onclick="checkScramble()" class="scramble-btn">Comprobar</button>
+                <p id="scr-msg" style="font-weight: bold; margin-top: 10px;"></p>
+                <p id="scr-score">Palabras completadas: 0/6</p>
+            </div>
+        </section>
+
+        <section class="game-section">
+            <h2>💻 ¿Hardware o Software?</h2>
+            <div class="hs-container">
+                <div id="hs-quiz-container"></div>
+                <div id="hs-feedback"></div>
+                <button onclick="nextQuestion()" id="hs-next-btn" style="display: none; padding: 10px 25px; background: #800020; color: white; border: none; border-radius: 8px; cursor: pointer;">Siguiente</button>
+                <div id="hs-final-results" style="display: none;"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            iniciarSopaDeLetras();
+            initScramble();
+            iniciarHwSwQuiz();
+        });
+
+        // --- LÓGICA SOPA DE LETRAS ---
+        const sopaGridDiv = document.getElementById('sopa-grid');
+        const listaPalabrasDiv = document.getElementById('lista-palabras');
+        const mensajeSopa = document.getElementById('sopa-mensaje');
+        let isSelecting = false, startCell = null, currentSelection = [];
+
+        const sopaData = {
+            grid: [
+                ['A', 'J', 'S', 'O', 'F', 'T', 'W', 'A', 'R', 'E'],
+                ['N', 'O', 'C', 'R', 'O', 'M', 'B', 'O', 'R', 'L'],
+                ['A', 'B', 'Y', 'T', 'E', 'Z', 'I', 'V', 'T', 'I'],
+                ['L', 'R', 'D', 'C', 'W', 'P', 'R', 'D', 'E', 'N'],
+                ['I', 'S', 'M', 'O', 'O', 'X', 'O', 'F', 'R', 'U'],
+                ['Z', 'O', 'R', 'N', 'P', 'N', 'M', 'U', 'N', 'X'],
+                ['A', 'L', 'O', 'N', 'L', 'I', 'N', 'U', 'X', 'C'],
+                ['R', 'V', 'A', 'J', 'O', 'L', 'V', 'M', 'R', 'E'],
+                ['H', 'A', 'R', 'D', 'W', 'A', 'R', 'E', 'F', 'L'],
+                ['C', 'D', 'E', 'M', 'P', 'O', 'P', 'Z', 'C', 'V']
+            ],
+            words: [
+                { word: "HARDWARE", found: false, id: 'h' },
+                { word: "SOFTWARE", found: false, id: 's' },
+                { word: "LINUX", found: false, id: 'l' },
+                { word: "BYTE", found: false, id: 'b' },
+                { word: "ROMBO", found: false, id: 'o' },
+                { word: "ANALIZAR", found: false, id: 'a' }
+            ]
+        };
+
+        function iniciarSopaDeLetras() {
+            sopaGridDiv.innerHTML = '';
+            sopaData.grid.forEach((row, r) => {
+                row.forEach((char, c) => {
+                    const cell = document.createElement('div');
+                    cell.className = 'sopa-cell';
+                    cell.innerText = char;
+                    cell.dataset.row = r; cell.dataset.col = c;
+                    cell.addEventListener('mousedown', () => startSelection(r, c));
+                    cell.addEventListener('mouseover', () => updateSelection(r, c));
+                    cell.addEventListener('touchstart', (e) => { e.preventDefault(); startSelection(r, c); });
+                    cell.addEventListener('touchmove', (e) => {
+                        const t = e.touches[0];
+                        const el = document.elementFromPoint(t.clientX, t.clientY);
+                        if (el && el.classList.contains('sopa-cell')) updateSelection(parseInt(el.dataset.row), parseInt(el.dataset.col));
+                    });
+                    sopaGridDiv.appendChild(cell);
+                });
+            });
+            document.addEventListener('mouseup', endSelection);
+            document.addEventListener('touchend', endSelection);
+            sopaData.words.forEach(w => {
+                const li = document.createElement('li');
+                li.innerText = w.word; li.id = 'word-' + w.id;
+                listaPalabrasDiv.appendChild(li);
+            });
+        }
+
+        function startSelection(r, c) { isSelecting = true; startCell = { r, c }; updateSelection(r, c); }
+        function updateSelection(r, c) {
+            if (!isSelecting) return;
+            document.querySelectorAll('.sopa-cell.selecting').forEach(el => el.classList.remove('selecting'));
+            currentSelection = getCellsBetween(startCell, { r, c });
+            currentSelection.forEach(coord => {
+                const el = document.querySelector(`.sopa-cell[data-row="${coord.r}"][data-col="${coord.c}"]`);
+                if (el) el.classList.add('selecting');
+            });
+        }
+
+        function endSelection() {
+            if (!isSelecting) return;
+            isSelecting = false;
+            const word = currentSelection.map(coord => sopaData.grid[coord.r][coord.c]).join('');
+            const rev = word.split('').reverse().join('');
+            let found = false;
+            sopaData.words.forEach(w => {
+                if (!w.found && (word === w.word || rev === w.word)) {
+                    w.found = true; found = true;
+                    document.getElementById('word-' + w.id).classList.add('found');
+                    currentSelection.forEach(coord => document.querySelector(`.sopa-cell[data-row="${coord.r}"][data-col="${coord.c}"]`).classList.add('highlight'));
+                }
+            });
+            document.querySelectorAll('.sopa-cell.selecting').forEach(el => el.classList.remove('selecting'));
+        }
+
+        function getCellsBetween(s, e) {
+            const cells = [];
+            const dR = e.r - s.r, dC = e.c - s.c;
+            const steps = Math.max(Math.abs(dR), Math.abs(dC));
+            if (dR !== 0 && dC !== 0 && Math.abs(dR) !== Math.abs(dC)) return [s];
+            const sR = steps === 0 ? 0 : dR / steps, sC = steps === 0 ? 0 : dC / steps;
+            for (let i = 0; i <= steps; i++) cells.push({ r: Math.round(s.r + i * sR), c: Math.round(s.c + i * sC) });
+            return cells;
+        }
+
+        // --- LÓGICA ORDENAR LETRAS (SCRAMBLE) ---
+        const scrambleWords = ["BIT", "BYTE", "KILOBYTE", "MEGABYTE", "GIGABYTE", "TERABYTE"];
+        let scrIdx = 0, currentScrWord = "";
+
+        function initScramble() {
+            if(scrIdx >= scrambleWords.length) {
+                document.getElementById('scr-word').innerText = "¡COMPLETADO!";
+                return;
+            }
+            currentScrWord = scrambleWords[scrIdx];
+            let shuffled = currentScrWord.split('').sort(() => Math.random() - 0.5).join('');
+            document.getElementById('scr-word').innerText = shuffled;
+            document.getElementById('scr-input').value = "";
+            document.getElementById('scr-msg').innerText = "";
+        }
+
+        function checkScramble() {
+            let user = document.getElementById('scr-input').value.toUpperCase().trim();
+            if(user === currentScrWord) {
+                scrIdx++;
+                document.getElementById('scr-msg').innerText = "¡Correcto! ✔️";
+                document.getElementById('scr-msg').style.color = "green";
+                document.getElementById('scr-score').innerText = `Palabras completadas: ${scrIdx}/6`;
+                setTimeout(initScramble, 1000);
+            } else {
+                document.getElementById('scr-msg').innerText = "Inténtalo de nuevo ❌";
+                document.getElementById('scr-msg').style.color = "red";
+            }
+        }
+
+        // --- LÓGICA HARDWARE/SOFTWARE ---
+        const hsQuizData = [
+            { icon: 'fa-display', item: 'Monitor', answer: 'Hardware' },
+            { icon: 'fa-windows', item: 'Windows', answer: 'Software' },
+            { icon: 'fa-keyboard', item: 'Teclado', answer: 'Hardware' },
+            { icon: 'fa-globe', item: 'Chrome', answer: 'Software' },
+            { icon: 'fa-microchip', item: 'CPU', answer: 'Hardware' }
+        ];
+        let hsIdx = 0, hsScore = 0;
+
+        function iniciarHwSwQuiz() {
+            hsIdx = 0; hsScore = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (hsIdx >= hsQuizData.length) {
+                document.getElementById('hs-quiz-container').innerHTML = `<h3>Resultado: ${hsScore}/${hsQuizData.length}</h3>`;
+                return;
+            }
+            const q = hsQuizData[hsIdx];
+            document.getElementById('hs-feedback').innerText = '';
+            document.getElementById('hs-next-btn').style.display = 'none';
+            document.getElementById('hs-quiz-container').innerHTML = `
+                <div id="q-card" class="hs-question-card">
+                    <i class="fa-solid ${q.icon} hs-icon"></i>
+                    <h3>¿"${q.item}" es?</h3>
+                    <div class="hs-buttons">
+                        <button class="hardware" onclick="checkHS('Hardware')">Hardware</button>
+                        <button class="software" onclick="checkHS('Software')">Software</button>
+                    </div>
+                </div>`;
+        }
+
+        function checkHS(ans) {
+            if(ans === hsQuizData[hsIdx].answer) { hsScore++; document.getElementById('hs-feedback').innerText = "¡Correcto!"; }
+            else document.getElementById('hs-feedback').innerText = "Incorrecto";
+            document.getElementById('hs-next-btn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() { hsIdx++; renderQuestion(); }
+    </script>
+</body>
+</html>

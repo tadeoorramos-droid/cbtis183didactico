@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PF5 - Cultura Digital II</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #800020;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            margin: 0; padding: 0;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 20px 0; }
+        h1 { color: var(--color-acento); border-bottom: 4px solid var(--color-secundario); display: inline-block; }
+
+        .navegacion { background-color: var(--color-acento); position: sticky; top: 0; z-index: 1000; }
+        .navegacion ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+        .navegacion a { color: white; text-decoration: none; padding: 15px 20px; display: block; font-weight: bold; }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 10px solid var(--color-secundario);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Memorama */
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 600px;
+            margin: 25px auto;
+        }
+
+        .card {
+            height: 120px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 10px;
+            border: 2px solid var(--color-secundario);
+        }
+
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .card-front { background-color: var(--color-acento); color: white; font-size: 2.5rem; }
+        .card-back { background-color: white; transform: rotateY(180deg); }
+
+        .card-back img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+
+        .matched .card-inner { border-color: #10B981; opacity: 0.6; }
+
+        .reproductor-video {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid var(--color-secundario);
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header><h1>Propósito 5: Páginas Web</h1></header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+          <li><a href="CulturaDigital2.html">🏠 INICIO</a></li>
+          <li><a href=" PF21.html">🎯 PF1</a></li>
+          <li><a href="PF22.html">🤝 PF2</a></li>
+          <li><a href="PF23.html">🔍 PF3</a></li>
+          <li><a href="PF24.html">📊 PF4</a></li>
+          <li><a href="PF25.html">🌐 PF5</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="seccion-tarjeta">
+            <h2>🌐 Conceptos Clave</h2>
+            <p>Una <strong>página web</strong> es un documento en línea accesible vía internet.</p>
+            <ul>
+                <li>Contenido multimedia (texto, imágenes, videos).</li>
+                <li>Tiene una URL única.</li>
+                <li>Se visualiza en navegadores.</li>
+                <li>Es interactiva.</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta" style="text-align: center;">
+            <h2>🧠 Memorama de Apps</h2>
+            <p>Si las imágenes no cargan, asegúrate de tener los archivos .png en tu carpeta.</p>
+            <div class="game-container" id="gameBoard"></div>
+            <button onclick="resetGame()" style="margin-top: 20px; padding: 12px 25px; background: var(--color-acento); color: white; border: none; border-radius: 30px; cursor: pointer;">Reiniciar</button>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🎥 Video de Refuerzo</h2>
+            <video class="reproductor-video" controls>
+                <source src="VPF25.mp4" type="video/mp4">
+            </video>
+        </section>
+    </div>
+
+    <script>
+        // Cambia estas extensiones si tus imágenes son .jpg o .svg
+        const appLogos = [
+            { name: 'Google', img: 'google.png' },
+            { name: 'Instagram', img: 'instagram.png' },
+            { name: 'Excel', img: 'excel.png' },
+            { name: 'Word', img: 'word.png' },
+            { name: 'Safari', img: 'safari.png' },
+            { name: 'Canva', img: 'canva.png' }
+        ];
+
+        let cardsArray = [...appLogos, ...appLogos];
+        let flippedCards = [];
+        let matchedCount = 0;
+
+        function createBoard() {
+            const board = document.getElementById('gameBoard');
+            const shuffled = cardsArray.sort(() => Math.random() - 0.5);
+            board.innerHTML = '';
+
+            shuffled.forEach((app) => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                card.dataset.name = app.name;
+
+                card.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front"><i class="fa-solid fa-code"></i></div>
+                        <div class="card-back"><img src="${app.img}" alt="${app.name}" onerror="this.src='https://via.placeholder.com/100?text=Error'"></div>
+                    </div>
+                `;
+
+                card.addEventListener('click', flipCard);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length < 2 && !this.classList.contains('flipped') && !this.classList.contains('matched')) {
+                this.classList.add('flipped');
+                flippedCards.push(this);
+                if (flippedCards.length === 2) setTimeout(checkMatch, 800);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            if (card1.dataset.name === card2.dataset.name) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedCount++;
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+            flippedCards = [];
+        }
+
+        function resetGame() {
+            matchedCount = 0; flippedCards = []; createBoard();
+        }
+
+        createBoard();
+    </script>
+</body>
+</html>

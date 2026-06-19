@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 7</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block; margin-top: 20px;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 600px) { .col-2 { grid-template-columns: 1fr; } }
+
+        .pasos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px;}
+        .paso-card { background: rgba(0,0,0,0.03); border: 1px solid var(--color-borde); padding: 15px; border-radius: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;}
+        .paso-num { background: var(--color-acento); color: white; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold;}
+
+        /* Actividad Ordena Bien */
+        .orden-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 20px;}
+        .orden-card { background: var(--color-tarjeta); border: 2px dashed var(--color-borde); padding: 15px; border-radius: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; min-height: 120px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+        .orden-card i { font-size: 2rem; color: var(--color-acento); }
+        .orden-input { width: 50px; text-align: center; font-size: 1.2rem; padding: 5px; border: 2px solid var(--color-borde); border-radius: 5px; font-weight: bold; outline: none; transition: 0.3s;}
+
+        .correcto { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important;}
+        .incorrecto { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important;}
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: shake 0.4s; }
+
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 7</h1>
+            <p>Resolución de Problemas Algorítmicos en la vida cotidiana y digital.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣</a></li>
+            <li><a href="proposito2.html">2️⃣</a></li>
+            <li><a href="proposito3.html">3️⃣</a></li>
+            <li><a href="proposito4.html">4️⃣</a></li>
+            <li><a href="proposito5.html">5️⃣</a></li>
+            <li><a href="proposito6.html">6️⃣</a></li>
+            <li><a href="proposito7.html" class="activo">7️⃣ PROPÓSITO</a></li>
+            <li><a href="proposito8.html">8️⃣</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>🧠 1. Resolución de Problemas Algorítmicos</h2>
+            <p>Consiste en seguir una serie de pasos ordenados y lógicos para resolver una situación o alcanzar un objetivo. Un <strong>problema algorítmico</strong> es una situación que necesita resolverse siguiendo este algoritmo, y se utiliza tanto en informática como en la vida cotidiana.</p>
+
+            <h3>Pasos para solucionar un problema:</h3>
+            <div class="pasos-grid">
+                <div class="paso-card">
+                    <div class="paso-num">1</div>
+                    <strong>Identificar</strong>
+                    <span style="font-size:0.85rem;">Reconocer cuál es la situación a resolver.</span>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">2</div>
+                    <strong>Comprender</strong>
+                    <span style="font-size:0.85rem;">Analizar la información y los datos necesarios.</span>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">3</div>
+                    <strong>Analizar alternativas</strong>
+                    <span style="font-size:0.85rem;">Buscar diferentes opciones para resolverlo.</span>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">4</div>
+                    <strong>Seleccionar</strong>
+                    <span style="font-size:0.85rem;">Elegir la opción más eficiente y útil.</span>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-num">5</div>
+                    <strong>Utilizar métodos</strong>
+                    <span style="font-size:0.85rem;">Representar con diagramas o pseudocódigo.</span>
+                </div>
+            </div>
+
+            <div class="col-2" style="margin-top:20px;">
+                <div>
+                    <h3>Importancia:</h3>
+                    <ul>
+                        <li>Desarrolla el pensamiento lógico y crítico.</li>
+                        <li>Permite organizar ideas y analizar situaciones.</li>
+                        <li>Ayuda a encontrar soluciones más rápidas y efectivas.</li>
+                        <li>Es fundamental en la programación y sistemas digitales.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Estrategias clave:</h3>
+                    <ul>
+                        <li>Dividir el problema en partes pequeñas.</li>
+                        <li>Ordenar los pasos de manera lógica.</li>
+                        <li>Probar diferentes soluciones.</li>
+                        <li>Revisar errores y corregirlos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📝 2. Ejemplos Prácticos</h2>
+
+            <h3>Ejemplo 1: El Presupuesto de Mariana</h3>
+            <p>Mariana quiere organizar una reunión con sus amigos y tiene un presupuesto limitado de $600 para comprar comida y bebidas. ¿Cómo decide?</p>
+            <ul>
+                <li><strong>Identificación:</strong> Comprar sin gastar más de lo que tiene.</li>
+                <li><strong>Comprensión:</strong> Datos (Presupuesto $600). Restricción (No gastar más). Objetivo (Mejor combinación).</li>
+                <li><strong>Alternativas:</strong>
+                    <br> Alt 1 ($500).
+                    <br> Alt 2 (Más completa, total $580).
+                    <br> Alt 3 (Total $620 - ¡Excede!).
+                </li>
+                <li><strong>Solución:</strong> La Alternativa 2 es la opción lógica más eficiente.</li>
+            </ul>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 20px 0;">
+
+            <h3>Ejemplo 2: Llegar tarde a clases</h3>
+            <p>Un problema común de la vida diaria analizado algorítmicamente:</p>
+            <ul>
+                <li><strong>Problema:</strong> Llegar tarde de manera frecuente (genera estrés y pérdida de tiempo).</li>
+                <li><strong>Análisis (Causa Raíz):</strong> Falta de planificación, dormir tarde, subestimar el traslado.</li>
+                <li><strong>Alternativas:</strong> Dormir 30 min más temprano, salir 20 min antes, usar apps de recordatorios.</li>
+                <li><strong>Plan de Acción Lógico:</strong> 1) Organizar mochila noche anterior, 2) Establecer hora de despertar, 3) Salir con margen de tiempo.</li>
+            </ul>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🧩 3. Actividad: ¡Ordena Bien!</h2>
+            <p><strong>Problema:</strong> No puedo hacer mi tarea porque no entiendo el problema.</p>
+
+            <h3>1. Soluciones Alternativas</h3>
+            <p>Ordena lógicamente estas posibles alternativas escribiendo del <strong>1 al 5</strong> (piensa de la acción más autónoma a la que requiere más ayuda).</p>
+
+            <div class="orden-grid" id="grid-alternativas">
+                <div class="orden-card">
+                    <i class="fa-solid fa-person-chalkboard"></i>
+                    <span>Preguntar al maestro</span>
+                    <input type="number" class="orden-input" data-res="5">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-laptop"></i>
+                    <span>Buscar información en internet</span>
+                    <input type="number" class="orden-input" data-res="2">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-circle-play"></i>
+                    <span>Ver videos explicativos</span>
+                    <input type="number" class="orden-input" data-res="3">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Pedir ayuda a un compañero</span>
+                    <input type="number" class="orden-input" data-res="4">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Revisar mis apuntes de clases</span>
+                    <input type="number" class="orden-input" data-res="1">
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 40px 0;">
+
+            <h3>2. Resolución del Problema (Algoritmo)</h3>
+            <p>Ordena correctamente los siguientes pasos de resolución escribiendo del <strong>1 al 7</strong>, formando un algoritmo lógico.</p>
+
+            <div class="orden-grid" id="grid-resolucion">
+                <div class="orden-card">
+                    <i class="fa-solid fa-person-circle-question"></i>
+                    <span>Si sigo sin entender le pregunto al maestro</span>
+                    <input type="number" class="orden-input" data-res="5">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-pencil"></i>
+                    <span>Realizo la tarea</span>
+                    <input type="number" class="orden-input" data-res="7">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Si no entiendo busco en internet</span>
+                    <input type="number" class="orden-input" data-res="3">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-regular fa-face-thinking"></i>
+                    <span>Identifico qué parte no entiendo</span>
+                    <input type="number" class="orden-input" data-res="1">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Si aún tengo dudas le pregunto a un compañero</span>
+                    <input type="number" class="orden-input" data-res="4">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Busco información en mis apuntes</span>
+                    <input type="number" class="orden-input" data-res="2">
+                </div>
+                <div class="orden-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Comprendo el tema</span>
+                    <input type="number" class="orden-input" data-res="6">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* Validación Automática de Ordenamiento */
+        document.querySelectorAll('.orden-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('correcto', 'incorrecto', 'error-anim');
+                let valor = this.value.trim();
+                let respuestaCorrecta = this.getAttribute('data-res');
+
+                if (valor !== "") {
+                    if (valor === respuestaCorrecta) {
+                        this.classList.add('correcto');
+                    } else {
+                        this.classList.add('incorrecto', 'error-anim');
+                        // Remover animación para que pueda volver a reproducirse
+                        setTimeout(() => this.classList.remove('error-anim'), 400);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

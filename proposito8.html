@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultura Digital I - Propósito 8</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-fondo: #FDFCF0;
+            --color-texto: #4A0E0E;
+            --color-acento: #800020;
+            --color-secundario: #D4AF37;
+            --color-tarjeta: #FFFFFF;
+            --color-borde: #800020;
+        }
+
+        body.scheme-cool { --color-acento: #0F565C; --color-secundario: #10B981; --color-texto: #064E3B; }
+
+        body.dark-mode {
+            --color-fondo: #1A202C;
+            --color-texto: #E2E8F0;
+            --color-tarjeta: #2D3748;
+            --color-borde: #4A5568;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.8;
+            margin: 0; padding: 0;
+            transition: all 0.4s;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; padding: 30px 0; }
+        h1 {
+            color: var(--color-acento);
+            font-size: 2.2rem;
+            border-bottom: 4px solid var(--color-secundario);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
+        }
+
+        .navegacion {
+            background-color: var(--color-acento);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+        .navegacion ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            white-space: nowrap;
+        }
+        .navegacion a {
+            color: white; text-decoration: none; padding: 15px 15px;
+            display: block; font-weight: bold; transition: 0.3s; font-size: 0.9rem;
+        }
+        .navegacion a:hover, .navegacion a.activo { background: rgba(255,255,255,0.3); }
+
+        .seccion-tarjeta {
+            background-color: var(--color-tarjeta);
+            border: 2px solid var(--color-borde);
+            border-left: 8px solid var(--color-secundario);
+            border-radius: 12px;
+            padding: 30px; margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .seccion-tarjeta h2 { color: var(--color-acento); margin-top: 0; }
+        .seccion-tarjeta h3 { color: var(--color-texto); border-bottom: 2px dashed var(--color-secundario); display: inline-block;}
+
+        strong { background-color: var(--color-secundario); color: black; padding: 2px 6px; border-radius: 4px; }
+
+        .btn-regresar { display: inline-block; margin-bottom: 20px; color: var(--color-acento); text-decoration: none; font-weight: bold; }
+        .controles { display: flex; justify-content: flex-end; gap: 10px; padding: 10px; }
+        .btn-ui { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--color-borde); cursor: pointer; background: var(--color-tarjeta); font-size: 0.9rem; color: var(--color-texto); }
+
+        .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 600px) { .col-2 { grid-template-columns: 1fr; } }
+
+        .glosario-termino { font-weight: bold; color: var(--color-acento); font-size: 1.1rem; margin-top: 15px;}
+
+        /* --- CLASIFICADOR (Tocar y Colocar) --- */
+        .clasificador-container { display: flex; flex-direction: column; gap: 20px; margin-top: 20px;}
+        .banco-items { display: flex; flex-wrap: wrap; gap: 10px; background: rgba(0,0,0,0.05); padding: 15px; border-radius: 8px; justify-content: center;}
+        .drag-item { background: var(--color-tarjeta); border: 2px solid var(--color-acento); padding: 10px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; user-select: none; text-align: center; }
+        .drag-item.selected { background: var(--color-acento); color: white; transform: scale(1.1); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .drag-item.hidden { display: none; }
+
+        .cajas-destino { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .caja-destino { border: 2px dashed var(--color-borde); border-radius: 8px; padding: 15px; background: rgba(255,255,255,0.5); display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 150px;}
+        .caja-titulo { font-weight: bold; font-size: 1.2rem; color: var(--color-acento); text-align: center; width: 100%; border-bottom: 1px solid var(--color-borde); padding-bottom: 10px;}
+
+        /* Tema de colores para las cajas */
+        .caja-variable { border-color: #10B981; background: rgba(16, 185, 129, 0.1); }
+        .caja-variable .caja-titulo { color: #064E3B; border-color: #10B981;}
+        .caja-constante { border-color: #E11D48; background: rgba(225, 29, 72, 0.1); }
+        .caja-constante .caja-titulo { color: #881337; border-color: #E11D48;}
+
+        .dropzone { width: 90%; min-height: 40px; border: 2px dashed #999; border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; background: white; font-size: 0.9rem; text-align: center; padding: 5px;}
+        .dropzone:hover { background: #f0f0f0; transform: scale(1.02);}
+        .dz-filled { border-style: solid; border-color: #28a745; background: #d4edda; color: #155724; cursor: default; font-weight: bold;}
+
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: shake 0.4s; border-color: #dc3545 !important; background-color: #f8d7da !important; }
+
+        /* --- SOPA DE LETRAS --- */
+        .sopa-container { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; user-select: none; margin-top: 20px;}
+        .sopa-letras {
+            display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px;
+            background-color: var(--color-borde); padding: 2px; border-radius: 8px;
+            font-family: monospace; font-size: 1.2rem; font-weight: bold; text-align: center;
+            flex-shrink: 0; touch-action: none;
+        }
+        .letra { background-color: var(--color-tarjeta); padding: 10px 5px; cursor: pointer; user-select: none; transition: 0.1s; }
+        .letra:hover { background-color: #f0e6d2; }
+        .seleccion-temporal { background-color: var(--color-secundario) !important; color: black; transform: scale(1.1); border-radius: 4px; }
+        .encontrada-ok { background-color: #007bff !important; color: white !important; font-weight: 900;}
+
+        .lista-palabras { background: rgba(0,0,0,0.05); padding: 20px; border-radius: 8px; flex: 1; min-width: 200px; }
+        .lista-palabras ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;}
+        .lista-palabras li { font-weight: bold; transition: 0.3s; padding: 5px 10px; border-radius: 5px; background: white; border: 1px solid var(--color-borde);}
+        .palabra-tachada { text-decoration: line-through; color: #155724 !important; background-color: #d4edda !important; border-color: #28a745 !important; opacity: 0.8; }
+
+    </style>
+</head>
+<body id="cuerpoPagina">
+
+    <div class="container">
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+
+        <div class="controles">
+            <button class="btn-ui" onclick="cambiarEsquema('neutral')">🎨 Neutro</button>
+            <button class="btn-ui" onclick="cambiarEsquema('cool')">🌿 Calma</button>
+            <button class="btn-ui" id="toggleModo" onclick="alternarModo()"><i class="fa-solid fa-moon"></i> Noche</button>
+        </div>
+
+        <header>
+            <h1>Propósito Formativo 8</h1>
+            <p>Datos, Información, Lógica y Operaciones Relacionales.</p>
+        </header>
+    </div>
+
+    <nav class="navegacion">
+        <ul>
+            <li><a href="index.html">🏠 INICIO</a></li>
+            <li><a href="proposito1.html">1️⃣</a></li>
+            <li><a href="proposito2.html">2️⃣</a></li>
+            <li><a href="proposito3.html">3️⃣</a></li>
+            <li><a href="proposito4.html">4️⃣</a></li>
+            <li><a href="proposito5.html">5️⃣</a></li>
+            <li><a href="proposito6.html">6️⃣</a></li>
+            <li><a href="proposito7.html">7️⃣</a></li>
+            <li><a href="proposito8.html" class="activo">8️⃣ PROPÓSITO</a></li>
+            <li><a href="juegos.html">🕹️ JUEGOS</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section class="seccion-tarjeta">
+            <h2>📊 1. Dato e Información</h2>
+
+            <div class="col-2">
+                <div>
+                    <h3>Dato</h3>
+                    <p>Es una unidad mínima de información. Es un hecho, cifra, nombre o descripción específica que por sí sola tiene poco significado, pero al organizarse se convierte en información útil.</p>
+                </div>
+                <div>
+                    <h3>Información</h3>
+                    <p>Son datos organizados y con contexto que te sirven para tomar una decisión o entender algo.</p>
+                </div>
+            </div>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Expresiones</h3>
+            <p>La <strong>expresión digital</strong> es el uso de herramientas tecnológicas (software, dispositivos, redes) para crear, editar, almacenar y difundir ideas, arte o mensajes mediante bits.</p>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📦 2. Variables y Constantes</h2>
+            <p>Una <strong>variable</strong> representa un contenedor o un espacio en la memoria (física o virtual) de una computadora, donde se almacenan distintos tipos de datos durante la ejecución de un programa. Su valor puede cambiar.</p>
+            <p>Una <strong>constante</strong> es el valor que el programa no puede modificar durante su ejecución normal, es decir, su valor es permanente.</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Clasificación</h3>
+            <p><strong>Instrucciones:</strong> Tomando en cuenta los conceptos requeridos, toca un elemento de la lista gris y luego toca el recuadro vacío en la columna a la que pertenece.</p>
+
+            <div class="clasificador-container">
+                <div class="banco-items" id="banco-clasificador">
+                    <div class="drag-item" data-id="v1" data-type="var">⏱️ Edad de una persona</div>
+                    <div class="drag-item" data-id="c1" data-type="con">📅 Número de días de la semana</div>
+                    <div class="drag-item" data-id="v2" data-type="var">🌡️ Temperatura del día</div>
+                    <div class="drag-item" data-id="c2" data-type="con">📆 Los meses del año</div>
+                </div>
+
+                <div class="cajas-destino">
+                    <div class="caja-destino caja-variable">
+                        <div class="caja-titulo">Variable (puede cambiar)</div>
+                        <div class="dropzone" data-target="var" onclick="dropClasificador(this)">Tocar para colocar aquí</div>
+                        <div class="dropzone" data-target="var" onclick="dropClasificador(this)">Tocar para colocar aquí</div>
+                    </div>
+
+                    <div class="caja-destino caja-constante">
+                        <div class="caja-titulo">Constante (no cambia)</div>
+                        <div class="dropzone" data-target="con" onclick="dropClasificador(this)">Tocar para colocar aquí</div>
+                        <div class="dropzone" data-target="con" onclick="dropClasificador(this)">Tocar para colocar aquí</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>🧠 3. Operadores Lógicos y Relacionales</h2>
+
+            <p>Un <strong>operador lógico</strong> es un símbolo o una palabra (como AND, OR, NOT) que se utiliza para conectar dos o más expresiones, de manera que el valor de la oración compuesta resulte únicamente del valor de las expresiones originales y del significado del operador.</p>
+
+            <p>Las <strong>operaciones relacionales</strong> comparan dos valores (como igual a, mayor que, diferente). El resultado de la comparación es un booleano (falso o verdadero).</p>
+
+            <hr style="border: 1px dashed var(--color-secundario); margin: 30px 0;">
+
+            <h3>Actividad: Sopa de Letras de Lógica</h3>
+            <p><strong>Instrucciones:</strong> Encuentra las palabras de la derecha en la siguiente sopa de letras. Mantén el clic (o el dedo) presionado y arrastra para seleccionar la palabra completa.</p>
+
+            <div class="sopa-container">
+                <div class="sopa-letras" id="tablero-sopa">
+                    <div class="letra">L</div><div class="letra">O</div><div class="letra">G</div><div class="letra">I</div><div class="letra">C</div><div class="letra">A</div><div class="letra">A</div><div class="letra">C</div><div class="letra">D</div><div class="letra">S</div><div class="letra">F</div><div class="letra">A</div>
+                    <div class="letra">Y</div><div class="letra">E</div><div class="letra">C</div><div class="letra">A</div><div class="letra">M</div><div class="letra">R</div><div class="letra">C</div><div class="letra">N</div><div class="letra">U</div><div class="letra">R</div><div class="letra">O</div><div class="letra">X</div>
+                    <div class="letra">N</div><div class="letra">O</div><div class="letra">T</div><div class="letra">L</div><div class="letra">O</div><div class="letra">G</div><div class="letra">C</div><div class="letra">A</div><div class="letra">X</div><div class="letra">P</div><div class="letra">N</div><div class="letra">B</div>
+                    <div class="letra">E</div><div class="letra">V</div><div class="letra">N</div><div class="letra">B</div><div class="letra">C</div><div class="letra">R</div><div class="letra">F</div><div class="letra">N</div><div class="letra">D</div><div class="letra">B</div><div class="letra">R</div><div class="letra">A</div>
+                    <div class="letra">D</div><div class="letra">Z</div><div class="letra">O</div><div class="letra">T</div><div class="letra">V</div><div class="letra">D</div><div class="letra">J</div><div class="letra">X</div><div class="letra">Y</div><div class="letra">A</div><div class="letra">B</div><div class="letra">O</div>
+                    <div class="letra">F</div><div class="letra">A</div><div class="letra">L</div><div class="letra">S</div><div class="letra">O</div><div class="letra">Y</div><div class="letra">B</div><div class="letra">Q</div><div class="letra">D</div><div class="letra">W</div><div class="letra">C</div><div class="letra">Q</div>
+                    <div class="letra">P</div><div class="letra">O</div><div class="letra">E</div><div class="letra">E</div><div class="letra">X</div><div class="letra">P</div><div class="letra">R</div><div class="letra">E</div><div class="letra">S</div><div class="letra">I</div><div class="letra">O</div><div class="letra">N</div>
+                    <div class="letra">A</div><div class="letra">N</div><div class="letra">D</div><div class="letra">G</div><div class="letra">A</div><div class="letra">P</div><div class="letra">S</div><div class="letra">U</div><div class="letra">M</div><div class="letra">R</div><div class="letra">Z</div><div class="letra">U</div>
+                    <div class="letra">P</div><div class="letra">I</div><div class="letra">C</div><div class="letra">W</div><div class="letra">L</div><div class="letra">X</div><div class="letra">K</div><div class="letra">T</div><div class="letra">E</div><div class="letra">H</div><div class="letra">V</div><div class="letra">F</div>
+                    <div class="letra">O</div><div class="letra">R</div><div class="letra">F</div><div class="letra">O</div><div class="letra">F</div><div class="letra">H</div><div class="letra">B</div><div class="letra">D</div><div class="letra">Y</div><div class="letra">S</div><div class="letra">J</div><div class="letra">L</div>
+                    <div class="letra">V</div><div class="letra">E</div><div class="letra">R</div><div class="letra">D</div><div class="letra">A</div><div class="letra">D</div><div class="letra">E</div><div class="letra">R</div><div class="letra">O</div><div class="letra">M</div><div class="letra">I</div><div class="letra">V</div>
+                    <div class="letra">R</div><div class="letra">K</div><div class="letra">N</div><div class="letra">F</div><div class="letra">A</div><div class="letra">D</div><div class="letra">Z</div><div class="letra">E</div><div class="letra">M</div><div class="letra">L</div><div class="letra">U</div><div class="letra">J</div>
+                </div>
+
+                <div class="lista-palabras">
+                    <h3 style="margin-top:0;">Palabras a buscar:</h3>
+                    <ul>
+                        <li id="p-logica">LOGICA</li>
+                        <li id="p-not">NOT</li>
+                        <li id="p-falso">FALSO</li>
+                        <li id="p-and">AND</li>
+                        <li id="p-or">OR</li>
+                        <li id="p-verdadero">VERDADERO</li>
+                        <li id="p-expresion">EXPRESION</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion-tarjeta">
+            <h2>📖 Glosario</h2>
+            <div class="glosario-termino">Booleano:</div>
+            <p>Tipo de dato que solo admite dos valores: verdadero o falso. Fundamental en lógica y programación para control de flujo y toma de decisiones.</p>
+
+            <div class="glosario-termino">Comparación:</div>
+            <p>Operación que determina la relación entre dos valores (como igual a, o diferente de). Devuelve un resultado Booleano.</p>
+
+            <div class="glosario-termino">Lógica:</div>
+            <p>Disciplina que estudia los métodos de razonamiento y estructura la programación para que el código resuelva de forma correcta.</p>
+        </section>
+
+    </div>
+
+    <script>
+        /* Modos visuales */
+        function alternarModo() {
+            const body = document.getElementById('cuerpoPagina');
+            const esModoOscuro = body.classList.toggle('dark-mode');
+            document.getElementById('toggleModo').innerHTML = esModoOscuro ? '☀️ Día' : '🌙 Noche';
+        }
+
+        function cambiarEsquema(esquema) {
+            const body = document.getElementById('cuerpoPagina');
+            body.classList.remove('scheme-cool');
+            if (esquema === 'cool') body.classList.add('scheme-cool');
+        }
+
+        /* --- 1. CLASIFICADOR (Tocar y Colocar) --- */
+        let itemClasificador = null;
+
+        document.querySelectorAll('.clasificador-container .drag-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if(this.classList.contains('hidden')) return; // Ya fue colocado
+
+                // Quitar selección a todos
+                document.querySelectorAll('.clasificador-container .drag-item').forEach(d => d.classList.remove('selected'));
+
+                // Seleccionar este
+                this.classList.add('selected');
+                itemClasificador = this;
+            });
+        });
+
+        function dropClasificador(zona) {
+            if (!itemClasificador) return;
+            if (zona.classList.contains('dz-filled')) return;
+
+            let tipoEsperado = zona.getAttribute('data-target'); // 'var' o 'con'
+            let tipoSeleccionado = itemClasificador.getAttribute('data-type'); // 'var' o 'con'
+
+            if (tipoEsperado === tipoSeleccionado) {
+                // Correcto!
+                zona.innerText = itemClasificador.innerText;
+                zona.classList.add('dz-filled');
+                itemClasificador.classList.add('hidden'); // Desaparece del banco
+                itemClasificador.classList.remove('selected');
+                itemClasificador = null;
+            } else {
+                // Incorrecto
+                zona.classList.add('error-anim');
+                setTimeout(() => zona.classList.remove('error-anim'), 400);
+            }
+        }
+
+        /* --- 2. SOPA DE LETRAS (ARRASTRAR) --- */
+        const palabrasObjetivo = [
+            { id: 'p-logica', texto: 'LOGICA' },
+            { id: 'p-not', texto: 'NOT' },
+            { id: 'p-falso', texto: 'FALSO' },
+            { id: 'p-and', texto: 'AND' },
+            { id: 'p-or', texto: 'OR' },
+            { id: 'p-verdadero', texto: 'VERDADERO' },
+            { id: 'p-expresion', texto: 'EXPRESION' }
+        ];
+
+        const letras = document.querySelectorAll('.letra');
+        const tablero = document.getElementById('tablero-sopa');
+        let isDragging = false;
+        let startCell = null;
+        let celdasSeleccionadas = [];
+
+        letras.forEach((letra, index) => {
+            letra.dataset.fila = Math.floor(index / 12); // 12 columnas
+            letra.dataset.col = index % 12;
+            letra.addEventListener('mousedown', iniciarArrastre);
+            letra.addEventListener('mouseenter', continuarArrastre);
+        });
+
+        document.addEventListener('mouseup', finalizarArrastre);
+
+        // Soporte táctil
+        tablero.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) iniciarArrastre.call(celda, e);
+        }, {passive: false});
+
+        tablero.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if(!isDragging) return;
+            let touch = e.touches[0];
+            let celda = document.elementFromPoint(touch.clientX, touch.clientY);
+            if(celda && celda.classList.contains('letra')) continuarArrastre.call(celda, e);
+        }, {passive: false});
+
+        document.addEventListener('touchend', finalizarArrastre);
+
+        function iniciarArrastre(e) {
+            if(e.type === 'mousedown') e.preventDefault();
+            isDragging = true; startCell = this; limpiarSeleccion(); agregarCelda(this);
+        }
+
+        function continuarArrastre(e) {
+            if (!isDragging) return;
+            limpiarSeleccion();
+            let f1 = parseInt(startCell.dataset.fila), c1 = parseInt(startCell.dataset.col);
+            let f2 = parseInt(this.dataset.fila), c2 = parseInt(this.dataset.col);
+            let pasoF = Math.sign(f2 - f1), pasoC = Math.sign(c2 - c1);
+
+            // Validar que sea línea recta o diagonal
+            if (f1 === f2 || c1 === c2 || Math.abs(f2 - f1) === Math.abs(c2 - c1)) {
+                let pasos = Math.max(Math.abs(f2 - f1), Math.abs(c2 - c1));
+                for (let i = 0; i <= pasos; i++) {
+                    let f = f1 + i * pasoF, c = c1 + i * pasoC;
+                    let celda = document.querySelector(`.letra[data-fila="${f}"][data-col="${c}"]`);
+                    if (celda) agregarCelda(celda);
+                }
+            }
+        }
+
+        function agregarCelda(celda) {
+            if (!celda.classList.contains('encontrada-ok')) celda.classList.add('seleccion-temporal');
+            celdasSeleccionadas.push(celda);
+        }
+
+        function limpiarSeleccion() {
+            document.querySelectorAll('.seleccion-temporal').forEach(c => c.classList.remove('seleccion-temporal'));
+            celdasSeleccionadas = [];
+        }
+
+        function finalizarArrastre() {
+            if (!isDragging) return;
+            isDragging = false;
+            let palabraFormada = celdasSeleccionadas.map(c => c.textContent).join('');
+            let palabraInvertida = palabraFormada.split('').reverse().join('');
+            let palabraEncontrada = null;
+
+            palabrasObjetivo.forEach(p => {
+                if (palabraFormada === p.texto || palabraInvertida === p.texto) palabraEncontrada = p;
+            });
+
+            if (palabraEncontrada) {
+                // Marcar correctas
+                celdasSeleccionadas.forEach(c => {
+                    c.classList.remove('seleccion-temporal');
+                    c.classList.add('encontrada-ok');
+                });
+                // Tachar de la lista
+                document.getElementById(palabraEncontrada.id).classList.add('palabra-tachada');
+            }
+            limpiarSeleccion();
+        }
+    </script>
+</body>
+</html>
